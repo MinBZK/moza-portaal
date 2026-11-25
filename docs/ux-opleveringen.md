@@ -1,4 +1,3 @@
-
 # UX-opleveringen en Definition of Done
 
 Draft 0.1, 23 september 2026
@@ -21,7 +20,7 @@ Een UX-oplevering bestaat uit meerdere samenhangende onderdelen. Niet elk onderd
 
 4. **Ontwerpprincipes**. Een principe legt uit wat wel en niet mag, en waarom. We beschrijven alleen principes die niet beschreven zijn in [de rijkshuisstijl](https://www.rijkshuisstijl.nl/modules/product/DigitalStyleGuide/default/grouplist.aspx?ItemId=11962).
 
-5. **Ontwerppatronen**. Bijvoorbeeld context wisselen, interacteren op inhoud (berichtenbox) en de chat-interface. Uitgeschreven redenering achter een patroon. Dit vangt wat code níet toont. We leunen zoveel mogelijk op bestaande, bewezen conventies en beschrijven alleen de patronen die dat niet zijn (in de Rijkshuisstijl Community, als onderdeel van het NL Design System maar ook betrouwbare bronnen als GOV.UK, de Nielsen Norman Group, W3C WAI en het Baymard Institute).
+5. **Ontwerppatronen**. Bijvoorbeeld context wisselen, interacteren op inhoud (berichtenbox) en de chat-interface. Uitgeschreven redenering achter een patroon. Dit vangt wat code níet toont. We leunen zoveel mogelijk op bestaande, bewezen conventies en beschrijven alleen de patronen die dat niet zijn (in de Rijkshuisstijl Community, als onderdeel van het NL Design System maar ook betrouwbare bronnen als GOV.UK, de Nielsen Norman Group, W3C WAI, het Baymard Institute en [Platformland](https://www.platformland.xyz/)).
 
 6. **Onderzoeksopbrengst**. Onderzoeksopzet, hoe itereren we het prototype op basis van bevindingen, wat zijn goede persona’s en scenario’s om te staven, etc. Aannames worden getoetst en vertaald naar het prototype.
 

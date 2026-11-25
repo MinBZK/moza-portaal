@@ -14,6 +14,7 @@ import {
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
 import ActivityLog from "./_activityLog";
+import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
 
 export const metadata: Metadata = { title: "Gegevensdeling en dataverwerking" };
 
@@ -61,16 +62,18 @@ const DataverwerkingPage = async ({
         </UnorderedList>
       </div>
 
-      <Heading level={2}>Veelgestelde vragen</Heading>
-      <div className="mox-faq-card">
-        <AccordionProvider
-          headingLevel={3}
-          sections={vragen.map(({ vraag, antwoord }) => ({
-            label: vraag,
-            body: <Paragraph>{antwoord}</Paragraph>,
-          }))}
-        />
-      </div>
+      <WithoutFlag flag="mox_taakgerichteIngangen">
+        <Heading level={2}>Veelgestelde vragen</Heading>
+        <div className="mox-faq-card">
+          <AccordionProvider
+            headingLevel={3}
+            sections={vragen.map(({ vraag, antwoord }) => ({
+              label: vraag,
+              body: <Paragraph>{antwoord}</Paragraph>,
+            }))}
+          />
+        </div>
+      </WithoutFlag>
     </>
   );
 };

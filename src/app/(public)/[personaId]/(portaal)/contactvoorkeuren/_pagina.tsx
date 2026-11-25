@@ -8,6 +8,7 @@ import {
 import Contactgegevens from "./_contactgegevens";
 import Organisaties from "./_organisaties";
 import Kanalen from "./_kanalen";
+import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
 
 const tabs = [
   { soort: "zakelijk", label: "Zakelijk", href: "/contactvoorkeuren" },
@@ -77,16 +78,18 @@ const ContactvoorkeurenPagina = async ({
         <Kanalen {...zakelijk} />
       </div>
 
-      <Heading level={2}>Veelgestelde vragen</Heading>
-      <div className="mox-faq-card">
-        <AccordionProvider
-          headingLevel={3}
-          sections={vragen.map(({ vraag, antwoord }) => ({
-            label: vraag,
-            body: <Paragraph>{antwoord}</Paragraph>,
-          }))}
-        />
-      </div>
+      <WithoutFlag flag="mox_taakgerichteIngangen">
+        <Heading level={2}>Veelgestelde vragen</Heading>
+        <div className="mox-faq-card">
+          <AccordionProvider
+            headingLevel={3}
+            sections={vragen.map(({ vraag, antwoord }) => ({
+              label: vraag,
+              body: <Paragraph>{antwoord}</Paragraph>,
+            }))}
+          />
+        </div>
+      </WithoutFlag>
     </>
   );
 };

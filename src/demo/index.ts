@@ -29,6 +29,20 @@ export {
 } from "./zaken";
 export { getDemoBuurtberichten, type DemoBuurtbericht } from "./buurtberichten";
 export {
+  getDemoCanTasks,
+  getDemoDoneTasks,
+  getDemoMustTasks,
+  getDemoRecentActivity,
+  getDemoWeDoItems,
+  getDemoWorkInProgress,
+  TASK_TOPICS,
+  type DemoDoneTask,
+  type DemoGovernmentActivity,
+  type DemoTask,
+  type DemoTaskTopic,
+  type DemoWeDoItem,
+} from "./tasks";
+export {
   getDemoBerichten,
   getDemoBerichtById,
   type DemoBericht,

@@ -14,6 +14,7 @@ import {
   type DemoBedrijfsdetails,
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
+import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
 
 export type OnderdeelPaginaProps = {
   params: Promise<{ personaId: string }>;
@@ -62,16 +63,18 @@ const OnderdeelPagina = async ({
         </Paragraph>
       </section>
 
-      <Heading level={2}>Veelgestelde vragen</Heading>
-      <div className="mox-faq-card">
-        <AccordionProvider
-          headingLevel={3}
-          sections={onderdeel.vragen.map(({ vraag, antwoord }) => ({
-            label: vraag,
-            body: <Paragraph>{antwoord}</Paragraph>,
-          }))}
-        />
-      </div>
+      <WithoutFlag flag="mox_taakgerichteIngangen">
+        <Heading level={2}>Veelgestelde vragen</Heading>
+        <div className="mox-faq-card">
+          <AccordionProvider
+            headingLevel={3}
+            sections={onderdeel.vragen.map(({ vraag, antwoord }) => ({
+              label: vraag,
+              body: <Paragraph>{antwoord}</Paragraph>,
+            }))}
+          />
+        </div>
+      </WithoutFlag>
     </>
   );
 };

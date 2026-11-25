@@ -6,6 +6,7 @@ import Link from "next/link";
 import { BreadcrumbNav, BreadcrumbNavLink } from "@/components/rhc";
 import { footerPages } from "@/layouts/footer";
 import { useHuidigeKruimel } from "./huidigeKruimel";
+import { useFlag } from "@/app/(public)/_flags/flagsContext";
 
 const breadcrumbLabels: Record<string, string> = {
   bedrijfsgegevens: "Bedrijfsgegevens",
@@ -24,6 +25,9 @@ const breadcrumbLabels: Record<string, string> = {
   "verzuim-en-verlof": "Ziekte en verlof",
   subsidies: "Subsidies en financiering",
   wetten: "Wetten en regelgeving",
+  "wat-u-moet-doen": "Wat u moet doen",
+  "wat-u-kunt-doen": "Wat u kunt doen",
+  "wat-wij-voor-u-doen": "Wat wij voor u doen",
   berichten: "Berichten over uw buurt",
   bewaard: "Bewaarde items",
   zoeken: "Zoekresultaten",
@@ -66,6 +70,17 @@ const breadcrumbPaths: Record<string, string> = {
     "/personeel/iemand-aannemen",
 };
 
+/** Task-based menu: its top-level pages get no breadcrumb. */
+const taskBasedMenuPages = new Set([
+  "/wat-u-moet-doen",
+  "/wat-u-kunt-doen",
+  "/wat-wij-voor-u-doen",
+  "/bedrijfsgegevens",
+  "/berichtenbox",
+  "/contactvoorkeuren",
+  "/digitale-assistent",
+]);
+
 /** Label of a segment: from the list, the footer, or the segment without dashes. */
 const labelOf = (segment: string) =>
   breadcrumbLabels[segment] ??
@@ -86,9 +101,13 @@ const Breadcrumb = () => {
   const paths = breadcrumbPaths[pathname] ?? pathname;
   const huidigeKruimel = useHuidigeKruimel();
   const pathNames = paths.split("/").filter((path) => path);
+  const taskBased = useFlag("mox_taakgerichteIngangen");
 
   // Geen breadcrumbs op home page
   if (pathNames.length == 0) {
+    return;
+  }
+  if (taskBased && taskBasedMenuPages.has(paths)) {
     return;
   }
   const crumbs = pathNames.map((segment, index) => ({

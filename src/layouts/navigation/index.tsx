@@ -16,6 +16,9 @@ import {
 } from "@/layouts/header/useKiesOrganisatie";
 import LanguageSelect, { LANGUAGES } from "@/components/languageSelect";
 import { AbsenceIcon } from "@/components/icons/absenceIcon";
+import { BulbIcon } from "@/components/icons/bulbIcon";
+import { ChecklistIcon } from "@/components/icons/checklistIcon";
+import { HeartHandshakeIcon } from "@/components/icons/heartHandshakeIcon";
 import { DigitalAssistantIcon } from "@/components/icons/digitalAssistantIcon";
 import { StaffIcon } from "@/components/icons/staffIcon";
 import { RegulationIcon } from "@/components/icons/regulationIcon";
@@ -62,6 +65,8 @@ const Navigation = ({
   const open = useMenuOpen();
   const kiesOrganisatie = useKiesOrganisatie(actieveOrganisatieId);
   const metDigitaleAssistent = useFlag("mox_digitaleAssistent");
+  // Prototype: three task-based entries instead of the topic menu items.
+  const taskBased = useFlag("mox_taakgerichteIngangen");
 
   return (
     <SideNav aria-label={isDemo ? "Componenten" : "Hoofdmenu"}>
@@ -84,6 +89,37 @@ const Navigation = ({
                 </SideNavLink>
               </SideNavItem>
             </SideNavList>
+            {taskBased && (
+              <SideNavList>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/wat-u-moet-doen")}
+                    href="/wat-u-moet-doen"
+                  >
+                    <ChecklistIcon />
+                    Wat u moet doen
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/wat-u-kunt-doen")}
+                    href="/wat-u-kunt-doen"
+                  >
+                    <BulbIcon />
+                    Wat u kunt doen
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/wat-wij-voor-u-doen")}
+                    href="/wat-wij-voor-u-doen"
+                  >
+                    <HeartHandshakeIcon />
+                    Wat wij voor u doen
+                  </SideNavLink>
+                </SideNavItem>
+              </SideNavList>
+            )}
             <SideNavList>
               <SideNavItem>
                 <SideNavLink
@@ -104,115 +140,143 @@ const Navigation = ({
                   {berichtenboxBadge}
                 </SideNavLink>
               </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/lopendezaken")}
-                  href="/lopendezaken"
-                  icon="activiteit"
-                >
-                  Lopende zaken
-                  {lopendeZakenBadge}
-                </SideNavLink>
-              </SideNavItem>
-            </SideNavList>
-            <SideNavList>
-              <SideNavItem>
-                <SideNavLink current={isActief("/subsidies")} href="/subsidies">
-                  <SubsidyIcon />
-                  Subsidies en financiering
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink current={isActief("/wetten")} href="/wetten">
-                  <RegulationIcon />
-                  Wetten en regelgeving
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/buurtberichten")}
-                  href="/buurtberichten"
-                  icon="locatiemarker"
-                >
-                  Berichten over uw buurt
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/bewaard")}
-                  href="/bewaard"
-                  icon="favoriet"
-                >
-                  Bewaarde items
-                </SideNavLink>
-              </SideNavItem>
-              {metDigitaleAssistent && (
+              {taskBased ? (
                 <SideNavItem>
                   <SideNavLink
-                    current={isActief("/digitale-assistent")}
-                    href="/digitale-assistent"
+                    current={isActief("/contactvoorkeuren")}
+                    href="/contactvoorkeuren"
+                    icon="instellingen"
                   >
-                    <DigitalAssistantIcon />
-                    Digitale assistent (AI)
+                    Contactvoorkeuren
+                  </SideNavLink>
+                </SideNavItem>
+              ) : (
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/lopendezaken")}
+                    href="/lopendezaken"
+                    icon="activiteit"
+                  >
+                    Lopende zaken
+                    {lopendeZakenBadge}
                   </SideNavLink>
                 </SideNavItem>
               )}
             </SideNavList>
-            <SideNavList>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/belastingen")}
-                  href="/belastingen"
-                  icon="currency-euro"
-                >
-                  Belastingen
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/zakelijk-vervoer")}
-                  href="/zakelijk-vervoer"
-                  icon="car"
-                >
-                  Zakelijk vervoer
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink current={isActief("/personeel")} href="/personeel">
-                  <StaffIcon />
-                  Personeel en rollen
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/verzuim-en-verlof")}
-                  href="/verzuim-en-verlof"
-                >
-                  <AbsenceIcon />
-                  Ziekte en verlof
-                </SideNavLink>
-              </SideNavItem>
-            </SideNavList>
-            <SideNavList>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/dataverwerking")}
-                  href="/dataverwerking"
-                  icon="gegevensuitwisseling"
-                >
-                  Gegevensdeling en dataverwerking
-                </SideNavLink>
-              </SideNavItem>
-              <SideNavItem>
-                <SideNavLink
-                  current={isActief("/contactvoorkeuren")}
-                  href="/contactvoorkeuren"
-                  icon="instellingen"
-                >
-                  Contactvoorkeuren
-                </SideNavLink>
-              </SideNavItem>
-            </SideNavList>
+            {(!taskBased || metDigitaleAssistent) && (
+              <SideNavList>
+                {!taskBased && (
+                  <>
+                    <SideNavItem>
+                      <SideNavLink
+                        current={isActief("/subsidies")}
+                        href="/subsidies"
+                      >
+                        <SubsidyIcon />
+                        Subsidies en financiering
+                      </SideNavLink>
+                    </SideNavItem>
+                    <SideNavItem>
+                      <SideNavLink current={isActief("/wetten")} href="/wetten">
+                        <RegulationIcon />
+                        Wetten en regelgeving
+                      </SideNavLink>
+                    </SideNavItem>
+                    <SideNavItem>
+                      <SideNavLink
+                        current={isActief("/buurtberichten")}
+                        href="/buurtberichten"
+                        icon="locatiemarker"
+                      >
+                        Berichten over uw buurt
+                      </SideNavLink>
+                    </SideNavItem>
+                    <SideNavItem>
+                      <SideNavLink
+                        current={isActief("/bewaard")}
+                        href="/bewaard"
+                        icon="favoriet"
+                      >
+                        Bewaarde items
+                      </SideNavLink>
+                    </SideNavItem>
+                  </>
+                )}
+                {metDigitaleAssistent && (
+                  <SideNavItem>
+                    <SideNavLink
+                      current={isActief("/digitale-assistent")}
+                      href="/digitale-assistent"
+                    >
+                      <DigitalAssistantIcon />
+                      Digitale assistent (AI)
+                    </SideNavLink>
+                  </SideNavItem>
+                )}
+              </SideNavList>
+            )}
+            {!taskBased && (
+              <SideNavList>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/belastingen")}
+                    href="/belastingen"
+                    icon="currency-euro"
+                  >
+                    Belastingen
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/zakelijk-vervoer")}
+                    href="/zakelijk-vervoer"
+                    icon="car"
+                  >
+                    Zakelijk vervoer
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/personeel")}
+                    href="/personeel"
+                  >
+                    <StaffIcon />
+                    Personeel en rollen
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/verzuim-en-verlof")}
+                    href="/verzuim-en-verlof"
+                  >
+                    <AbsenceIcon />
+                    Ziekte en verlof
+                  </SideNavLink>
+                </SideNavItem>
+              </SideNavList>
+            )}
+            {!taskBased && (
+              <SideNavList>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/dataverwerking")}
+                    href="/dataverwerking"
+                    icon="gegevensuitwisseling"
+                  >
+                    Gegevensdeling en dataverwerking
+                  </SideNavLink>
+                </SideNavItem>
+                <SideNavItem>
+                  <SideNavLink
+                    current={isActief("/contactvoorkeuren")}
+                    href="/contactvoorkeuren"
+                    icon="instellingen"
+                  >
+                    Contactvoorkeuren
+                  </SideNavLink>
+                </SideNavItem>
+              </SideNavList>
+            )}
           </>
         )}
         {/* Alleen op een smal scherm; op breed staan deze in de header. */}
