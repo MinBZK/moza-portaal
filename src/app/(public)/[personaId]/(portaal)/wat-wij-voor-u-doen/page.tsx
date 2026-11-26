@@ -6,6 +6,7 @@ import {
   Paragraph,
   UnorderedList,
   UnorderedListItem,
+  Icon,
 } from "@/components/rhc";
 import {
   getDemoCanTasks,
@@ -39,6 +40,7 @@ const ItemGrid = ({ items }: { items: DemoWeDoItem[] }) => (
             className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
           >
             {item.linkText}
+            <Icon icon="chevron-right" />
           </Link>
         </ActionGroup>
       </li>
@@ -114,6 +116,7 @@ const ActivityCard = ({
           className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
         >
           {link.text}
+          <Icon icon="chevron-right" />
         </Link>
       </ActionGroup>
     )}
@@ -139,9 +142,17 @@ const WeDoPage = async () => {
 
   // A prepared task stays in its own entry; this only points to it.
   const prepared: DemoWeDoItem[] = [
-    ...mustTasks.map((task) => ({ task, path: "/wat-u-moet-doen" })),
-    ...canTasks.map((task) => ({ task, path: "/wat-u-kunt-doen" })),
-  ].flatMap(({ task, path }) =>
+    ...mustTasks.map((task) => ({
+      task,
+      path: "/wat-u-moet-doen",
+      entry: "Wat u moet doen",
+    })),
+    ...canTasks.map((task) => ({
+      task,
+      path: "/wat-u-kunt-doen",
+      entry: "Wat u kunt doen",
+    })),
+  ].flatMap(({ task, path, entry }) =>
     task.prepared
       ? [
           {
@@ -150,7 +161,7 @@ const WeDoPage = async () => {
             text: task.prepared,
             organisation: task.organisation,
             href: `${path}#${task.id}`,
-            linkText: "Naar de taak",
+            linkText: entry,
           },
         ]
       : [],
@@ -178,7 +189,7 @@ const WeDoPage = async () => {
               : "Er loopt nu geen zaak waaraan organisaties voor u werken. Uw afgehandelde zaken staan bij Lopende zaken."
           }
           items={inProgress}
-          link={{ href: "/lopendezaken", text: "Naar Lopende zaken" }}
+          link={{ href: "/lopendezaken", text: "Lopende zaken" }}
         />
       </div>
 

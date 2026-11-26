@@ -32,7 +32,7 @@ export default async function RootLayout({
 }>) {
   const flags = await getFlagsFromServerCookie();
   // mox.css geldt alleen met de huidige huisstijl (keuze in het Flags-paneel).
-  const huisstijl = flags.mox_nieuweHuisstijl ? "" : " mox-current-brand";
+  const huisstijl = flags.mox_huidigeHuisstijl ? " mox-current-brand" : "";
 
   return (
     <html lang="nl" data-hash="26a9dcfc7f3c8d738163ec48fcddb777253558d5">

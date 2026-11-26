@@ -21,7 +21,7 @@
 /* ==== Tokens ============================================================= */
 
 .rhc-theme.mox-theme {
-	--rhc-mox-font-weight-medium: 500;
+	--rhc-text-font-weight-medium: 500;
 	--rhc-mox-transition-duration: 150ms;
 	--rhc-mox-transition-easing: ease-out;
 	--rhc-mox-target-size-min: 1.5rem;
@@ -47,7 +47,8 @@
 	--nl-heading-level-2-font-size: 1.75rem;
 	--nl-heading-level-3-font-size: 1.5rem;
 	--nl-paragraph-font-size: 1.125rem;
-	--nl-number-badge-font-size: var(--rhc-text-font-size-sm);
+	--nl-number-badge-font-size: var(--rhc-text-font-size-xs);
+	--nl-number-badge-font-weight: var(--rhc-text-font-weight-medium);
 	--nl-data-badge-font-size: var(--rhc-text-font-size-xs);
 	--rhc-data-summary-item-key-font-weight: var(
 		--rhc-text-font-weight-semi-bold
@@ -57,13 +58,14 @@
 	);
 	--rhc-text-font-size-min-md: 1rem;
 	--rhc-text-font-size-max-md: 1.125rem;
+	--utrecht-table-header-cell-font-weight: var(--rhc-text-font-weight-medium);
 
 	--rhc-color-foreground-link: var(--rhc-color-lintblauw-600);
 	--rhc-nav-bar-border-color: var(--rhc-color-cool-grey-200);
 	--nl-heading-level-1-color: var(--rhc-color-core-500);
 	--rhc-sidenav-link-color: var(--rhc-color-foreground-default);
 	--utrecht-separator-color: var(--rhc-color-transparent);
-	--utrecht-focus-outline-color: var(--rhc-color-core-500);
+	--rhc-focus-outline-color: var(--rhc-color-core-500);
 
 	--rhc-mox-landing-hero-background: var(--rhc-color-core-50);
 	--rhc-mox-landing-info-background: var(--rhc-color-core-500);
@@ -82,8 +84,26 @@
 	--utrecht-button-icon-gap: var(--rhc-space-sm);
 
 	--rhc-data-summary-item-border-width: 0;
+	--utrecht-textbox-border-width: 2px;
+	--utrecht-textbox-border-radius: var(--rhc-border-radius-md);
+	--utrecht-button-border-radius: var(--rhc-border-radius-md);
+
+	--rhc-focus-outline-style: dotted;
+	--rhc-focus-outline-width: 3px;
 
 	--rhc-navigation-list-item-label-font-size: var(--rhc-text-font-size-max-md);
+}
+
+/* ==== Focus ============================================================== */
+
+/* Same ring as the RHC link button, for elements without their own. */
+:where(.rhc-theme) :focus-visible {
+	border-radius: var(--rhc-border-radius-md);
+	box-shadow: 0 0 0 var(--rhc-focus-outline-width)
+		var(--rhc-focus-inverse-outline-color);
+	outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+		var(--rhc-focus-outline-color);
+	outline-offset: var(--rhc-focus-outline-offset);
 }
 
 /* ==== Typography ========================================================= */
@@ -114,6 +134,14 @@ p,
 li,
 dd {
 	max-inline-size: 75ch;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	color: var(--rhc-color-cool-grey-600) !important;
 }
 
 /* ==== Forms ============================================================== */
@@ -188,7 +216,7 @@ dd {
 .utrecht-form-label--checkbox:not(
 	:where(fieldset, [role="group"], .rhc-checkbox-group) *
 ) {
-	font-weight: var(--rhc-mox-font-weight-medium);
+	font-weight: var(--rhc-text-font-weight-medium);
 }
 
 .rhc-theme.mox-theme .rhc-form-field .utrecht-form-field__description {
@@ -256,6 +284,10 @@ body {
 	> .utrecht-page-body {
 		flex: 1 0 auto;
 	}
+}
+
+main {
+	margin-block-start: var(--rhc-space-xl);
 }
 
 .rhc-mox-main-container {
@@ -340,6 +372,10 @@ body {
 
 /* --- Header --- */
 .rhc-theme.mox-theme {
+	.rhc-nav-bar__container {
+		border-block-end-color: var(--rhc-color-cool-grey-300);
+		border-block-end-width: var(--rhc-border-width-lg);
+	}
 	.rhc-mox-header-organizations__trigger {
 		background: transparent;
 		border: 0;
@@ -380,6 +416,10 @@ body {
 
 	.rhc-language-navigation {
 		margin-inline-start: auto;
+	}
+
+	.rhc-language-navigation__trigger {
+		text-decoration: none;
 	}
 
 	.utrecht-page-header .rhc-nav-bar > :has(> .rhc-language-navigation) {
@@ -533,7 +573,7 @@ body {
 /* --- Footer --- */
 .rhc-page-footer {
 	:is(h2, h3, h4, h5, h6) {
-		color: inherit;
+		color: inherit !important;
 		font-size: var(--rhc-text-font-size-lg);
 	}
 
@@ -846,7 +886,7 @@ small,
 		outline: none;
 
 		.utrecht-icon {
-			border-radius: var(--rhc-border-radius-sm);
+			border-radius: var(--rhc-border-radius-md);
 			outline: var(--utrecht-focus-outline-width)
 				var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
 			outline-offset: var(--utrecht-focus-outline-offset);
@@ -1465,7 +1505,7 @@ small,
 	align-items: center;
 	background-color: transparent;
 	border: 0;
-	border-radius: var(--rhc-border-radius-sm);
+	border-radius: var(--rhc-border-radius-md);
 	color: var(--rhc-color-foreground-default);
 	cursor: pointer;
 	display: flex;
@@ -1588,10 +1628,6 @@ small,
 		background-color: var(--rhc-color-rood-700);
 		border-color: var(--rhc-color-rood-700);
 		color: var(--rhc-color-wit);
-	}
-
-	&:focus-visible {
-		outline-color: var(--rhc-color-rood-700);
 	}
 }
 
@@ -1914,7 +1950,7 @@ small,
 		&:focus-visible {
 			border-radius: var(--rhc-border-radius-round);
 			outline: var(--utrecht-focus-outline-width)
-				var(--utrecht-focus-outline-style) var(--rhc-color-lintblauw-500);
+				var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
 			outline-offset: calc(var(--utrecht-focus-outline-offset) * 3);
 		}
 	}
@@ -2293,7 +2329,7 @@ small,
 	}
 
 	&:focus-visible {
-		border-radius: var(--rhc-border-radius-sm);
+		border-radius: var(--rhc-border-radius-md);
 		outline: var(--utrecht-focus-outline-width)
 			var(--utrecht-focus-outline-style) var(--utrecht-focus-outline-color);
 		outline-offset: var(--utrecht-focus-outline-offset);
@@ -2422,8 +2458,8 @@ small,
 /* --- Tabs --- */
 .rhc-mox-tabs {
 	--rhc-mox-tabs-fade: calc(2 * var(--rhc-space-max-5xl));
-	box-shadow: inset 0 calc(-1 * var(--rhc-border-width-md)) 0
-		var(--rhc-color-cool-grey-400);
+	box-shadow: inset 0 calc(-1 * var(--rhc-border-width-lg)) 0
+		var(--rhc-color-cool-grey-300);
 	display: flex;
 	gap: var(--rhc-space-xl);
 	overflow-x: auto;
@@ -2471,7 +2507,7 @@ small,
 	}
 
 	&[aria-current] {
-		border-block-end: var(--rhc-border-width-md) solid
+		border-block-end: var(--rhc-border-width-lg) solid
 			var(--rhc-color-lintblauw-500);
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
@@ -2509,21 +2545,24 @@ small,
 	}
 }
 
+/* --- Number badge --- */
+/* RHC sets max(token, 1rem); this lets the token go below 1rem. */
+.rhc-theme .nl-number-badge {
+	font-size: var(--nl-number-badge-font-size);
+}
+
 /* --- Text badge --- */
 .rhc-mox-text-badge {
 	--utrecht-icon-size: 1em;
-
 	align-items: center;
 	background-color: var(--rhc-color-cool-grey-100);
 	border: var(--rhc-border-width-sm) solid var(--rhc-color-foreground-default);
-	border-radius: var(--rhc-border-radius-round);
+	border-radius: var(--rhc-border-radius-md);
 	color: var(--rhc-color-foreground-default);
 	display: inline-flex;
-	font-size: var(--rhc-text-font-size-xs);
-	font-weight: var(--rhc-text-font-weight-semi-bold);
 	gap: var(--rhc-space-sm);
 	line-height: var(--rhc-text-line-height-sm);
-	padding-block: var(--rhc-space-xs);
+	padding-block: var(--rhc-space-md);
 	padding-inline: var(--rhc-space-lg);
 	vertical-align: baseline;
 }
@@ -2547,7 +2586,7 @@ small,
 }
 
 .rhc-mox-text-badge--warning {
-	--utrecht-icon-color: var(--utrecht-alert-icon-warning-color);
+	--utrecht-icon-color: var(--rhc-color-oranje-500);
 	background-color: var(--rhc-color-oranje-50);
 	border-color: var(--rhc-color-oranje-500);
 }
@@ -2882,7 +2921,7 @@ small,
 }
 
 .rhc-mox-unread {
-	font-weight: var(--rhc-text-font-weight-semi-bold);
+	font-weight: var(--rhc-text-font-weight-medium);
 }
 
 @keyframes rhc-mox-row-new {

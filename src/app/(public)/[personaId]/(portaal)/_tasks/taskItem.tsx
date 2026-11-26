@@ -5,6 +5,7 @@ import {
   DataSummaryItem,
   Heading,
   Paragraph,
+  Icon,
 } from "@/components/rhc";
 import TextBadge from "@/components/TextBadge";
 import { TASK_TOPICS, type DemoTask } from "@/demo";
@@ -75,6 +76,7 @@ const TaskItem = ({ task }: { task: DemoTask }) => (
         className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
       >
         {task.linkText}
+        <Icon icon="chevron-right" />
       </Link>
     </ActionGroup>
     {task.legalBasis && (

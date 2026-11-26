@@ -5,6 +5,7 @@ import {
   ActionGroup,
   Alert,
   Heading,
+  Icon,
   Paragraph,
 } from "@/components/rhc";
 import {
@@ -70,9 +71,10 @@ const HomePage = async ({
     <ActionGroup>
       <Link
         href="/berichtenbox"
-        className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+        className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
       >
-        Naar uw berichtenbox
+        Berichtenbox
+        <Icon icon="chevron-right" />
       </Link>
     </ActionGroup>
   );
@@ -120,9 +122,10 @@ const HomePage = async ({
             <ActionGroup>
               <Link
                 href="/wat-u-moet-doen"
-                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar Wat u moet doen
+                Wat u moet doen
+                <Icon icon="chevron-right" />
               </Link>
             </ActionGroup>
           </section>
@@ -142,7 +145,8 @@ const HomePage = async ({
                 href="/wat-u-kunt-doen"
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar Wat u kunt doen
+                Wat u kunt doen
+                <Icon icon="chevron-right" />
               </Link>
             </ActionGroup>
           </section>
@@ -162,7 +166,8 @@ const HomePage = async ({
                 href="/wat-wij-voor-u-doen"
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar Wat wij voor u doen
+                Wat wij voor u doen
+                <Icon icon="chevron-right" />
               </Link>
             </ActionGroup>
           </section>
@@ -184,9 +189,10 @@ const HomePage = async ({
             <ActionGroup>
               <Link
                 href="/subsidies"
-                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar Subsidies en financiering
+                Subsidies en financiering
+                <Icon icon="chevron-right" />
               </Link>
             </ActionGroup>
           </section>
@@ -206,9 +212,10 @@ const HomePage = async ({
             <ActionGroup>
               <Link
                 href="/wetten"
-                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar Wetten en regelgeving
+                Wetten en regelgeving
+                <Icon icon="chevron-right" />
               </Link>
             </ActionGroup>
           </section>

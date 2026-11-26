@@ -91,9 +91,9 @@ const Dashboard = async () => {
         <ActionGroup>
           <Link
             href="/berichtenbox/inbox"
-            className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+            className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
           >
-            Naar uw berichtenbox
+            Berichtenbox
             <Icon icon="chevron-right" />
           </Link>
         </ActionGroup>

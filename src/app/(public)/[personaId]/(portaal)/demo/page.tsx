@@ -427,7 +427,7 @@ const DemoDialog = () => {
  */
 const BrandSwitch = () => {
   const router = useRouter();
-  const newBrand = useFlag("mox_nieuweHuisstijl");
+  const newBrand = !useFlag("mox_huidigeHuisstijl");
   const [shown, setShown] = useOptimistic(newBrand);
   const [, startTransition] = useTransition();
   return (
@@ -440,7 +440,7 @@ const BrandSwitch = () => {
       onChange={(next) =>
         startTransition(async () => {
           setShown(next);
-          await setFeatureFlag("mox_nieuweHuisstijl", next);
+          await setFeatureFlag("mox_huidigeHuisstijl", !next);
           router.refresh();
         })
       }

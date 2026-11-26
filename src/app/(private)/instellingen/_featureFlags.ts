@@ -6,8 +6,8 @@ import { z } from "zod";
  */
 export const MOX_FLAGS = [
   {
-    key: "mox_nieuweHuisstijl",
-    label: "Nieuwe MijnOverheid huisstijl (in ontwikkeling)",
+    key: "mox_huidigeHuisstijl",
+    label: "Huidige MijnOverheid huisstijl (in plaats van de nieuwe)",
     groep: "huisstijl",
     standaard: false,
     werkt: true,

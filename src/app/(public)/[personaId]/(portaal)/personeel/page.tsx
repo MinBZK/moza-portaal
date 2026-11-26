@@ -6,6 +6,7 @@ import {
   DataSummaryItem,
   Heading,
   Paragraph,
+  Icon,
 } from "@/components/rhc";
 import { getDemoIemandAannemenSituaties } from "@/demo";
 import {
@@ -89,7 +90,8 @@ const PersoneelPage = async () => {
               href="/verzuim-en-verlof"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
             >
-              Naar Ziekte en verlof
+              Ziekte en verlof
+              <Icon icon="chevron-right" />
             </Link>
           </ActionGroup>
         </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NumberBadge, VisuallyHidden } from "@/components/rhc";
 import { TASK_TOPICS, type DemoTask, type DemoTaskTopic } from "@/demo";
 
 export const isTaskTopic = (value?: string): value is DemoTaskTopic =>
@@ -9,10 +10,13 @@ const TopicFilter = ({
   basePath,
   tasks,
   active,
+  unit,
 }: {
   basePath: string;
   tasks: DemoTask[];
   active?: DemoTaskTopic;
+  /** What is counted, for screen readers: "taken", "regelingen". */
+  unit: string;
 }) => {
   const topics = (Object.keys(TASK_TOPICS) as DemoTaskTopic[]).filter((topic) =>
     tasks.some((task) => task.topic === topic),
@@ -38,7 +42,11 @@ const TopicFilter = ({
               className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               aria-current={topic === active ? "page" : undefined}
             >
-              {label} ({count})
+              {label}
+              <span className="mox-badge-holder">
+                <NumberBadge>{count}</NumberBadge>
+                <VisuallyHidden>{unit}</VisuallyHidden>
+              </span>
             </Link>
           </li>
         ))}

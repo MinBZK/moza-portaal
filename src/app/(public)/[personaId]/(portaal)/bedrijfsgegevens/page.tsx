@@ -7,6 +7,7 @@ import {
   ActionGroup,
   AccordionProvider,
   Link,
+  Icon,
 } from "@/components/rhc";
 import {
   getDemoOndernemingsgegevens,
@@ -82,9 +83,10 @@ const OndernemingsgegevensPage = async () => {
             <ActionGroup>
               <NextLink
                 href={href}
-                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+                className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
-                Naar {titel}
+                {titel}
+                <Icon icon="chevron-right" />
               </NextLink>
             </ActionGroup>
           </section>

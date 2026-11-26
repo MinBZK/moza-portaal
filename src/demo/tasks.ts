@@ -117,7 +117,7 @@ const mustTasks: DemoTask[] = [
     actionNeeded: "Extra informatie opgevraagd",
     legalBasis: "Algemene wet bestuursrecht (Awb), artikel 4:5",
     href: "/lopendezaken/melding-openbare-ruimte",
-    linkText: "Naar de lopende zaak",
+    linkText: "Lopende zaak",
   },
   {
     id: "naheffingsaanslag-omzetbelasting",
@@ -165,7 +165,7 @@ const mustTasks: DemoTask[] = [
     deadline: "2026-06-12",
     legalBasis: "Wegenverkeerswet 1994",
     href: "/zakelijk-vervoer",
-    linkText: "Naar Zakelijk vervoer",
+    linkText: "Zakelijk vervoer",
   },
   {
     id: "informatieplicht-energiebesparing",
@@ -193,7 +193,7 @@ const mustTasks: DemoTask[] = [
     handledBy: INTERMEDIARY,
     onlyFor: "company",
     href: "/bedrijfsgegevens/jaarrekeningen",
-    linkText: "Naar uw jaarrekeningen",
+    linkText: "Jaarrekeningen",
   },
   {
     id: "inschrijving-controleren",
@@ -203,7 +203,7 @@ const mustTasks: DemoTask[] = [
     topic: "bedrijfsgegevens",
     legalBasis: "Handelsregisterwet 2007",
     href: "/bedrijfsgegevens",
-    linkText: "Naar uw bedrijfsgegevens",
+    linkText: "Bedrijfsgegevens",
   },
   {
     id: "aangifte-inkomstenbelasting",
@@ -359,7 +359,7 @@ const alreadyDone: DemoWeDoItem[] = [
     text: "Wijzigt u uw e-mailadres of telefoonnummer? Dan geven wij dat door aan alle aangesloten organisaties. U hoeft het maar één keer te doen.",
     organisation: "Alle aangesloten organisaties",
     href: "/contactvoorkeuren",
-    linkText: "Naar Contactvoorkeuren",
+    linkText: "Contactvoorkeuren",
   },
   {
     id: "no-riskpolis",
@@ -367,7 +367,7 @@ const alreadyDone: DemoWeDoItem[] = [
     text: "Wordt uw werknemer ziek? Dan betaalt UWV de ziektewet-uitkering. U hoeft de no-riskpolis niet aan te vragen.",
     organisation: "UWV",
     href: "/lopendezaken/iemand-aannemen",
-    linkText: "Naar uw lopende zaken over personeel",
+    linkText: "Lopende zaak Iemand aannemen",
   },
   {
     id: "loonkostenvoordeel",
@@ -375,7 +375,7 @@ const alreadyDone: DemoWeDoItem[] = [
     text: "De Belastingdienst berekent het loonkostenvoordeel uit uw loonaangifte. U krijgt eerst een overzicht om te controleren.",
     organisation: "Belastingdienst",
     href: "/lopendezaken/iemand-aannemen",
-    linkText: "Naar uw lopende zaken over personeel",
+    linkText: "Lopende zaak Iemand aannemen",
   },
 ];
 
@@ -386,7 +386,7 @@ const keepingTrack: DemoWeDoItem[] = [
     text: "Wij kijken welke subsidies en financiering passen bij uw bedrijfsgegevens bij KVK.",
     organisation: "RVO, gemeenten en andere verstrekkers",
     href: "/subsidies",
-    linkText: "Naar Subsidies en financiering",
+    linkText: "Subsidies en financiering",
   },
   {
     id: "regels-signaleren",
@@ -394,7 +394,7 @@ const keepingTrack: DemoWeDoItem[] = [
     text: "Wij laten zien welke wetten en regels veranderen voor uw branche.",
     organisation: "Rijksoverheid",
     href: "/wetten",
-    linkText: "Naar Wetten en regelgeving",
+    linkText: "Wetten en regelgeving",
   },
   {
     id: "buurt-signaleren",
@@ -402,7 +402,7 @@ const keepingTrack: DemoWeDoItem[] = [
     text: "Wij laten zien wat uw gemeente besluit over de omgeving van uw vestigingsadres. Bijvoorbeeld wegafsluitingen en vergunningen.",
     organisation: "Uw gemeente",
     href: "/buurtberichten",
-    linkText: "Naar Berichten over uw buurt",
+    linkText: "Berichten over uw buurt",
   },
 ];
 
@@ -413,7 +413,7 @@ const dataUse: DemoWeDoItem[] = [
     text: "Wij houden bij welke organisatie welke gegevens van uw bedrijf heeft opgevraagd, en waarom.",
     organisation: "Alle aangesloten organisaties",
     href: "/dataverwerking",
-    linkText: "Naar Gegevensdeling en dataverwerking",
+    linkText: "Gegevensdeling en dataverwerking",
   },
 ];
 

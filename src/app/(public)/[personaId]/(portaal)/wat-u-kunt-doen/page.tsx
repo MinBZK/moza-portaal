@@ -50,7 +50,12 @@ const CanPage = async ({
       <Heading level={1}>Wat u kunt doen</Heading>
 
       <div className="rhc-mox-card">
-        <TopicFilter basePath="/wat-u-kunt-doen" tasks={tasks} active={topic} />
+        <TopicFilter
+          basePath="/wat-u-kunt-doen"
+          tasks={tasks}
+          active={topic}
+          unit="regelingen"
+        />
 
         {prepared.length > 0 && (
           <section className="rhc-mox-stack" aria-labelledby="klaargezet">

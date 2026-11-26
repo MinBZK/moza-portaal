@@ -105,7 +105,12 @@ const MustPage = async ({
       </Paragraph>
 
       <div className="rhc-mox-card">
-        <TopicFilter basePath="/wat-u-moet-doen" tasks={tasks} active={topic} />
+        <TopicFilter
+          basePath="/wat-u-moet-doen"
+          tasks={tasks}
+          active={topic}
+          unit="taken"
+        />
 
         {shown.length === 0 && (
           <Paragraph>

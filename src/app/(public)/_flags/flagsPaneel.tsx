@@ -133,8 +133,8 @@ const FlagsPaneel = ({
           twoWay
           offText="Huidig"
           onText="Nieuw"
-          checked={zichtbareFlags.mox_nieuweHuisstijl}
-          onChange={(nieuw) => zetFlag("mox_nieuweHuisstijl", nieuw)}
+          checked={!zichtbareFlags.mox_huidigeHuisstijl}
+          onChange={(nieuw) => zetFlag("mox_huidigeHuisstijl", !nieuw)}
         />
         <LinkList>
           <LinkListLink href="/demo" icon={<PuzzleIcon key="icon" />}>
