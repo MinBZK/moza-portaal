@@ -81,6 +81,11 @@ const taskBasedMenuPages = new Set([
   "/digitale-assistent",
 ]);
 
+/** Task-based menu: sections that live under one of its entries. */
+const taskBasedParents: Record<string, string> = {
+  lopendezaken: "/wat-wij-voor-u-doen",
+};
+
 /** Label of a segment: from the list, the footer, or the segment without dashes. */
 const labelOf = (segment: string) =>
   breadcrumbLabels[segment] ??
@@ -101,7 +106,7 @@ const Breadcrumb = () => {
   const paths = breadcrumbPaths[pathname] ?? pathname;
   const huidigeKruimel = useHuidigeKruimel();
   const pathNames = paths.split("/").filter((path) => path);
-  const taskBased = useFlag("mox_taakgerichteIngangen");
+  const taskBased = !useFlag("mox_onderwerpenMenu");
 
   // Geen breadcrumbs op home page
   if (pathNames.length == 0) {
@@ -117,6 +122,10 @@ const Breadcrumb = () => {
         ? huidigeKruimel.label
         : labelOf(segment),
   }));
+  const parent = taskBased && taskBasedParents[pathNames[0]];
+  if (parent) {
+    crumbs.unshift({ href: parent, label: labelOf(parent.slice(1)) });
+  }
 
   return (
     <>

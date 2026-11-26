@@ -76,11 +76,13 @@ const ActivityCard = ({
   title,
   intro,
   items,
+  link,
 }: {
   id: string;
   title: string;
   intro: string;
   items: DemoGovernmentActivity[];
+  link?: { href: string; text: string };
 }) => (
   <section
     className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-6"
@@ -90,16 +92,31 @@ const ActivityCard = ({
       {title}
     </Heading>
     <Paragraph>{intro}</Paragraph>
-    <UnorderedList>
-      {items.map((item) => (
-        <UnorderedListItem key={item.id}>
-          {dateText(item.date)}:{" "}
-          <Link href={item.href} className="utrecht-link utrecht-link--html-a">
-            {item.text}
-          </Link>
-        </UnorderedListItem>
-      ))}
-    </UnorderedList>
+    {items.length > 0 && (
+      <UnorderedList>
+        {items.map((item) => (
+          <UnorderedListItem key={item.id}>
+            {dateText(item.date)}:{" "}
+            <Link
+              href={item.href}
+              className="utrecht-link utrecht-link--html-a"
+            >
+              {item.text}
+            </Link>
+          </UnorderedListItem>
+        ))}
+      </UnorderedList>
+    )}
+    {link && (
+      <ActionGroup>
+        <Link
+          href={link.href}
+          className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
+        >
+          {link.text}
+        </Link>
+      </ActionGroup>
+    )}
   </section>
 );
 
@@ -152,14 +169,17 @@ const WeDoPage = async () => {
             items={recent}
           />
         )}
-        {inProgress.length > 0 && (
-          <ActivityCard
-            id="nu-bezig"
-            title="Hier werken wij nu aan"
-            intro="U hoeft hiervoor nu niets te doen. Wij laten het u weten als dat verandert."
-            items={inProgress}
-          />
-        )}
+        <ActivityCard
+          id="lopende-zaken"
+          title="Lopende zaken"
+          intro={
+            inProgress.length > 0
+              ? "Hier werken organisaties nu aan. U hoeft nu niets te doen. Wij laten het u weten als dat verandert."
+              : "Er loopt nu geen zaak waaraan organisaties voor u werken. Uw afgehandelde zaken staan bij Lopende zaken."
+          }
+          items={inProgress}
+          link={{ href: "/lopendezaken", text: "Naar Lopende zaken" }}
+        />
       </div>
 
       {prepared.length > 0 && (

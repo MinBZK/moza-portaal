@@ -3,7 +3,7 @@ import { AccordionProvider, Heading, Paragraph } from "@/components/rhc";
 import { getDemoZaken, getDemoZakenVragen } from "@/demo";
 import ZakenTabel from "./_zakenTabel";
 import ZakenTabs from "./_zakenTabs";
-import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
+import WithFlag from "@/app/(public)/_flags/withFlag";
 
 export const metadata: Metadata = { title: "Lopende zaken" };
 
@@ -21,7 +21,7 @@ const LopendeZakenPage = async () => {
         <ZakenTabel zaken={zaken} soort="lopend" />
       </div>
 
-      <WithoutFlag flag="mox_taakgerichteIngangen">
+      <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
         <div className="mox-faq-card">
           <AccordionProvider
@@ -32,7 +32,7 @@ const LopendeZakenPage = async () => {
             }))}
           />
         </div>
-      </WithoutFlag>
+      </WithFlag>
     </>
   );
 };

@@ -14,7 +14,7 @@ import {
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
 import ActivityLog from "./_activityLog";
-import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
+import WithFlag from "@/app/(public)/_flags/withFlag";
 
 export const metadata: Metadata = { title: "Gegevensdeling en dataverwerking" };
 
@@ -62,7 +62,7 @@ const DataverwerkingPage = async ({
         </UnorderedList>
       </div>
 
-      <WithoutFlag flag="mox_taakgerichteIngangen">
+      <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
         <div className="mox-faq-card">
           <AccordionProvider
@@ -73,7 +73,7 @@ const DataverwerkingPage = async ({
             }))}
           />
         </div>
-      </WithoutFlag>
+      </WithFlag>
     </>
   );
 };

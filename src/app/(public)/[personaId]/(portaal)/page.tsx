@@ -25,7 +25,7 @@ import { formatDatum } from "./berichtenbox/_formatDatum";
 import { stelselTekst } from "./berichtenbox/_lijstPagina";
 import RecenteBerichten from "./_recenteBerichten";
 import PageSearch from "@/layouts/search";
-import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
+import WithFlag from "@/app/(public)/_flags/withFlag";
 
 export const metadata: Metadata = { title: "Home" };
 
@@ -103,7 +103,7 @@ const HomePage = async ({
         )}
       </section>
 
-      {flags.mox_taakgerichteIngangen ? (
+      {!flags.mox_onderwerpenMenu ? (
         <div className="rhc-grid">
           <section
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
@@ -215,7 +215,7 @@ const HomePage = async ({
         </div>
       )}
 
-      <WithoutFlag flag="mox_taakgerichteIngangen">
+      <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
         <div className="mox-faq-card">
           <AccordionProvider
@@ -226,7 +226,7 @@ const HomePage = async ({
             }))}
           />
         </div>
-      </WithoutFlag>
+      </WithFlag>
     </>
   );
 };

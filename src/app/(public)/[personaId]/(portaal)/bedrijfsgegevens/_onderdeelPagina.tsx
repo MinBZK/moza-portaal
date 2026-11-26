@@ -14,7 +14,7 @@ import {
   type DemoBedrijfsdetails,
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
-import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
+import WithFlag from "@/app/(public)/_flags/withFlag";
 
 export type OnderdeelPaginaProps = {
   params: Promise<{ personaId: string }>;
@@ -63,7 +63,7 @@ const OnderdeelPagina = async ({
         </Paragraph>
       </section>
 
-      <WithoutFlag flag="mox_taakgerichteIngangen">
+      <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>
         <div className="mox-faq-card">
           <AccordionProvider
@@ -74,7 +74,7 @@ const OnderdeelPagina = async ({
             }))}
           />
         </div>
-      </WithoutFlag>
+      </WithFlag>
     </>
   );
 };

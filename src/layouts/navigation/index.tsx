@@ -65,8 +65,8 @@ const Navigation = ({
   const open = useMenuOpen();
   const kiesOrganisatie = useKiesOrganisatie(actieveOrganisatieId);
   const metDigitaleAssistent = useFlag("mox_digitaleAssistent");
-  // Prototype: three task-based entries instead of the topic menu items.
-  const taskBased = useFlag("mox_taakgerichteIngangen");
+  // Task-based entries by default; the topic menu is a flag.
+  const taskBased = !useFlag("mox_onderwerpenMenu");
 
   return (
     <SideNav aria-label={isDemo ? "Componenten" : "Hoofdmenu"}>
@@ -111,11 +111,12 @@ const Navigation = ({
                 </SideNavItem>
                 <SideNavItem>
                   <SideNavLink
-                    current={isActief("/wat-wij-voor-u-doen")}
+                    current={isActief("/wat-wij-voor-u-doen", "/lopendezaken")}
                     href="/wat-wij-voor-u-doen"
                   >
                     <HeartHandshakeIcon />
                     Wat wij voor u doen
+                    {lopendeZakenBadge}
                   </SideNavLink>
                 </SideNavItem>
               </SideNavList>

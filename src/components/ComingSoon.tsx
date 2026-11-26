@@ -6,7 +6,7 @@ import {
   UnorderedListItem,
   AccordionProvider,
 } from "@/components/rhc";
-import WithoutFlag from "@/app/(public)/_flags/withoutFlag";
+import WithFlag from "@/app/(public)/_flags/withFlag";
 
 export type Question = { question: string; answer: string };
 
@@ -42,7 +42,7 @@ const ComingSoon = ({
       </UnorderedList>
     </div>
 
-    <WithoutFlag flag="mox_taakgerichteIngangen">
+    <WithFlag flag="mox_onderwerpenMenu">
       <Heading level={2}>Veelgestelde vragen</Heading>
       <div className="mox-faq-card">
         <AccordionProvider
@@ -53,7 +53,7 @@ const ComingSoon = ({
           }))}
         />
       </div>
-    </WithoutFlag>
+    </WithFlag>
   </>
 );
 

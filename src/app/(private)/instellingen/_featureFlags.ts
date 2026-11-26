@@ -42,8 +42,9 @@ export const MOX_FLAGS = [
     werkt: true,
   },
   {
-    key: "mox_taakgerichteIngangen",
-    label: "Taakgerichte ingangen in het menu (moet, kan, doen wij)",
+    key: "mox_onderwerpenMenu",
+    label:
+      "Huidige navigatie met onderwerpen (in plaats van taakgerichte ingangen)",
     groep: "functionaliteit",
     standaard: false,
     werkt: true,

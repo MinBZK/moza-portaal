@@ -5,7 +5,7 @@ import { getDemoZaken } from "./zaken";
 
 /**
  * Tasks for the three task-based entries (prototype, flag
- * mox_taakgerichteIngangen): what the entrepreneur must do, can do, and what
+ * mox_onderwerpenMenu off): what the entrepreneur must do, can do, and what
  * the government does for them. See docs/taakgerichte-ingangen.md and the
  * pattern Taakgerichte navigatie.
  */
