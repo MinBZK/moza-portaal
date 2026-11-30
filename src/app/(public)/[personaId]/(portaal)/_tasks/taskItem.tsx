@@ -1,42 +1,63 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import {
   ActionGroup,
   DataSummary,
   DataSummaryItem,
-  Heading,
   Paragraph,
   Icon,
+  VisuallyHidden,
 } from "@/components/rhc";
 import TextBadge from "@/components/TextBadge";
 import { TASK_TOPICS, type DemoTask } from "@/demo";
 import { formatDatum } from "../berichtenbox/_formatDatum";
 
-/** One task in Wat u moet doen or Wat u kunt doen. The id is the anchor. */
-const TaskItem = ({ task }: { task: DemoTask }) => (
-  <article
-    className="rhc-mox-stack rhc-mox-stack--md"
-    id={task.id}
-    aria-labelledby={`kop-${task.id}`}
-  >
-    <Heading level={3} id={`kop-${task.id}`}>
-      {task.title}
-    </Heading>
-    {(task.actionNeeded || task.prepared || task.fit) && (
+/** Status of a task as text badges. */
+export const TaskBadges = ({ task }: { task: DemoTask }) => (
+  <>
+    {task.actionNeeded && (
+      <TextBadge variant="warning">{task.actionNeeded}</TextBadge>
+    )}
+    {task.prepared && <TextBadge variant="info">Staat klaar</TextBadge>}
+    {task.fit?.level === "good" && (
+      <TextBadge variant="ok">Past goed bij uw bedrijf</TextBadge>
+    )}
+    {task.fit?.level === "maybe" && (
+      <TextBadge>Mogelijk interessant</TextBadge>
+    )}
+  </>
+);
+
+/**
+ * Everything about a task except its title. Without `badges` the badges are
+ * left out, for when they already stand in the heading.
+ */
+export const TaskDetails = ({
+  task,
+  badges = true,
+}: {
+  task: DemoTask;
+  badges?: boolean;
+}) => (
+  <div className="rhc-mox-stack rhc-mox-stack--md">
+    {badges && (task.actionNeeded || task.prepared || task.fit) && (
       <div className="rhc-mox-cluster">
-        {task.actionNeeded && (
-          <TextBadge variant="warning">{task.actionNeeded}</TextBadge>
-        )}
-        {task.prepared && <TextBadge variant="info">Staat klaar</TextBadge>}
-        {task.fit?.level === "good" && (
-          <TextBadge variant="ok">Past goed bij uw bedrijf</TextBadge>
-        )}
-        {task.fit?.level === "maybe" && (
-          <TextBadge>Misschien interessant</TextBadge>
-        )}
+        <TaskBadges task={task} />
       </div>
     )}
-    <Paragraph>{task.reason}</Paragraph>
+    {/* A voluntary task explains what it brings; an obligation says why it applies. */}
+    {task.fit && <Paragraph>{task.reason}</Paragraph>}
     <DataSummary appearance="column">
+      <DataSummaryItem
+        itemKey="Onderwerp"
+        itemValue={TASK_TOPICS[task.topic]}
+      />
+      {!task.fit && (
+        <DataSummaryItem
+          itemKey="Waarom dit voor u geldt"
+          itemValue={task.reason}
+        />
+      )}
       {task.deadline && (
         <DataSummaryItem
           itemKey="Uiterste datum"
@@ -59,17 +80,8 @@ const TaskItem = ({ task }: { task: DemoTask }) => (
           itemValue={task.fit.reason}
         />
       )}
-      <DataSummaryItem
-        itemKey="Onderwerp"
-        itemValue={TASK_TOPICS[task.topic]}
-      />
     </DataSummary>
     {task.prepared && <Paragraph>{task.prepared}</Paragraph>}
-    {task.options && (
-      <Paragraph>
-        Ook mogelijk: {task.options.join(" of ").toLowerCase()}.
-      </Paragraph>
-    )}
     <ActionGroup>
       <Link
         href={task.href}
@@ -79,14 +91,32 @@ const TaskItem = ({ task }: { task: DemoTask }) => (
         <Icon icon="chevron-right" />
       </Link>
     </ActionGroup>
-    {task.legalBasis && (
-      <Paragraph className="rhc-mox-small-text">
-        <Link href="/contact" className="utrecht-link utrecht-link--html-a">
-          Klopt deze taak niet? Neem contact met ons op
-        </Link>
+    {task.options && (
+      <Paragraph>
+        Ook mogelijk:{" "}
+        {task.options.map((option, index) => (
+          <Fragment key={option.href}>
+            {index > 0 && " of "}
+            <Link
+              href={option.href}
+              className="utrecht-link utrecht-link--html-a"
+            >
+              {option.label.toLowerCase()}
+              <VisuallyHidden> bij {task.title}</VisuallyHidden>
+            </Link>
+          </Fragment>
+        ))}
+        .
       </Paragraph>
     )}
-  </article>
+    {task.legalBasis && (
+      <Paragraph className="rhc-mox-small-text">
+        Klopt deze taak niet?{" "}
+        <Link href="/contact" className="utrecht-link utrecht-link--html-a">
+          Neem contact met ons op
+        </Link>
+        .
+      </Paragraph>
+    )}
+  </div>
 );
-
-export default TaskItem;

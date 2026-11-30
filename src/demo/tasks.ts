@@ -29,10 +29,12 @@ export const TASK_TOPICS: Record<DemoTaskTopic, string> = {
   geld: "Subsidies en financiering",
 };
 
+export type DemoTaskOption = { label: string; href: string };
+
 export type DemoTask = {
   id: string;
   title: string;
-  /** Why this applies to this business, in one sentence. */
+  /** Obligation: why it applies to this business. Voluntary: what it brings. */
   reason: string;
   organisation: string;
   topic: DemoTaskTopic;
@@ -45,7 +47,7 @@ export type DemoTask = {
   /** What the government already prepared, shown as "Staat klaar". */
   prepared?: string;
   /** Other things the entrepreneur may do with this task. */
-  options?: string[];
+  options?: DemoTaskOption[];
   /** The law or rule this obligation comes from. */
   legalBasis?: string;
   /** Who does it. Without: the entrepreneur. */
@@ -81,12 +83,19 @@ const mustTasks: DemoTask[] = [
   {
     id: "aangifte-loonheffingen",
     title: "Aangifte loonheffingen doen",
-    reason: "U hebt personeel in dienst.",
+    reason: "U hebt personeel in dienst",
     organisation: "Belastingdienst",
     topic: "belastingen",
     deadline: "2026-04-30",
     actionNeeded: "Herinnering ontvangen",
-    options: ["Uitstel aanvragen"],
+    options: [
+      {
+        label: "Uitstel aanvragen",
+        href: assistant(
+          "Hoe vraag ik uitstel aan voor mijn aangifte loonheffingen?",
+        ),
+      },
+    ],
     legalBasis: "Wet op de loonbelasting 1964",
     onlyFor: "employer",
     href: "/berichtenbox/bericht-0124",
@@ -95,13 +104,18 @@ const mustTasks: DemoTask[] = [
   {
     id: "btw-aangifte-q1",
     title: "Btw-aangifte eerste kwartaal 2026 doen",
-    reason: "Uw onderneming is btw-plichtig.",
+    reason: "Uw onderneming is btw-plichtig",
     organisation: "Belastingdienst",
     topic: "belastingen",
     deadline: "2026-04-30",
     prepared:
       "De digitale assistent kan de aangifte voor u voorbereiden. U controleert en verstuurt zelf.",
-    options: ["Uitstel aanvragen"],
+    options: [
+      {
+        label: "Uitstel aanvragen",
+        href: assistant("Hoe vraag ik uitstel aan voor mijn btw-aangifte?"),
+      },
+    ],
     legalBasis: "Wet op de omzetbelasting 1968",
     handledBy: INTERMEDIARY,
     href: assistant("Hoe bereid ik mijn belastingaangifte voor?"),
@@ -111,7 +125,7 @@ const mustTasks: DemoTask[] = [
     id: "melding-openbare-ruimte",
     title: "Aanvullende gegevens sturen voor uw melding openbare ruimte",
     reason:
-      "De gemeente heeft meer informatie nodig om uw melding af te handelen.",
+      "De gemeente heeft meer informatie nodig om uw melding af te handelen",
     organisation: "Gemeente Lansingerland",
     topic: "omgeving",
     actionNeeded: "Extra informatie opgevraagd",
@@ -122,11 +136,24 @@ const mustTasks: DemoTask[] = [
   {
     id: "naheffingsaanslag-omzetbelasting",
     title: "Naheffingsaanslag omzetbelasting betalen (€1.284)",
-    reason: "U hebt over het eerste kwartaal van 2026 te weinig btw betaald.",
+    reason: "U hebt over het eerste kwartaal van 2026 te weinig btw betaald",
     organisation: "Belastingdienst",
     topic: "belastingen",
     deadline: "2026-05-15",
-    options: ["Bezwaar maken", "Uitstel van betaling aanvragen"],
+    options: [
+      {
+        label: "Bezwaar maken",
+        href: assistant(
+          "Hoe maak ik bezwaar tegen een naheffingsaanslag omzetbelasting?",
+        ),
+      },
+      {
+        label: "Uitstel van betaling aanvragen",
+        href: assistant(
+          "Hoe vraag ik uitstel van betaling aan voor een naheffingsaanslag?",
+        ),
+      },
+    ],
     legalBasis: "Algemene wet inzake rijksbelastingen (AWR)",
     href: "/berichtenbox/bericht-0122",
     linkText: "Bekijk de aanslag",
@@ -134,7 +161,7 @@ const mustTasks: DemoTask[] = [
   {
     id: "productie-enquete",
     title: "Productie-enquête invullen",
-    reason: "Uw bedrijf is gekozen voor dit onderzoek. Meedoen is verplicht.",
+    reason: "Uw bedrijf is gekozen voor dit verplichte onderzoek",
     organisation: "Centraal Bureau voor de Statistiek (CBS)",
     topic: "bedrijfsgegevens",
     deadline: "2026-05-29",
@@ -145,11 +172,18 @@ const mustTasks: DemoTask[] = [
   {
     id: "aangifte-vennootschapsbelasting",
     title: "Aangifte vennootschapsbelasting 2025 doen",
-    reason: "Uw onderneming betaalt vennootschapsbelasting.",
+    reason: "Uw onderneming betaalt vennootschapsbelasting",
     organisation: "Belastingdienst",
     topic: "belastingen",
     deadline: "2026-06-01",
-    options: ["Uitstel aanvragen"],
+    options: [
+      {
+        label: "Uitstel aanvragen",
+        href: assistant(
+          "Hoe vraag ik uitstel aan voor mijn aangifte vennootschapsbelasting?",
+        ),
+      },
+    ],
     legalBasis: "Wet op de vennootschapsbelasting 1969",
     handledBy: INTERMEDIARY,
     onlyFor: "company",
@@ -159,7 +193,7 @@ const mustTasks: DemoTask[] = [
   {
     id: "apk-bedrijfsauto",
     title: "Bedrijfsauto laten keuren (APK)",
-    reason: "Er staat een auto op naam van uw bedrijf.",
+    reason: "Er staat een auto op naam van uw bedrijf",
     organisation: "RDW",
     topic: "vervoer",
     deadline: "2026-06-12",
@@ -171,7 +205,7 @@ const mustTasks: DemoTask[] = [
     id: "informatieplicht-energiebesparing",
     title: "Energiebesparing rapporteren (informatieplicht)",
     reason:
-      "Uw bedrijf gebruikt mogelijk meer dan 50.000 kWh stroom of 25.000 m³ gas per jaar.",
+      "Uw bedrijf gebruikt mogelijk meer dan 50.000 kWh stroom of 25.000 m³ gas per jaar",
     organisation: "Rijksdienst voor Ondernemend Nederland (RVO)",
     topic: "energie",
     deadline: "2026-12-01",
@@ -185,7 +219,7 @@ const mustTasks: DemoTask[] = [
     id: "jaarstukken-deponeren",
     title: "Jaarstukken 2025 deponeren",
     reason:
-      "Uw onderneming is een rechtspersoon die jaarstukken openbaar maakt.",
+      "Uw onderneming is een rechtspersoon die jaarstukken openbaar maakt",
     organisation: "Kamer van Koophandel (KVK)",
     topic: "bedrijfsgegevens",
     deadline: "2026-12-31",
@@ -198,7 +232,7 @@ const mustTasks: DemoTask[] = [
   {
     id: "inschrijving-controleren",
     title: "Uw inschrijving in het Handelsregister controleren",
-    reason: "Uw gegevens moeten kloppen. Andere organisaties gebruiken ze ook.",
+    reason: "Andere organisaties gebruiken uw gegevens, dus die moeten kloppen",
     organisation: "Kamer van Koophandel (KVK)",
     topic: "bedrijfsgegevens",
     legalBasis: "Handelsregisterwet 2007",
@@ -209,11 +243,18 @@ const mustTasks: DemoTask[] = [
     id: "aangifte-inkomstenbelasting",
     title: "Aangifte inkomstenbelasting 2025 doen",
     reason:
-      "U hebt een eenmanszaak, vof of maatschap. Uw winst valt onder de inkomstenbelasting.",
+      "Uw winst valt onder de inkomstenbelasting, want u hebt een eenmanszaak, vof of maatschap",
     organisation: "Belastingdienst",
     topic: "belastingen",
     deadline: "2026-05-01",
-    options: ["Uitstel aanvragen"],
+    options: [
+      {
+        label: "Uitstel aanvragen",
+        href: assistant(
+          "Hoe vraag ik uitstel aan voor mijn aangifte inkomstenbelasting?",
+        ),
+      },
+    ],
     legalBasis: "Wet inkomstenbelasting 2001",
     handledBy: INTERMEDIARY,
     onlyFor: "soleTrader",

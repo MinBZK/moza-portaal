@@ -11,7 +11,7 @@ import {
   getActieveOrganisatie,
   getActievePersona,
 } from "@/app/(public)/_persona";
-import TaskItem from "../_tasks/taskItem";
+import TaskSection from "../_tasks/taskSection";
 import TopicFilter, { isTaskTopic } from "../_tasks/topicFilter";
 
 export const metadata: Metadata = { title: "Wat u kunt doen" };
@@ -42,6 +42,7 @@ const CanPage = async ({
   const shown = topic ? tasks.filter((task) => task.topic === topic) : tasks;
   const prepared = shown.filter((task) => task.prepared);
   const fitting = shown.filter((task) => !task.prepared);
+  const openId = (prepared[0] ?? fitting[0])?.id;
   // Room around an obligation stays with that task; this only points to it.
   const withOptions = mustTasks.filter((task) => task.options);
 
@@ -57,27 +58,18 @@ const CanPage = async ({
           unit="regelingen"
         />
 
-        {prepared.length > 0 && (
-          <section className="rhc-mox-stack" aria-labelledby="klaargezet">
-            <Heading level={2} id="klaargezet">
-              Voor u klaargezet
-            </Heading>
-            {prepared.map((task) => (
-              <TaskItem key={task.id} task={task} />
-            ))}
-          </section>
-        )}
-
-        {fitting.length > 0 && (
-          <section className="rhc-mox-stack" aria-labelledby="past-bij-u">
-            <Heading level={2} id="past-bij-u">
-              Past bij uw bedrijf
-            </Heading>
-            {fitting.map((task) => (
-              <TaskItem key={task.id} task={task} />
-            ))}
-          </section>
-        )}
+        <TaskSection
+          id="klaargezet"
+          title="Voor u klaargezet"
+          tasks={prepared}
+          openId={openId}
+        />
+        <TaskSection
+          id="past-bij-u"
+          title="Past bij uw bedrijf"
+          tasks={fitting}
+          openId={openId}
+        />
 
         {shown.length === 0 && (
           <Paragraph>
@@ -105,7 +97,11 @@ const CanPage = async ({
                   >
                     {task.title}
                   </Link>
-                  : {task.options?.join(" of ").toLowerCase()}
+                  :{" "}
+                  {task.options
+                    ?.map((option) => option.label)
+                    .join(" of ")
+                    .toLowerCase()}
                 </UnorderedListItem>
               ))}
             </UnorderedList>

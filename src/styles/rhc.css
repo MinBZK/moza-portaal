@@ -66,6 +66,10 @@
 	--rhc-sidenav-link-color: var(--rhc-color-foreground-default);
 	--utrecht-separator-color: var(--rhc-color-transparent);
 	--rhc-focus-outline-color: var(--rhc-color-core-500);
+	--utrecht-accordion-section-border-color: var(--rhc-color-cool-grey-300);
+	--utrecht-accordion-section-hover-border-color: var(
+		--rhc-color-cool-grey-400
+	);
 
 	--rhc-mox-landing-hero-background: var(--rhc-color-core-50);
 	--rhc-mox-landing-info-background: var(--rhc-color-core-500);
@@ -132,7 +136,8 @@ h4,
 h5,
 p,
 li,
-dd {
+dd,
+span {
 	max-inline-size: 75ch;
 }
 
@@ -671,10 +676,10 @@ small,
 .rhc-mox-highlight {
 	background-color: color-mix(
 		in srgb,
-		var(--rhc-color-hemelblauw-50) 60%,
+		var(--rhc-color-lintblauw-50) 60%,
 		transparent
 	);
-	border: var(--rhc-border-width-sm) solid var(--rhc-color-hemelblauw-100);
+	border: var(--rhc-border-width-sm) solid var(--rhc-color-lintblauw-100);
 	border-radius: var(--rhc-border-radius-md);
 	display: grid;
 	gap: var(--rhc-space-lg);
@@ -718,20 +723,38 @@ small,
 	h1 {
 		margin-block-end: 0;
 	}
+
+	:is(h1, h2, h3, h4, h5) {
+		max-inline-size: 100%;
+	}
 }
 
-.utrecht-accordion__panel:not([hidden]) {
-	display: grid;
-	gap: var(--rhc-space-lg);
+.utrecht-accordion__panel {
+	margin-block-start: var(--rhc-space-lg);
+	.utrecht-action-group {
+		margin-block-end: var(--rhc-space-xl);
+	}
+	&:not([hidden]) {
+		display: grid;
+		gap: var(--rhc-space-lg);
+	}
 }
 
-/* Some space above a button that is scrolled to the top of the screen. */
 .utrecht-accordion__button {
 	scroll-margin-block-start: var(--rhc-space-xl);
+	.utrecht-accordion__button-label {
+		align-items: center;
+		display: flex;
+	}
+	.rhc-mox-text-badge {
+		margin-inline-start: var(--rhc-space-xl);
+	}
 }
 
+/* Only after the first paint (AccordionProvider): a section that starts open
+   is open right away. */
 @media (prefers-reduced-motion: no-preference) {
-	.rhc-theme.mox-theme .utrecht-accordion {
+	.rhc-theme.mox-theme .rhc-mox-accordion--animated .utrecht-accordion {
 		interpolate-size: allow-keywords;
 
 		.utrecht-accordion__button-icon {
@@ -1056,11 +1079,16 @@ small,
 
 .rhc-mox-card-grid {
 	display: grid;
-	gap: var(--rhc-space-lg);
+	gap: var(--rhc-space-3xl);
 	grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
 	list-style: none;
 	margin: 0;
 	padding: 0;
+}
+
+/* Cards under each other, each over the full width. */
+.rhc-mox-card-grid--stacked {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .mox-card-topic-list {
@@ -1760,13 +1788,13 @@ small,
 }
 
 .rhc-mox-progressbar-track {
-	background-color: var(--rhc-color-hemelblauw-500);
+	background-color: var(--rhc-color-lintblauw-500);
 	block-size: 100%;
 	border-radius: var(--rhc-border-radius-round);
 }
 
 .utrecht-alert--info .rhc-mox-progressbar {
-	border-color: var(--rhc-color-hemelblauw-100);
+	border-color: var(--rhc-color-lintblauw-100);
 }
 
 .utrecht-alert--info .rhc-mox-progressbar-track {
@@ -2129,8 +2157,8 @@ small,
 
 /* --- Icon list: rows with an icon, a title and one line of text --- */
 .rhc-mox-icon-list {
-	border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
-	border-radius: var(--rhc-border-radius-md);
+	/* border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-200);
+	border-radius: var(--rhc-border-radius-md); */
 	display: grid;
 	list-style: none;
 	margin: 0;
@@ -2140,10 +2168,10 @@ small,
 		max-inline-size: none;
 	}
 
-	> li + li {
+	/* > li + li {
 		border-block-start: var(--rhc-border-width-sm) solid
 			var(--rhc-color-cool-grey-200);
-	}
+	} */
 }
 
 .rhc-mox-icon-list__item {
@@ -2177,6 +2205,7 @@ small,
 
 .rhc-mox-icon-list__title {
 	color: var(--rhc-color-foreground-default);
+	font-weight: var(--rhc-text-font-weight-semi-bold);
 }
 
 /* --- Sum: amounts under each other on the right, the outcome below a line --- */
@@ -2276,7 +2305,7 @@ small,
 /* --- Sticky info box --- */
 .rhc-mox-sticky-info-box {
 	align-self: start;
-	background-color: var(--rhc-color-hemelblauw-50);
+	background-color: var(--rhc-color-lintblauw-50);
 	display: grid;
 	gap: var(--rhc-space-md);
 	inset-block-start: var(--rhc-space-xl);
@@ -2548,6 +2577,9 @@ small,
 /* --- Number badge --- */
 /* RHC sets max(token, 1rem); this lets the token go below 1rem. */
 .rhc-theme .nl-number-badge {
+	background-color: var(--rhc-color-lintblauw-50);
+	border: var(--rhc-border-width-sm) solid var(--rhc-color-lintblauw-500);
+	color: var(--rhc-color-lintblauw-500);
 	font-size: var(--nl-number-badge-font-size);
 }
 
@@ -2557,26 +2589,33 @@ small,
 	align-items: center;
 	background-color: var(--rhc-color-cool-grey-100);
 	border: var(--rhc-border-width-sm) solid var(--rhc-color-foreground-default);
-	border-radius: var(--rhc-border-radius-md);
+	border-radius: var(--rhc-border-radius-round);
 	color: var(--rhc-color-foreground-default);
 	display: inline-flex;
+	font-size: var(--rhc-text-font-size-xs);
+	font-weight: var(--rhc-text-font-weight-regular);
 	gap: var(--rhc-space-sm);
 	line-height: var(--rhc-text-line-height-sm);
-	padding-block: var(--rhc-space-md);
-	padding-inline: var(--rhc-space-lg);
+	padding-block: var(--rhc-space-xs);
+	padding-inline: var(--rhc-space-md);
 	vertical-align: baseline;
 }
 
-:not(.rhc-mox-cluster, .rhc-data-summary__item-key, summary)
+:not(
+		.rhc-mox-cluster,
+		.utrecht-accordion__button-label,
+		.rhc-data-summary__item-key,
+		summary
+	)
 	> *
 	+ .rhc-mox-text-badge {
 	margin-inline-start: var(--rhc-space-sm);
 }
 
 .rhc-mox-text-badge--info {
-	--utrecht-icon-color: var(--utrecht-alert-icon-info-color);
-	background-color: var(--rhc-color-hemelblauw-50);
-	border-color: var(--rhc-color-hemelblauw-500);
+	--utrecht-icon-color: var(--rhc-color-lintblauw-500);
+	background-color: var(--rhc-color-lintblauw-50);
+	border-color: var(--rhc-color-lintblauw-500);
 }
 
 .rhc-mox-text-badge--ok {
