@@ -14,6 +14,7 @@ import {
 } from "@/components/rhc";
 import type { DemoBericht } from "@/demo";
 import BerichtRij from "./berichtenbox/_berichtRij";
+import LaadTabel from "./berichtenbox/_laadTabel";
 import {
   bronnenVan,
   useDruppelen,
@@ -32,6 +33,22 @@ import {
 import { ketenFoutTekst, useKeten } from "./berichtenbox/_useKeten";
 
 const AANTAL = 5;
+
+const tabelkop = (
+  <TableHeader>
+    <TableRow>
+      <TableHeaderCell scope="col">
+        <VisuallyHidden>Gemarkeerd</VisuallyHidden>
+      </TableHeaderCell>
+      <TableHeaderCell scope="col">Afzender</TableHeaderCell>
+      <TableHeaderCell scope="col">Onderwerp</TableHeaderCell>
+      <TableHeaderCell scope="col">Datum</TableHeaderCell>
+      <TableHeaderCell scope="col">
+        <VisuallyHidden>Bijlage</VisuallyHidden>
+      </TableHeaderCell>
+    </TableRow>
+  </TableHeader>
+);
 
 /**
  * De vijf nieuwste berichten uit de berichtenbox. Net als in de berichtenbox worden
@@ -84,11 +101,13 @@ const RecenteBerichten = ({
     : nagebootst.bezig;
   const voortgang = stelsel ? keten.voortgang : nagebootst.voortgang;
 
-  if (!staat || !inbox || (stelsel && bezig && !voortgang)) {
-    return <Paragraph role="status">Wij halen uw berichten op.</Paragraph>;
-  }
-
-  if (bezig) return <OphaalVoortgang voortgang={voortgang} />;
+  if (!staat || !inbox || bezig)
+    return (
+      <>
+        <OphaalVoortgang voortgang={voortgang} />
+        <LaadTabel regels={AANTAL} />
+      </>
+    );
 
   if (keten.fout)
     return (
@@ -136,19 +155,7 @@ const RecenteBerichten = ({
       ) : (
         <div className="rhc-mox-table-container">
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHeaderCell scope="col">
-                  <VisuallyHidden>Gemarkeerd</VisuallyHidden>
-                </TableHeaderCell>
-                <TableHeaderCell scope="col">Afzender</TableHeaderCell>
-                <TableHeaderCell scope="col">Onderwerp</TableHeaderCell>
-                <TableHeaderCell scope="col">Datum</TableHeaderCell>
-                <TableHeaderCell scope="col">
-                  <VisuallyHidden>Bijlage</VisuallyHidden>
-                </TableHeaderCell>
-              </TableRow>
-            </TableHeader>
+            {tabelkop}
             <TableBody>
               {recent.map((bericht) => {
                 const gemarkeerd = isGemarkeerd(staat, bericht.id);

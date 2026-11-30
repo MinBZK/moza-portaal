@@ -78,6 +78,7 @@ import ProgressBar from "@/components/ProgressBar";
 import RangeSlider from "@/components/RangeSlider";
 import ChangedValue from "@/components/ChangedValue";
 import StepNavigation from "@/components/StepNavigation";
+import Skeleton from "@/components/Skeleton";
 import Spinner from "@/components/Spinner";
 import InfoToggletip from "@/components/InfoToggletip";
 import FieldLabel from "@/components/FieldLabel";
@@ -149,7 +150,7 @@ const Options = ({ options }: { options: Option[] }) => (
       </TableHeader>
       <TableBody>
         {options.map(([name, type, standard, description]) => (
-          <TableRow key={name}>
+          <TableRow key={`${name} ${type}`}>
             <TableCell>
               <code>{name}</code>
             </TableCell>
@@ -2087,6 +2088,31 @@ const ComponentsDemoPage = () => {
           </Paragraph>
         </>
       ),
+    },
+    {
+      name: "Skeleton",
+      file: "src/components/Skeleton.tsx",
+      description: [
+        "Grijze balken op de plek van inhoud die nog laadt, zoals de recente berichten op de homepage. Zo verspringt de pagina niet als de inhoud er is.",
+        <>
+          Eén <code>&lt;p&gt;</code>; de balken zijn een achtergrond, één per
+          tekstregel. Met een label meldt een schermlezer het wachten als{" "}
+          <code>role=&quot;status&quot;</code>. Zonder label is het skelet
+          verborgen voor schermlezers, voor als het wachten al ergens anders
+          gemeld wordt. Bij <code>prefers-reduced-motion</code> knippert het
+          niet.
+        </>,
+      ],
+      options: [
+        [
+          "label",
+          "string",
+          "–",
+          "Statusmelding voor schermlezers, zoals Wij halen uw berichten op.",
+        ],
+        ["lines", "number", "3", "Aantal balken"],
+      ],
+      example: <Skeleton label="Voorbeeld wordt geladen" lines={4} />,
     },
     {
       name: "RangeSlider",
