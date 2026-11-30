@@ -40,6 +40,13 @@ export default async function RootLayout({
         <SkipLink href="#hoofd-inhoud">Naar de hoofdinhoud</SkipLink>
         {children}
         <Footer />
+        {/* Fixed in the corner; last in the DOM, so last in the tab order. */}
+        <a
+          className="prototype-temp-poc-banner"
+          href="https://www.mijnoverheidzakelijk.nl/"
+        >
+          Proof of Concept
+        </a>
         <MovedNotice />
       </body>
     </html>

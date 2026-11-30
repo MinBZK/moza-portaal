@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -23,6 +23,7 @@ import {
   getActievePersona,
 } from "@/app/(public)/_persona";
 import { formatDatum } from "../berichtenbox/_formatDatum";
+import PageSearch from "@/layouts/search";
 
 export const metadata: Metadata = { title: "Wat wij voor u doen" };
 
@@ -49,21 +50,12 @@ const ItemGrid = ({ items }: { items: DemoWeDoItem[] }) => (
   </ul>
 );
 
-type IconName = ComponentProps<typeof Icon>["icon"];
-
 /** Compact rows for things the user only needs to know, not act on. */
-const ItemList = ({
-  items,
-  icon,
-}: {
-  items: DemoWeDoItem[];
-  icon: IconName;
-}) => (
+const ItemList = ({ items }: { items: DemoWeDoItem[] }) => (
   <ul className="rhc-mox-icon-list">
     {items.map((item) => (
       <li key={item.id}>
         <Link href={item.href} className="rhc-mox-icon-list__item">
-          <Icon icon={icon} />
           <span className="rhc-mox-icon-list__text">
             <span className="rhc-mox-icon-list__title">{item.title}</span>
             <span>{item.text}</span>
@@ -71,33 +63,32 @@ const ItemList = ({
               Organisatie: {item.organisation}
             </small>
           </span>
-          <Icon icon="chevron-right" />
         </Link>
       </li>
     ))}
   </ul>
 );
 
-/** A group of items. With an icon as a compact list, without as cards. */
+/** A group of items: as a compact list, or as cards. */
 const Section = ({
   id,
   title,
   intro,
   items,
-  icon,
+  list = false,
 }: {
   id: string;
   title: string;
   intro: string;
   items: DemoWeDoItem[];
-  icon?: IconName;
+  list?: boolean;
 }) => (
   <section className="rhc-mox-stack" aria-labelledby={id}>
     <Heading level={2} id={id} className="rhc-mox-group-heading">
       {title}
     </Heading>
     <Paragraph>{intro}</Paragraph>
-    {icon ? <ItemList items={items} icon={icon} /> : <ItemGrid items={items} />}
+    {list ? <ItemList items={items} /> : <ItemGrid items={items} />}
   </section>
 );
 
@@ -215,7 +206,7 @@ const WeDoPage = async ({
               <ActivitySection
                 id="sinds-laatste-bezoek"
                 title="Sinds uw laatste bezoek"
-                intro="Dit deden organisaties met de gegevens van uw bedrijf."
+                intro="Dit deden organisaties met de gegevens van uw bedrijf:"
                 items={recent}
               />
             ),
@@ -264,7 +255,7 @@ const WeDoPage = async ({
           title="Dit regelen wij al voor u"
           intro="Hiervoor hoeft u niets aan te vragen."
           items={alreadyDone}
-          icon="circle-check"
+          list
         />
       ),
     },
@@ -277,7 +268,7 @@ const WeDoPage = async ({
           title="Dit houden wij voor u bij"
           intro="Verandert er iets dat voor uw bedrijf belangrijk is? Dan laten wij het u weten."
           items={keepingTrack}
-          icon="bel"
+          list
         />
       ),
     },
@@ -290,7 +281,7 @@ const WeDoPage = async ({
           title="Wat wij met uw gegevens doen"
           intro="Hier ziet u welke organisatie welke gegevens van uw bedrijf gebruikte."
           items={dataUse}
-          icon="gegevensuitwisseling"
+          list
         />
       ),
     },
@@ -300,8 +291,9 @@ const WeDoPage = async ({
   return (
     <>
       <Heading level={1}>Wat wij voor u doen</Heading>
+      <PageSearch />
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-grid__gap-2xl">
         <nav aria-label="Onderdelen van Wat wij voor u doen">
           <ul className="rhc-mox-tabs">
             {parts.map((part, index) => (

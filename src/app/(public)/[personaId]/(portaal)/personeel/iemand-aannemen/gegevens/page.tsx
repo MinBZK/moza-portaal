@@ -7,6 +7,7 @@ import Bronnen from "./_bronnen";
 import Stappen from "../_stappen";
 import { TAAK_TITEL } from "../_taakTitel";
 import { vul, werkgeverVan } from "../_werkgever";
+import PageSearch from "@/layouts/search";
 
 export const metadata: Metadata = {
   title: "Kandidaat selecteren - Iemand aannemen - Personeel en rollen",
@@ -37,6 +38,7 @@ const GegevensPage = async () => {
   return (
     <>
       <Heading level={1}>{TAAK_TITEL}</Heading>
+      <PageSearch />
       <div className="rhc-mox-card">
         <Stappen huidige={1} />
         <Bronnen perSituatie={perSituatie} />

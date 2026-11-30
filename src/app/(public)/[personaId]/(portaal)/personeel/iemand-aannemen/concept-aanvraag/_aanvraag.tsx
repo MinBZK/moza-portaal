@@ -32,6 +32,7 @@ import {
 } from "../_useAannemen";
 import { INGEDIEND_OP, nieuweZaakStand, zaakAanmaken } from "../_zaakStart";
 import { datumNL, euroHeel, type Werkgever } from "../_werkgever";
+import PageSearch from "@/layouts/search";
 
 const NAAM: Record<RegelingId, string> = {
   lks: "Loonkostensubsidie",
@@ -471,6 +472,7 @@ const AanvraagInhoud = ({
     return (
       <>
         <Heading level={1}>{TAAK_TITEL}</Heading>
+        <PageSearch />
         <div className="rhc-mox-card">
           <Stappen huidige={2} />
           <Paragraph>
@@ -488,6 +490,7 @@ const AanvraagInhoud = ({
   return (
     <>
       <Heading level={1}>{TAAK_TITEL}</Heading>
+      <PageSearch />
       <div className="rhc-mox-card">
         <Stappen huidige={2} />
         {!bekend && !resultaat.fout ? (

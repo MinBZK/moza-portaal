@@ -106,7 +106,7 @@ const HomePage = async ({
       </section>
 
       {!flags.mox_onderwerpenMenu ? (
-        <div className="rhc-grid">
+        <div className="rhc-grid rhc-grid__margin-xl">
           <section
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-4"
             aria-labelledby="home-moet"

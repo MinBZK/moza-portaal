@@ -141,7 +141,7 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 			display: none;
 		}
 
-		@media (width < 768px) {
+		@media (width < 980px) {
 			.rhc-language-navigation__trigger {
 				color: var(--rhc-color-light-cool-grey-900);
 				padding-inline-start: 0;

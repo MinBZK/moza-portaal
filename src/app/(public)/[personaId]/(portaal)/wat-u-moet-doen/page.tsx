@@ -17,6 +17,8 @@ import {
 import { formatDatum } from "../berichtenbox/_formatDatum";
 import TaskSection from "../_tasks/taskSection";
 import TopicFilter, { isTaskTopic } from "../_tasks/topicFilter";
+import PageSearch from "@/layouts/search";
+import { taskQuestions } from "@/layouts/search/pageSuggestions";
 
 export const metadata: Metadata = { title: "Wat u moet doen" };
 
@@ -74,12 +76,13 @@ const MustPage = async ({
   return (
     <>
       <Heading level={1}>Wat u moet doen</Heading>
+      <PageSearch pageSuggestions={taskQuestions(shown, "/wat-u-moet-doen")} />
       <Paragraph>
         Dit moet uw bedrijf volgens de wet regelen. Wat het eerst moet, staat
         bovenaan.
       </Paragraph>
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-grid__gap-2xl">
         <TopicFilter
           basePath="/wat-u-moet-doen"
           tasks={tasks}

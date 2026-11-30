@@ -16,6 +16,7 @@ import {
 import { ExternalLink } from "@/app/(footer)/_article";
 import PersoneelZaak from "./iemand-aannemen/_personeelZaak";
 import { TAAK_TITEL } from "./iemand-aannemen/_stappen";
+import PageSearch from "@/layouts/search";
 
 export const metadata: Metadata = { title: "Personeel en rollen" };
 
@@ -43,6 +44,7 @@ const PersoneelPage = async () => {
   return (
     <>
       <Heading level={1}>Personeel en rollen</Heading>
+      <PageSearch />
 
       <PersoneelZaak
         zaken={{

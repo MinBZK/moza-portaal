@@ -18,13 +18,11 @@ export const TaskBadges = ({ task }: { task: DemoTask }) => (
     {task.actionNeeded && (
       <TextBadge variant="warning">{task.actionNeeded}</TextBadge>
     )}
-    {task.prepared && <TextBadge variant="info">Staat klaar</TextBadge>}
+    {task.prepared && <TextBadge variant="ok">Staat klaar</TextBadge>}
     {task.fit?.level === "good" && (
       <TextBadge variant="ok">Past goed bij uw bedrijf</TextBadge>
     )}
-    {task.fit?.level === "maybe" && (
-      <TextBadge>Mogelijk interessant</TextBadge>
-    )}
+    {task.fit?.level === "maybe" && <TextBadge>Mogelijk interessant</TextBadge>}
   </>
 );
 

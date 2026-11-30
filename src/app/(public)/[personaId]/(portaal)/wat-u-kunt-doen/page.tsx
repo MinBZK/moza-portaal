@@ -13,6 +13,8 @@ import {
 } from "@/app/(public)/_persona";
 import TaskSection from "../_tasks/taskSection";
 import TopicFilter, { isTaskTopic } from "../_tasks/topicFilter";
+import PageSearch from "@/layouts/search";
+import { taskQuestions } from "@/layouts/search/pageSuggestions";
 
 export const metadata: Metadata = { title: "Wat u kunt doen" };
 
@@ -49,8 +51,9 @@ const CanPage = async ({
   return (
     <>
       <Heading level={1}>Wat u kunt doen</Heading>
+      <PageSearch pageSuggestions={taskQuestions(shown, "/wat-u-kunt-doen")} />
 
-      <div className="rhc-mox-card">
+      <div className="rhc-mox-card rhc-grid__gap-2xl">
         <TopicFilter
           basePath="/wat-u-kunt-doen"
           tasks={tasks}
@@ -86,7 +89,13 @@ const CanPage = async ({
             <Paragraph>
               Bij sommige verplichtingen kunt u uitstel vragen of bezwaar maken.
               U vindt die mogelijkheid bij de taak in{" "}
-              <strong>Wat u moet doen</strong>.
+              <Link
+                href="/wat-u-moet-doen"
+                className="utrecht-link utrecht-link--html-a"
+              >
+                Wat u moet doen
+              </Link>
+              .
             </Paragraph>
             <UnorderedList>
               {withOptions.map((task) => (

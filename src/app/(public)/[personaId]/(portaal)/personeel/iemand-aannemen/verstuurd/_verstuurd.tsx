@@ -13,6 +13,7 @@ import type { DemoAannemen } from "@/demo";
 import { situatieVan, type TaakId, type VanzelfId } from "../_route";
 import { useAannemen, zaakVan } from "../_useAannemen";
 import { datumNL } from "../_werkgever";
+import PageSearch from "@/layouts/search";
 
 const BESLUIT = {
   gemeente:
@@ -67,6 +68,7 @@ const Verstuurd = ({
     return (
       <>
         <Heading level={1}>Bedankt, uw dossier is ingediend</Heading>
+        <PageSearch />
         <Alert type="ok">
           <Paragraph>
             U hoeft niets te versturen. Hieronder staat wat er nu gebeurt.
@@ -111,6 +113,7 @@ const Verstuurd = ({
     return (
       <>
         <Heading level={1}>Nog niets ingediend</Heading>
+        <PageSearch />
         <Paragraph>
           U hebt uw dossier nog niet ingediend. Controleer uw gegevens en kies{" "}
           <strong>Dossier indienen</strong>.
@@ -136,6 +139,7 @@ const Verstuurd = ({
   return (
     <>
       <Heading level={1}>Bedankt, uw aanvraag is verstuurd</Heading>
+      <PageSearch />
       <Alert type="ok">
         <Paragraph>
           De aanvraag {onderwerp} is verstuurd naar {organisatie}

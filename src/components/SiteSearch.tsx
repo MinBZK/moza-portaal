@@ -241,7 +241,6 @@ const SiteSearch = ({
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => choose(option)}
     >
-      {option.kind === "page" && <Icon icon="vraagteken" />}
       {option.kind === "recent" && <Icon icon="klok" />}
       {option.kind === "query" && <Icon icon="zoek" />}
       {option.kind === "assistant" && <DigitalAssistantIcon />}

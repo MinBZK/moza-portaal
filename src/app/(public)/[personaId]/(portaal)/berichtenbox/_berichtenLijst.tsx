@@ -527,7 +527,10 @@ const BerichtenLijst = ({
       storing?.scenario === "geen" ? null : gesorteerd.length === 0 ? (
         <Paragraph>
           {zoekterm ? (
-            `Er zijn geen berichten gevonden met “${zoek.trim()}”. Probeer een ander woord.`
+            <>
+              Er zijn geen berichten gevonden met <strong>{zoek.trim()}</strong>
+              . Probeer een ander woord.
+            </>
           ) : afzender ? (
             <>
               Er zijn geen berichten van deze afzender. Kies bij{" "}

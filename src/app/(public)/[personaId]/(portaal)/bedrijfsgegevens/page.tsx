@@ -20,6 +20,7 @@ import {
 } from "@/app/(public)/_persona";
 import NextLink from "next/link";
 import WithFlag from "@/app/(public)/_flags/withFlag";
+import PageSearch from "@/layouts/search";
 
 export const metadata: Metadata = { title: "Bedrijfsgegevens" };
 
@@ -37,6 +38,7 @@ const OndernemingsgegevensPage = async () => {
   return (
     <>
       <Heading level={1}>Bedrijfsgegevens</Heading>
+      <PageSearch />
       <Paragraph>
         Dit weet de overheid over uw organisatie. De gegevens komen van de KVK
         en de Belastingdienst.
@@ -59,7 +61,7 @@ const OndernemingsgegevensPage = async () => {
           )}
         </DataSummary>
 
-        <Paragraph>
+        <Paragraph className="rhc-mox-small-text">
           Uw contactgegevens staan bij{" "}
           <Link inline href="/contactvoorkeuren">
             Contactvoorkeuren
@@ -68,7 +70,6 @@ const OndernemingsgegevensPage = async () => {
         </Paragraph>
       </div>
 
-      <Heading level={2}>Meer over uw onderneming</Heading>
       <div className="rhc-grid">
         {onderdelen.map(({ id, titel, beschrijving, href }) => (
           <section
@@ -76,7 +77,7 @@ const OndernemingsgegevensPage = async () => {
             className="rhc-mox-card rhc-grid__cell rhc-grid__cell-t-6"
             aria-labelledby={`onderdeel-${id}`}
           >
-            <Heading level={3} id={`onderdeel-${id}`}>
+            <Heading level={2} id={`onderdeel-${id}`}>
               {titel}
             </Heading>
             <Paragraph>{beschrijving}</Paragraph>
@@ -86,7 +87,6 @@ const OndernemingsgegevensPage = async () => {
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
               >
                 {titel}
-                <Icon icon="chevron-right" />
               </NextLink>
             </ActionGroup>
           </section>

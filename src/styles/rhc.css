@@ -89,187 +89,13 @@
 
 	--rhc-data-summary-item-border-width: 0;
 	--utrecht-textbox-border-width: 2px;
-	--utrecht-textbox-border-radius: var(--rhc-border-radius-md);
-	--utrecht-button-border-radius: var(--rhc-border-radius-md);
+	--utrecht-textbox-border-radius: var(--rhc-border-radius-sm);
+	--utrecht-button-border-radius: var(--rhc-border-radius-sm);
 
 	--rhc-focus-outline-style: dotted;
 	--rhc-focus-outline-width: 3px;
 
 	--rhc-navigation-list-item-label-font-size: var(--rhc-text-font-size-max-md);
-}
-
-/* ==== Focus ============================================================== */
-
-/* Same ring as the RHC link button, for elements without their own. */
-:where(.rhc-theme) :focus-visible {
-	border-radius: var(--rhc-border-radius-md);
-	box-shadow: 0 0 0 var(--rhc-focus-outline-width)
-		var(--rhc-focus-inverse-outline-color);
-	outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
-		var(--rhc-focus-outline-color);
-	outline-offset: var(--rhc-focus-outline-offset);
-}
-
-/* ==== Typography ========================================================= */
-
-.rhc-paragraph,
-p,
-li {
-	a:not(.utrecht-button-link) {
-		color: var(--rhc-color-lintblauw-500);
-		text-decoration: underline;
-		text-decoration-color: var(--rhc-color-lintblauw-200);
-		text-decoration-skip-ink: all;
-		text-underline-offset: 3px;
-
-		&:hover {
-			color: var(--rhc-color-light-lintblauw-700);
-			text-decoration-color: var(--rhc-color-lintblauw-700);
-		}
-	}
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-p,
-li,
-dd,
-span {
-	max-inline-size: 75ch;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-	color: var(--rhc-color-cool-grey-600) !important;
-}
-
-/* ==== Forms ============================================================== */
-.utrecht-textbox[type="date"] {
-	max-inline-size: 20ch;
-}
-
-.utrecht-textbox {
-	max-inline-size: 100%;
-}
-
-/* Width that fits the expected answer. On the text input itself, or on the
-   form field around it (className of FormFieldTextInput): then only the
-   input gets narrower, not the label, description or error message. */
-:is(
-	.utrecht-textbox.rhc-mox-textbox--sm,
-	.rhc-mox-textbox--sm .utrecht-textbox
-) {
-	max-inline-size: 12ch;
-}
-
-:is(
-	.utrecht-textbox.rhc-mox-textbox--md,
-	.rhc-mox-textbox--md .utrecht-textbox
-) {
-	max-inline-size: 24ch;
-}
-
-:is(
-	.utrecht-textbox.rhc-mox-textbox--lg,
-	.rhc-mox-textbox--lg .utrecht-textbox
-) {
-	max-inline-size: 48ch;
-}
-
-/* Fixed text before the value, such as € for an amount. Only visual: the
-   label names the unit, so a screen reader does not read it out. */
-.rhc-mox-textbox--prefix {
-	--_rhc-mox-textbox-padding: var(
-		--utrecht-textbox-padding-inline-start,
-		var(--utrecht-form-control-padding-inline-start, var(--rhc-space-md))
-	);
-
-	.utrecht-form-field__input {
-		position: relative;
-	}
-
-	.utrecht-form-field__input::before {
-		align-items: center;
-		color: var(--rhc-color-foreground-subtle);
-		content: var(--rhc-mox-textbox-prefix) / "";
-		display: flex;
-		inset-block: 0;
-		inset-inline-start: var(--_rhc-mox-textbox-padding);
-		pointer-events: none;
-		position: absolute;
-	}
-
-	.utrecht-textbox {
-		padding-inline-start: calc(var(--_rhc-mox-textbox-padding) + 1.5ch);
-	}
-}
-
-.rhc-mox-textbox--euro {
-	--rhc-mox-textbox-prefix: "€";
-}
-
-.utrecht-form-label:not(
-	:where(.utrecht-form-label--checkbox, .utrecht-form-label--radio)
-),
-/* A single checkbox is a question in itself, unlike an option in a group. */
-.utrecht-form-label--checkbox:not(
-	:where(fieldset, [role="group"], .rhc-checkbox-group) *
-) {
-	font-weight: var(--rhc-text-font-weight-medium);
-}
-
-.rhc-theme.mox-theme .rhc-form-field .utrecht-form-field__description {
-	--utrecht-form-field-description-margin-block-start: var(--rhc-space-xs);
-
-	color: var(--rhc-color-cool-grey-700);
-	font-size: var(--rhc-text-font-size-sm);
-}
-
-.rhc-theme.mox-theme .rhc-form-field {
-	--rhc-mox-invalid-background-color: color-mix(
-		in srgb,
-		var(--rhc-color-rood-50) 40%,
-		var(--rhc-color-wit)
-	);
-	--utrecht-select-invalid-background-color: var(
-		--rhc-mox-invalid-background-color
-	);
-	--utrecht-textarea-invalid-background-color: var(
-		--rhc-mox-invalid-background-color
-	);
-	--utrecht-textbox-invalid-background-color: var(
-		--rhc-mox-invalid-background-color
-	);
-}
-
-.utrecht-form-field--radio,
-.utrecht-form-field--checkbox {
-	row-gap: 0;
-}
-
-.rhc-form-field-radio-option__input > .utrecht-radio-button {
-	margin-inline-end: 0;
-}
-
-.utrecht-form-fieldset {
-	.utrecht-form-fieldset__fieldset {
-		display: grid;
-		gap: var(--rhc-space-md);
-	}
-
-	.utrecht-form-fieldset__legend {
-		margin-block-end: var(--rhc-space-md);
-	}
-}
-
-.utrecht-checkbox {
-	background-color: var(--rhc-color-wit);
 }
 
 /* ==== Layout ============================================================= */
@@ -284,10 +110,20 @@ body {
 	font-weight: var(--rhc-text-font-weight-default);
 	line-height: var(--rhc-text-line-height-md);
 	min-block-size: 100dvh;
-	row-gap: var(--rhc-space-lg);
+	@media (width >=980px) {
+		row-gap: var(--rhc-space-lg);
+	}
 
 	> .utrecht-page-body {
 		flex: 1 0 auto;
+	}
+}
+
+.rhc-skip-link {
+	margin-block-start: var(--rhc-space-md);
+	margin-inline-start: var(--rhc-space-md);
+	&:focus-visible {
+		background-color: var(--rhc-color-cool-grey-200);
 	}
 }
 
@@ -356,6 +192,7 @@ main {
 
 	.utrecht-page-header__content,
 	.utrecht-page-body__content {
+		padding-block-end: var(--rhc-space-2xl);
 		padding-inline: var(--rhc-mox-page-margin);
 	}
 
@@ -378,9 +215,14 @@ main {
 
 /* --- Header --- */
 .rhc-theme.mox-theme {
+	.rhc-logo {
+		margin-block-end: var(--rhc-space-xl);
+	}
 	.rhc-nav-bar__container {
 		border-block-end-color: var(--rhc-color-cool-grey-300);
 		border-block-end-width: var(--rhc-border-width-lg);
+
+		padding-inline: var(--rhc-space-md);
 	}
 	.rhc-mox-header-organizations__trigger {
 		background: transparent;
@@ -408,6 +250,13 @@ main {
 		margin-inline-end: var(--rhc-space-2xl);
 	}
 
+	.utrecht-page-header {
+		--rhc-nav-bar-link-padding-block-start: var(--rhc-space-lg);
+		--rhc-nav-bar-link-padding-block-end: var(--rhc-space-lg);
+		--rhc-nav-bar-link-padding-inline-start: var(--rhc-space-lg);
+		--rhc-nav-bar-link-padding-inline-end: var(--rhc-space-lg);
+	}
+
 	.rhc-nav-bar {
 		gap: 0;
 	}
@@ -415,17 +264,40 @@ main {
 	.rhc-nav-bar__link {
 		align-items: center;
 		background: transparent;
+		border-radius: var(--rhc-border-radius-sm);
 		display: inline-flex;
 		gap: var(--rhc-space-sm);
 		text-decoration: none;
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-color-cool-grey-200);
+		}
+		&:active {
+			background-color: var(--rhc-color-cool-grey-300);
+		}
 	}
 
 	.rhc-language-navigation {
 		margin-inline-start: auto;
 	}
 
+	/* As high as the links in the header. */
+	.utrecht-page-header .rhc-language-navigation__trigger {
+		padding-block: var(--rhc-nav-bar-link-padding-block-start)
+			var(--rhc-nav-bar-link-padding-block-end);
+		padding-inline: var(--rhc-nav-bar-link-padding-inline-start)
+			var(--rhc-nav-bar-link-padding-inline-end);
+	}
+
 	.rhc-language-navigation__trigger {
 		text-decoration: none;
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-color-cool-grey-200);
+		}
+		&:active {
+			background-color: var(--rhc-color-cool-grey-300);
+		}
 	}
 
 	.utrecht-page-header .rhc-nav-bar > :has(> .rhc-language-navigation) {
@@ -438,38 +310,247 @@ main {
 		position: relative;
 	}
 
+	/* In the header it unfolds below the button. */
 	.utrecht-page-header .rhc-language-navigation__list {
+		border-radius: var(--rhc-border-radius-sm);
+		box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-300);
 		inset-block-start: 100%;
 		inset-inline-end: 0;
 		max-inline-size: none;
 		min-inline-size: max-content;
 		position: absolute;
+		z-index: 1;
 	}
 
-	@media (width < 768px) {
+	/* Every language choice: in the header and in the menu. */
+	.rhc-language-navigation__list {
+		/* RHC puts the hover background of the other languages on the li. */
+		li:active {
+			background-color: var(--rhc-color-cool-grey-300);
+		}
+		a {
+			text-decoration: none;
+			&[aria-current] {
+				background: var(--rhc-color-cool-grey-100);
+				font-weight: var(--rhc-text-font-weight-semi-bold);
+
+				&:hover,
+				&:focus-visible {
+					background: var(--rhc-color-cool-grey-200);
+				}
+				&:active {
+					background: var(--rhc-color-cool-grey-300);
+				}
+			}
+		}
+	}
+
+	@media (width < 980px) {
 		.rhc-mox-header-account {
 			display: none;
 		}
 	}
 
-	@media (width < 768px) {
+	@media (width < 980px) {
 		.utrecht-page-header .rhc-nav-bar__heading {
 			display: none;
 		}
 
+		/* The small lint of RHC: 40px wide. */
 		.utrecht-page-header .rhc-logo {
-			--rhc-logo-image-block-size: calc(var(--rhc-size-2-lint) / 2);
-			--rhc-logo-image-inline-size: calc(var(--rhc-size-lint) / 2);
-			--rhc-logo-title-padding-block-start: calc(var(--rhc-size-lint) / 2);
-			margin-block-end: var(--rhc-space-md);
+			--rhc-logo-image-block-size: var(--rhc-size-min-2-lint);
+			--rhc-logo-image-inline-size: var(--rhc-size-min-lint);
+			--rhc-logo-title-padding-block-start: var(
+				--rhc-logo-title-min-padding-block-start
+			);
 		}
 	}
 
-	@media (width >=768px) {
+	@media (width >=980px) {
 		.utrecht-page-header .rhc-logo__caption {
 			display: none;
 		}
 	}
+}
+
+/* ==== Focus ============================================================== */
+
+/* Same ring as the RHC link button, for elements without their own. */
+:where(.rhc-theme) :focus-visible {
+	border-radius: var(--rhc-border-radius-md);
+	box-shadow: 0 0 0 var(--rhc-focus-outline-width)
+		var(--rhc-focus-inverse-outline-color);
+	outline: var(--rhc-focus-outline-width) var(--rhc-focus-outline-style)
+		var(--rhc-focus-outline-color);
+	outline-offset: var(--rhc-focus-outline-offset);
+}
+
+/* ==== Typography ========================================================= */
+
+.rhc-paragraph,
+p,
+li {
+	a:not(.utrecht-button-link) {
+		color: var(--rhc-color-lintblauw-500);
+		text-decoration: underline;
+		text-decoration-color: var(--rhc-color-lintblauw-200);
+		text-decoration-skip-ink: all;
+		text-underline-offset: 3px;
+
+		&:hover {
+			color: var(--rhc-color-light-lintblauw-700);
+			text-decoration-color: var(--rhc-color-lintblauw-700);
+		}
+	}
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+li,
+dd,
+span {
+	max-inline-size: 75ch;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	color: var(--rhc-color-cool-grey-600) !important;
+}
+
+/* ==== Forms ============================================================== */
+button {
+	cursor: pointer;
+}
+.utrecht-textbox[type="date"] {
+	max-inline-size: 20ch;
+}
+
+.utrecht-textbox {
+	max-inline-size: 100%;
+}
+
+/* Width that fits the expected answer. On the text input itself, or on the
+   form field around it (className of FormFieldTextInput): then only the
+   input gets narrower, not the label, description or error message. */
+:is(
+	.utrecht-textbox.rhc-mox-textbox--sm,
+	.rhc-mox-textbox--sm .utrecht-textbox
+) {
+	max-inline-size: 12ch;
+}
+
+:is(
+	.utrecht-textbox.rhc-mox-textbox--md,
+	.rhc-mox-textbox--md .utrecht-textbox
+) {
+	max-inline-size: 24ch;
+}
+
+:is(
+	.utrecht-textbox.rhc-mox-textbox--lg,
+	.rhc-mox-textbox--lg .utrecht-textbox
+) {
+	max-inline-size: 48ch;
+}
+
+/* Fixed text before the value, such as € for an amount. Only visual: the
+   label names the unit, so a screen reader does not read it out. */
+.rhc-mox-textbox--prefix {
+	--_rhc-mox-textbox-padding: var(
+		--utrecht-textbox-padding-inline-start,
+		var(--utrecht-form-control-padding-inline-start, var(--rhc-space-md))
+	);
+
+	.utrecht-form-field__input {
+		position: relative;
+	}
+
+	.utrecht-form-field__input::before {
+		align-items: center;
+		color: var(--rhc-color-foreground-subtle);
+		content: var(--rhc-mox-textbox-prefix) / "";
+		display: flex;
+		inset-block: 0;
+		inset-inline-start: var(--_rhc-mox-textbox-padding);
+		pointer-events: none;
+		position: absolute;
+	}
+
+	.utrecht-textbox {
+		padding-inline-start: calc(var(--_rhc-mox-textbox-padding) + 1.5ch);
+	}
+}
+
+.rhc-mox-textbox--euro {
+	--rhc-mox-textbox-prefix: "€";
+}
+
+.rhc-form-field-select {
+	border-radius: var(--rhc-border-radius-sm);
+}
+.utrecht-form-label:not(
+	:where(.utrecht-form-label--checkbox, .utrecht-form-label--radio)
+),
+/* A single checkbox is a question in itself, unlike an option in a group. */
+.utrecht-form-label--checkbox:not(
+	:where(fieldset, [role="group"], .rhc-checkbox-group) *
+) {
+	font-weight: var(--rhc-text-font-weight-medium);
+}
+
+.rhc-theme.mox-theme .rhc-form-field .utrecht-form-field__description {
+	--utrecht-form-field-description-margin-block-start: var(--rhc-space-xs);
+
+	color: var(--rhc-color-cool-grey-700);
+	font-size: var(--rhc-text-font-size-sm);
+}
+
+.rhc-theme.mox-theme .rhc-form-field {
+	--rhc-mox-invalid-background-color: color-mix(
+		in srgb,
+		var(--rhc-color-rood-50) 40%,
+		var(--rhc-color-wit)
+	);
+	--utrecht-select-invalid-background-color: var(
+		--rhc-mox-invalid-background-color
+	);
+	--utrecht-textarea-invalid-background-color: var(
+		--rhc-mox-invalid-background-color
+	);
+	--utrecht-textbox-invalid-background-color: var(
+		--rhc-mox-invalid-background-color
+	);
+}
+
+.utrecht-form-field--radio,
+.utrecht-form-field--checkbox {
+	row-gap: 0;
+}
+
+.rhc-form-field-radio-option__input > .utrecht-radio-button {
+	margin-inline-end: 0;
+}
+
+.utrecht-form-fieldset {
+	.utrecht-form-fieldset__fieldset {
+		display: grid;
+		gap: var(--rhc-space-md);
+	}
+
+	.utrecht-form-fieldset__legend {
+		margin-block-end: var(--rhc-space-md);
+	}
+}
+
+.utrecht-checkbox {
+	background-color: var(--rhc-color-wit);
 }
 
 /* --- Navigation --- */
@@ -510,6 +591,9 @@ main {
 	}
 	.rhc-side-nav__link {
 		align-items: flex-start;
+		border-radius: var(--rhc-border-radius-sm);
+		inline-size: 100%;
+		padding-inline-start: var(--rhc-space-lg);
 		text-decoration: none;
 		.utrecht-icon {
 			svg {
@@ -517,6 +601,17 @@ main {
 				flex: none;
 				inline-size: var(--rhc-size-icon-md);
 			}
+		}
+		&[aria-current] {
+			background-color: var(--rhc-color-cool-grey-100);
+			font-weight: var(--rhc-text-font-weight-semi-bold);
+		}
+		&:hover,
+		&:focus-visible {
+			background-color: var(--rhc-color-cool-grey-200);
+		}
+		&:active {
+			background-color: var(--rhc-color-cool-grey-300);
 		}
 	}
 
@@ -528,9 +623,18 @@ main {
 		display: none;
 	}
 
-	@media (width < 768px) {
+	@media (width < 980px) {
+		.utrecht-page-header:has(> .rhc-mox-menu-button) {
+			position: relative;
+		}
+
+		/* Next to the logo instead of above it. */
 		.rhc-mox-menu-button {
 			display: inline-flex;
+			inset-block-start: 0;
+			inset-inline-start: var(--rhc-mox-page-margin, 0);
+			position: absolute;
+			z-index: 1;
 		}
 
 		.rhc-mox-menu-lists:not(.rhc-mox-menu-lists--open) {
@@ -549,15 +653,16 @@ main {
 		}
 	}
 
-	@media (width >=768px) {
+	@media (width >=980px) {
 		.rhc-mox-menu-account {
 			display: none;
 		}
 	}
 
 	.rhc-mox-menu-heading {
-		color: var(--rhc-color-foreground-subtle);
-		font-size: var(--rhc-text-font-size-sm);
+		font-size: var(--rhc-text-font-size-md);
+		font-weight: var(--rhc-text-font-weight-semi-bold);
+		margin-block-end: var(--rhc-space-sm);
 		padding-inline: var(--rhc-sidenav-link-padding-inline-start, 0);
 	}
 
@@ -573,6 +678,14 @@ main {
 	.rhc-mox-menu-account .rhc-language-navigation {
 		margin-inline: var(--rhc-space-md) 0;
 		position: static;
+	}
+
+	@media (width < 980px) {
+		.rhc-mox-menu-account .rhc-language-navigation__trigger {
+			inline-size: 100%;
+			justify-content: start;
+			padding-block: 0;
+		}
 	}
 }
 
@@ -672,11 +785,11 @@ small,
 	--rhc-mox-skeleton-bar-size: 1.25em;
 	--rhc-mox-skeleton-gap: calc(1lh - var(--rhc-mox-skeleton-bar-size));
 
-	background-color: var(--rhc-color-cool-grey-200);
+	background-color: var(--rhc-color-cool-grey-100);
 	background-image: linear-gradient(
 		90deg,
 		transparent,
-		var(--rhc-color-cool-grey-100),
+		var(--rhc-color-cool-grey-50),
 		transparent
 	);
 	background-position: -100% 0;
@@ -759,6 +872,20 @@ small,
 
 /* ==== Components ========================================================= */
 
+/* Lists */
+
+.utrecht-unordered-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rhc-space-xs);
+	padding-inline-start: var(--rhc-space-xl);
+}
+.utrecht-unordered-list__item {
+	&::marker {
+		color: var(--rhc-color-cool-grey-600);
+	}
+}
+
 /* --- Accordion --- */
 .utrecht-accordion {
 	h1 {
@@ -772,6 +899,7 @@ small,
 
 .utrecht-accordion__panel {
 	margin-block-start: var(--rhc-space-lg);
+	padding-inline: var(--rhc-space-4xl);
 	.utrecht-action-group {
 		margin-block-end: var(--rhc-space-xl);
 	}
@@ -782,13 +910,25 @@ small,
 }
 
 .utrecht-accordion__button {
+	align-items: baseline;
+	gap: var(--rhc-space-lg);
 	scroll-margin-block-start: var(--rhc-space-xl);
 	.utrecht-accordion__button-label {
 		align-items: center;
 		display: flex;
 	}
 	.rhc-mox-text-badge {
-		margin-inline-start: var(--rhc-space-xl);
+		margin-inline-start: var(--rhc-space-md);
+	}
+	&[aria-expanded="true"] {
+		background-color: var(--rhc-color-cool-grey-100) !important;
+	}
+	&:hover,
+	&:focus-visible {
+		background-color: var(--rhc-color-cool-grey-200) !important;
+	}
+	&:active {
+		background-color: var(--rhc-color-cool-grey-300) !important;
 	}
 }
 
@@ -830,6 +970,13 @@ small,
 /* Centred instead of baseline: an icon at the start would move the baseline. */
 .rhc-theme.mox-theme .utrecht-action-group {
 	align-items: center;
+	@media (width <=768px) {
+		a,
+		button {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+	}
 }
 
 /* Verder is first in the HTML: at the block start when wrapped, at the inline end in a row. */
@@ -1243,15 +1390,19 @@ small,
 		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
 
-	&:hover,
 	&.utrecht-listbox__option--active {
-		background-color: var(--rhc-color-lintblauw-50);
+		background-color: var(--rhc-color-cool-grey-100);
 		color: inherit;
+		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
 
-	&.utrecht-listbox__option--active {
-		box-shadow: inset var(--rhc-border-width-md) 0 0
-			var(--rhc-color-lintblauw-500);
+	&:hover {
+		background-color: var(--rhc-color-cool-grey-200);
+		color: inherit;
+	}
+	&:active {
+		background-color: var(--rhc-color-cool-grey-300);
+		color: inherit;
 	}
 }
 
@@ -1535,13 +1686,11 @@ small,
 
 .rhc-mox-dropdown__menu {
 	background-color: var(--rhc-mox-dropdown-background, var(--rhc-color-wit));
-	border: var(--rhc-border-width-sm) solid
-		var(--rhc-mox-dropdown-border-color, var(--rhc-color-cool-grey-300));
-	border-radius: var(--rhc-border-radius-md);
-	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-400);
+	border: var(--rhc-border-width-sm) solid var(--rhc-color-cool-grey-400);
+	border-radius: var(--rhc-border-radius-sm);
+	box-shadow: 0 0 6px 0 var(--rhc-color-light-cool-grey-300);
 	list-style: none;
 	min-inline-size: max-content;
-	padding: var(--rhc-space-2xs);
 
 	&:popover-open {
 		display: grid;
@@ -1575,7 +1724,7 @@ small,
 	background-color: transparent;
 	border: 0;
 	border-radius: var(--rhc-border-radius-md);
-	color: var(--rhc-color-foreground-default);
+	color: var(--rhc-color-lintblauw-500);
 	cursor: pointer;
 	display: flex;
 	font: inherit;
@@ -1586,13 +1735,6 @@ small,
 	padding-inline: var(--rhc-space-xl);
 	text-align: start;
 	white-space: nowrap;
-
-	&:hover {
-		background-color: var(
-			--rhc-mox-dropdown-item-hover-background,
-			var(--rhc-color-cool-grey-100)
-		);
-	}
 
 	&:focus-visible {
 		outline: var(--utrecht-focus-outline-width)
@@ -1608,9 +1750,23 @@ small,
 	&[aria-current="true"] {
 		background-color: var(
 			--rhc-mox-dropdown-item-selected-background,
-			var(--rhc-color-wit)
+			var(--rhc-color-cool-grey-100)
 		);
 		font-weight: var(--rhc-text-font-weight-semi-bold);
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(
+			--rhc-mox-dropdown-item-hover-background,
+			var(--rhc-color-cool-grey-200)
+		);
+	}
+	&:active {
+		background-color: var(
+			--rhc-mox-dropdown-item-active-background,
+			var(--rhc-color-cool-grey-300)
+		);
 	}
 }
 
@@ -1657,7 +1813,11 @@ small,
 			select,
 			textarea,
 			[role="button"],
-			[tabindex]:not([tabindex="-1"], dialog)
+			[role="option"],
+			[tabindex]:not([tabindex="-1"], dialog),
+			.rhc-language-navigation__list__item,
+			.rhc-mox-row-linked,
+			.rhc-nav-bar__link
 		) {
 		transition-duration: var(--rhc-mox-transition-duration);
 		transition-property:
@@ -1704,6 +1864,9 @@ small,
 .rhc-theme.mox-theme {
 	.utrecht-button-link {
 		align-items: flex-start;
+	}
+	.utrecht-link-button {
+		border-radius: var(--rhc-border-radius-sm);
 	}
 	.rhc-mox-link-button--danger {
 		--utrecht-link-button-color: var(--rhc-color-rood-500);
@@ -2218,10 +2381,24 @@ small,
 .rhc-mox-icon-list__item {
 	align-items: start;
 	column-gap: var(--rhc-space-md);
-	display: grid;
-	grid-template-columns: auto 1fr auto;
+	display: flex;
 	padding-block: var(--rhc-space-md);
 	padding-inline: var(--rhc-space-md);
+	.rhc-mox-icon-list__title {
+		color: var(--rhc-color-foreground-link);
+		font-size: var(--rhc-text-font-size-md);
+		margin-block-end: var(--rhc-space-sm);
+		text-decoration-line: underline;
+		text-decoration-skip-ink: all;
+		text-decoration-thickness: 1px;
+	}
+	&:hover,
+	&:focus-visible {
+		background-color: var(--rhc-color-cool-grey-200);
+	}
+	&:active {
+		background-color: var(--rhc-color-cool-grey-300);
+	}
 }
 
 .rhc-mox-icon-list a.rhc-mox-icon-list__item {
@@ -2241,6 +2418,7 @@ small,
 
 .rhc-mox-icon-list__text {
 	display: grid;
+	flex: 1;
 	row-gap: var(--rhc-space-2xs);
 }
 
@@ -2531,9 +2709,12 @@ small,
 	box-shadow: inset 0 calc(-1 * var(--rhc-border-width-lg)) 0
 		var(--rhc-color-cool-grey-300);
 	display: flex;
-	gap: var(--rhc-space-xl);
+	gap: var(--rhc-space-sm);
 	overflow-x: auto;
 	overscroll-behavior-inline: contain;
+	/* Holds hidden text in the tabs, such as the unit of a number badge, so it
+	  scrolls with the tabs instead of widening the page. */
+	position: relative;
 	scroll-padding-inline: var(--rhc-space-md);
 	scrollbar-width: thin;
 
@@ -2559,27 +2740,46 @@ small,
 	}
 }
 
+/* Every tab as high as the highest, such as one with a number badge. */
+.rhc-mox-tabs > li {
+	display: flex;
+}
+
 .rhc-mox-tab {
 	--utrecht-link-text-decoration: none;
 	--utrecht-link-hover-text-decoration: none;
 	--utrecht-link-focus-text-decoration: none;
 	align-items: center;
+	background-clip: padding-box;
 	background-color: var(--rhc-color-wit);
+	/* Room for the line of the tabs; the background stops above it. */
+	border-block-end: var(--rhc-border-width-lg) solid transparent;
+	border-start-end-radius: var(--rhc-border-radius-sm);
+	border-start-start-radius: var(--rhc-border-radius-sm);
 	display: flex;
 	gap: var(--rhc-space-md);
-	padding: var(--rhc-space-md);
+	padding: var(--rhc-space-md) var(--rhc-space-lg);
 	scroll-margin-inline: var(--rhc-mox-tabs-fade);
 	text-decoration: none !important;
 	white-space: nowrap;
-
+	&[aria-current] {
+		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-100);
+		background-color: var(--rhc-color-cool-grey-100);
+		border-block-end-color: var(--rhc-color-lintblauw-500);
+		font-weight: var(--rhc-text-font-weight-semi-bold);
+	}
+	&:hover,
+	&:focus-visible {
+		/* Utrecht sets the background of a focused link with this property. */
+		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-200);
+		background-color: var(--rhc-color-cool-grey-200);
+	}
+	&:active {
+		--utrecht-link-focus-background-color: var(--rhc-color-cool-grey-300);
+		background-color: var(--rhc-color-cool-grey-300);
+	}
 	&:focus-visible {
 		outline-offset: calc(-1 * var(--utrecht-focus-outline-width, 2px));
-	}
-
-	&[aria-current] {
-		border-block-end: var(--rhc-border-width-lg) solid
-			var(--rhc-color-lintblauw-500);
-		font-weight: var(--rhc-text-font-weight-semi-bold);
 	}
 }
 
@@ -2637,9 +2837,16 @@ small,
 	font-weight: var(--rhc-text-font-weight-regular);
 	gap: var(--rhc-space-sm);
 	line-height: var(--rhc-text-line-height-sm);
-	padding-block: var(--rhc-space-xs);
+	min-inline-size: min-content;
+	overflow: hidden;
+	padding-block: var(--rhc-space-sm);
 	padding-inline: var(--rhc-space-md);
+	text-overflow: ellipsis;
 	vertical-align: baseline;
+	white-space: nowrap;
+	.utrecht-icon {
+		align-self: baseline;
+	}
 }
 
 :not(
@@ -2904,8 +3111,12 @@ small,
 	.rhc-mox-row-linked {
 		position: relative;
 
-		&:hover {
-			background-color: var(--rhc-color-cool-grey-50);
+		&:hover,
+		&:has(:focus-visible) {
+			background-color: var(--rhc-color-cool-grey-200);
+		}
+		&:active {
+			background-color: var(--rhc-color-cool-grey-300);
 		}
 
 		:is(button, .rhc-mox-dropdown__trigger) {
@@ -2914,10 +3125,15 @@ small,
 		}
 	}
 
-	.rhc-mox-row-linked__link::after {
-		content: "";
-		inset: 0;
-		position: absolute;
+	.rhc-mox-row-linked__link {
+		&:hover {
+			text-decoration-thickness: unset;
+		}
+		&::after {
+			content: "";
+			inset: 0;
+			position: absolute;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

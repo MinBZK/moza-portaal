@@ -87,11 +87,13 @@ export const Dropdown = ({
  * One choice in a Dropdown. Closes the menu and then runs onSelect. With
  * `selected` the item is a choice out of several: the chosen one gets a
  * check mark and aria-current, the others keep the space for it, so the
- * texts line up.
+ * texts line up. Without `checkMark` the chosen one only stands out by its
+ * background and weight, and no space is kept.
  */
 export const DropdownItem = ({
   icon,
   selected,
+  checkMark = true,
   keepOpen = false,
   onSelect,
   children,
@@ -99,6 +101,8 @@ export const DropdownItem = ({
   icon?: ReactNode;
   /** Only for a choice out of several, such as the organisation. */
   selected?: boolean;
+  /** Check mark in front of the chosen one; only with `selected`. */
+  checkMark?: boolean;
   /** Keep the menu open after the click. */
   keepOpen?: boolean;
   onSelect?: () => void;
@@ -118,7 +122,7 @@ export const DropdownItem = ({
       >
         {selected === undefined ? (
           icon
-        ) : selected ? (
+        ) : !checkMark ? null : selected ? (
           <CheckIcon />
         ) : (
           <span className="rhc-mox-dropdown__icon-space" aria-hidden="true" />

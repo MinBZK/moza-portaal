@@ -123,6 +123,7 @@ const Header = ({
                         <DropdownItem
                           key={organisatie.id}
                           selected={organisatie.id === actieveOrganisatieId}
+                          checkMark={false}
                           onSelect={() => kies(organisatie)}
                         >
                           {organisatie.handelsnaam}
@@ -158,12 +159,6 @@ const Header = ({
             )}
           </NavBar>
         </div>
-        <a
-          className="prototype-temp-poc-banner"
-          href="https://www.mijnoverheidzakelijk.nl/"
-        >
-          Proof of Concept
-        </a>
       </header>
     </>
   );

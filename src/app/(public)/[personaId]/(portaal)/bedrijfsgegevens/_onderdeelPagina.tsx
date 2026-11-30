@@ -15,6 +15,7 @@ import {
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
 import WithFlag from "@/app/(public)/_flags/withFlag";
+import PageSearch from "@/layouts/search";
 
 export type OnderdeelPaginaProps = {
   params: Promise<{ personaId: string }>;
@@ -45,6 +46,7 @@ const OnderdeelPagina = async ({
   return (
     <>
       <Heading level={1}>{onderdeel.titel}</Heading>
+      <PageSearch />
       <Paragraph>
         <Link href="/bedrijfsgegevens">
           <Icon icon="chevron-left" />

@@ -1745,6 +1745,12 @@ const ComponentsDemoPage = () => {
           "Keuze uit meerdere: vinkje en aria-current bij de gekozen optie",
         ],
         [
+          "DropdownItem checkMark",
+          "boolean",
+          "true",
+          "Vinkje voor de gekozen optie; zonder valt die alleen op door achtergrond en vet, zoals bij de organisatiekeuze",
+        ],
+        [
           "DropdownItem keepOpen",
           "boolean",
           "false",
