@@ -38,6 +38,7 @@ import {
   usePlanUitval,
   useUitval,
 } from "./_demoSimulatie";
+import LaadTabel from "./_laadTabel";
 import MapDialog from "./_mapDialog";
 import OphaalVoortgang, {
   useNagebootstOphalen,
@@ -245,7 +246,12 @@ const BerichtenLijst = ({
   const voortgang = stelsel ? stelsel.voortgang : nagebootst.voortgang;
 
   if (!staat || (stelsel?.bezig && !stelsel.voortgang)) {
-    return <Paragraph role="status">Wij halen uw berichten op.</Paragraph>;
+    return (
+      <div className="rhc-mox-stack rhc-mox-stack--2xl">
+        <OphaalVoortgang voortgang={null} />
+        <LaadTabel regels={PAGINA_GROOTTE} acties={weergave === "inbox"} />
+      </div>
+    );
   }
 
   const naarEerstePagina = () => {
@@ -497,7 +503,12 @@ const BerichtenLijst = ({
         </div>
       )}
 
-      {bezig && <OphaalVoortgang voortgang={voortgang} />}
+      {bezig && (
+        <>
+          <OphaalVoortgang voortgang={voortgang} />
+          <LaadTabel regels={PAGINA_GROOTTE} acties={weergave === "inbox"} />
+        </>
+      )}
 
       <div aria-live="polite" className="rhc-visually-hidden">
         {nieuwBericht && !bezig

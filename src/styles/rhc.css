@@ -315,7 +315,8 @@ main {
 	}
 }
 
-:is(.rhc-mox-stack, .rhc-mox-row-gap, .rhc-mox-card) > :is(div, p, span):empty {
+:is(.rhc-mox-stack, .rhc-mox-row-gap, .rhc-mox-card)
+	> :is(div, p, span):empty:not(.rhc-mox-skeleton) {
 	position: absolute;
 }
 
@@ -660,6 +661,46 @@ small,
 @keyframes rhc-mox-spin {
 	to {
 		transform: rotate(1turn);
+	}
+}
+
+/* --- Skeleton --- */
+/* One bar per line of text: the mask cuts the background into bars, so no
+   extra elements are needed. A lighter band moves over the bars from left to
+   right. */
+.rhc-mox-skeleton {
+	--rhc-mox-skeleton-bar-size: 1.25em;
+	--rhc-mox-skeleton-gap: calc(1lh - var(--rhc-mox-skeleton-bar-size));
+
+	background-color: var(--rhc-color-cool-grey-200);
+	background-image: linear-gradient(
+		90deg,
+		transparent,
+		var(--rhc-color-cool-grey-100),
+		transparent
+	);
+	background-position: -100% 0;
+	background-repeat: no-repeat;
+	background-size: 50% 100%;
+	block-size: calc(
+		var(--rhc-mox-skeleton-lines) * var(--rhc-mox-skeleton-bar-size) +
+			(var(--rhc-mox-skeleton-lines) - 1) * var(--rhc-mox-skeleton-gap)
+	);
+	mask: repeating-linear-gradient(
+		#000 0 var(--rhc-mox-skeleton-bar-size),
+		transparent 0
+			calc(var(--rhc-mox-skeleton-bar-size) + var(--rhc-mox-skeleton-gap))
+	);
+	max-inline-size: unset;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: rhc-mox-skeleton-shimmer 2s ease-in-out infinite;
+	}
+}
+
+@keyframes rhc-mox-skeleton-shimmer {
+	to {
+		background-position: 200% 0;
 	}
 }
 

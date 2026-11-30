@@ -66,8 +66,17 @@ export const useNagebootstOphalen = (
   return { bezig: !klaar, voortgang };
 };
 
+/** Without voortgang the number of organisations is not known yet. */
 const OphaalVoortgang = ({ voortgang }: { voortgang: Voortgang | null }) => {
-  const { bronnen = 0, klaar = 0, gevonden = 0 } = voortgang ?? {};
+  if (!voortgang)
+    return (
+      <Alert type="info">
+        <Paragraph>Wij halen uw berichten op bij de organisaties.</Paragraph>
+        <ProgressBar label="Berichten ophalen" />
+      </Alert>
+    );
+
+  const { bronnen, klaar, gevonden } = voortgang;
 
   return (
     <Alert type="info">
