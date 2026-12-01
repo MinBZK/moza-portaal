@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import PublicPage from "./(public)/_landing";
 import Dashboard from "./(private)/dashboard";
 import PrivateLayout from "./(private)/_layout";
-import PublicLayout from "./(public)/_layout";
+import { PublicLayout } from "./(public)/[personaId]/layout";
 
 export default async function Page() {
   const session = await auth();

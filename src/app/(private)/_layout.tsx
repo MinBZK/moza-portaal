@@ -29,7 +29,7 @@ export default async function PrivateLayout({
     <Providers session={session}>
       <FlagsProvider flags={flags}>
         <Header kvk={kvk!} kvkOpties={kvkOpties} metMenu />
-        {/* Zelfde opbouw als de PublicLayout in (public)/_layout.tsx */}
+        {/* Zelfde opbouw als de PublicLayout in (public)/[personaId]/layout.tsx */}
         <main id="hoofd-inhoud" className="utrecht-page-body">
           <div className="utrecht-page-body__content">
             <div className="rhc-grid">
