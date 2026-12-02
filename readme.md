@@ -23,6 +23,16 @@ Deployments lopen via het ZAD platform. Zie: https://zad.rijksapp.nl/dashboard. 
 
 Zodra er een PR in Github geopend wordt, wordt er een preview-deployment afgetrapt die gezien kan worden op een URL zoals. Zie de PR URL in Github om te zien wat de URL is. Deze URLs zijn niet bedoeld om naar te verwijzen voor de lange termijn. Zodra er een nieuwe preview-deployment uitgevoerd wordt, worden de oude opgeruimd.
 
+### Image lokaal draaien
+
+Elke build maakt een image voor `linux/amd64` (ZAD) en `linux/arm64` (Mac met Apple silicon). Docker kiest zelf het juiste platform. De tag `pr-<nummer>` wijst naar de laatste build van een PR, `main` naar de laatste handmatige deployment van main.
+
+```sh
+docker run --rm -p 3000:3000 --env-file .env.docker ghcr.io/minbzk/moza-portaal:pr-123
+```
+
+Zet in `.env.docker` de variabelen uit `example.env.local`, zonder aanhalingstekens rond de waarden: `--env-file` neemt die letterlijk over. De site draait dan op http://localhost:3000.
+
 ### Main
 
 De main branch kan gedeployed worden door naar het project in Github te gaan, naar de tab 'actions'.
