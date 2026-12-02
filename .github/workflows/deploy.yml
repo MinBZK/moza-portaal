@@ -26,30 +26,31 @@ concurrency:
   group: deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || (github.event_name == 'push' && 'ux-fork' || 'main') }}
 
 jobs:
+  # Bouwt de image voor amd64 (ZAD) en arm64 (Apple silicon) naast elkaar,
+  # elk op een runner met die processor. Emulatie met QEMU is vele malen trager.
   build:
     if: github.event.action != 'closed' && (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
+    name: build (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read # code uitchecken
       packages: write # image naar GHCR pushen
-    outputs:
-      image: ${{ steps.image.outputs.name }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # GHCR accepteert alleen image-namen in kleine letters (MinBZK -> minbzk).
-      # Elke commit krijgt een eigen tag (<deployment>-<sha>), anders ziet ZAD
-      # geen wijziging en blijft de oude container draaien. De tag <deployment>
-      # wijst altijd naar de laatste build en wordt gebruikt bij het opruimen.
       - name: Bepaal image-naam
         id: image
-        env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          base="${REGISTRY}/${GITHUB_REPOSITORY,,}"
-          echo "name=${base}:${DEPLOYMENT_NAME}-${HEAD_SHA::7}" >> "$GITHUB_OUTPUT"
-          echo "latest=${base}:${DEPLOYMENT_NAME}" >> "$GITHUB_OUTPUT"
+          echo "base=${REGISTRY}/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
           echo "build-date=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
@@ -62,23 +63,92 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Zonder tag pushen: de job merge zet beide platformen onder één tag.
       - name: Build and push
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          platforms: linux/${{ matrix.arch }}
           build-args: |
             COMMIT_SHA=${{ github.event.pull_request.head.sha || github.sha }}
             BUILD_DATE=${{ steps.image.outputs.build-date }}
-          push: true
-          tags: |
-            ${{ steps.image.outputs.name }}
-            ${{ steps.image.outputs.latest }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          tags: ${{ steps.image.outputs.base }}
+          outputs: type=image,push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,scope=${{ matrix.arch }},mode=max
+
+      - name: Bewaar digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/digests"
+          touch "${RUNNER_TEMP}/digests/${DIGEST#sha256:}"
+
+      - name: Upload digest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  # Zet de images van beide platformen onder één tag. Docker kiest bij een
+  # pull zelf het juiste platform, ook op een Mac met Apple silicon.
+  merge:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write # tags naar GHCR pushen
+    outputs:
+      image: ${{ steps.image.outputs.name }}
+    steps:
+      - name: Download digests
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      # Elke commit krijgt een eigen tag (<deployment>-<sha>), anders ziet ZAD
+      # geen wijziging en blijft de oude container draaien. De tag <deployment>
+      # wijst altijd naar de laatste build en wordt gebruikt bij het opruimen.
+      - name: Bepaal image-naam
+        id: image
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          base="${REGISTRY}/${GITHUB_REPOSITORY,,}"
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          echo "name=${base}:${DEPLOYMENT_NAME}-${HEAD_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "latest=${base}:${DEPLOYMENT_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Maak multi-platform image
+        working-directory: ${{ runner.temp }}/digests
+        env:
+          BASE: ${{ steps.image.outputs.base }}
+          NAME: ${{ steps.image.outputs.name }}
+          LATEST: ${{ steps.image.outputs.latest }}
+        run: |
+          refs=()
+          for digest in *; do refs+=("${BASE}@sha256:${digest}"); done
+          docker buildx imagetools create -t "$NAME" -t "$LATEST" "${refs[@]}"
+          docker buildx imagetools inspect "$NAME"
 
   deploy-preview:
     if: github.event.action != 'closed'
-    needs: build
+    needs: merge
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -96,7 +166,7 @@ jobs:
           project-id: ${{ env.ZAD_PROJECT_ID }}
           deployment-name: ${{ env.DEPLOYMENT_NAME }}
           component: ${{ env.ZAD_COMPONENT }}
-          image: ${{ needs.build.outputs.image }}
+          image: ${{ needs.merge.outputs.image }}
           # Neem instellingen (env vars, poort) over van de vaste deployment "proef"
           clone-from: proef
           comment-on-pr: ${{ github.event_name == 'pull_request' }}
