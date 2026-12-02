@@ -3903,8 +3903,9 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
           zonder aanpassingen.
         </>,
         <>
-          De layout van het portaal (<code>src/app/(public)/_layout.tsx</code>)
-          zet het menu in <code>rhc-grid__cell-t-3</code> en de inhoud in{" "}
+          De layout van het portaal (
+          <code>src/app/(public)/[personaId]/layout.tsx</code>) zet het menu in{" "}
+          <code>rhc-grid__cell-t-3</code> en de inhoud in{" "}
           <code>rhc-grid__cell-t-9 rhc-mox-main-container</code>. Op een breed
           scherm is dat 3 en 9 kolommen, op een middelbreed scherm 2 en 6. Op
           een smal scherm is de inhoud vol breed en zit het menu achter de knop

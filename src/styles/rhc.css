@@ -24,6 +24,7 @@
 	--rhc-mox-font-weight-medium: 500;
 	--rhc-mox-transition-duration: 150ms;
 	--rhc-mox-transition-easing: ease-out;
+	--rhc-mox-border-radius-button: 8px;
 	--rhc-mox-target-size-min: 1.5rem;
 
 	--rhc-mox-step-size: calc(var(--rhc-size-icon-lg) * 1.25);
