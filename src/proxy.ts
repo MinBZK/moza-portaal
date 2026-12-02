@@ -70,7 +70,9 @@ export function proxy(req: NextRequest) {
 
   const personaId = req.cookies.get("personaId")?.value;
 
-  if (personaId) {
+  const isV1Route = pathname === "/v1" || pathname.startsWith("/v1/");
+
+  if (personaId && !isV1Route) {
     const prefix = `/${encodeURIComponent(personaId)}`;
 
     //removing persona from visible URL

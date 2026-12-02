@@ -1,4 +1,4 @@
-import PublicLayout from "@/app/(public)/_layout";
+import { PublicLayout } from "@/app/(public)/[personaId]/layout";
 
 /**
  * Pages from the footer for a visitor without a persona. With a persona the
