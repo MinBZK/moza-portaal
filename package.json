@@ -9,6 +9,7 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx --report-unused-disable-directives --max-warnings=0",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
+    "test:smoke": "npm run build && node scripts/prepare-v1-smoke.mjs && playwright test",
     "prettier": "prettier --write .",
     "type-check": "tsc --noEmit",
     "generate:actualiteiten": "openapi-typescript ./dependencies/actualiteiten-service/openapi.yaml -o ./src/network/actualiteiten/generated.ts",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.65.2",
     "@tanstack/eslint-plugin-query": "^5.105.0",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",
