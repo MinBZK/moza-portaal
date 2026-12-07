@@ -147,7 +147,12 @@ jobs:
           docker buildx imagetools inspect "$NAME"
 
   deploy-preview:
-    if: github.event.action != 'closed'
+    if: >-
+      github.event.action != 'closed' &&
+      (
+        github.event_name != 'pull_request' ||
+        github.event.pull_request.user.login != 'dependabot[bot]'
+      )
     needs: merge
     runs-on: ubuntu-latest
     permissions:

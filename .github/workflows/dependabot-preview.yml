@@ -1,0 +1,112 @@
+name: Deploy Dependabot preview
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  deploy-preview:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.body == '/preview' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+      pull-requests: read
+    concurrency:
+      group: dependabot-preview-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    environment:
+      name: pr-${{ github.event.issue.number }}
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Validate Dependabot pull request and build
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+
+          pr=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")
+          author=$(jq -r '.user.login' <<< "$pr")
+          state=$(jq -r '.state' <<< "$pr")
+          head_sha=$(jq -r '.head.sha' <<< "$pr")
+
+          if [[ "$author" != "dependabot[bot]" ]]; then
+            echo "::error::Preview deployments from this command are only available for Dependabot PRs."
+            exit 1
+          fi
+
+          if [[ "$state" != "open" ]]; then
+            echo "::error::Pull request #${PR_NUMBER} is not open."
+            exit 1
+          fi
+
+          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?head_sha=${head_sha}&event=pull_request&per_page=100")
+          build_run_id=$(jq -r --arg sha "$head_sha" '
+            [.workflow_runs[] | select(.head_sha == $sha and .conclusion == "success")]
+            | sort_by(.run_number)
+            | last
+            | .id // empty
+          ' <<< "$runs")
+
+          if [[ -z "$build_run_id" ]]; then
+            echo "::error::No successful Deploy to ZAD build exists for the current Dependabot commit."
+            exit 1
+          fi
+
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:pr-${PR_NUMBER}-${head_sha:0:7}"
+          {
+            echo "image=${image}"
+            echo "deployment_name=pr-${PR_NUMBER}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to ZAD
+        id: deploy
+        uses: RijksICTGilde/zad-actions/deploy@4217ceaa5c347f3c6d16142b5ad8ab94110c4cdb # v4.4.0
+        with:
+          api-key: ${{ secrets.ZAD_API_KEY }}
+          project-id: md-a8y
+          deployment-name: ${{ steps.target.outputs.deployment_name }}
+          component: proef
+          image: ${{ steps.target.outputs.image }}
+          clone-from: proef
+          comment-on-pr: false
+          skip-bot-prs: false
+          wait-for-ready: true
+
+      - name: Comment with preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$PREVIEW_URL" ]]; then
+            echo "::error::The deployment did not return a preview URL."
+            exit 1
+          fi
+
+          header="## 🚀 Preview Deployment — proef"
+          body="${header}"$'\n\n'
+          body+="**URL:** ${PREVIEW_URL}"$'\n\n'
+          body+="This deployment will be automatically cleaned up when the PR is closed."
+
+          comment_id=$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("## 🚀 Preview Deployment — proef"))) | .id' \
+            | head -n 1)
+
+          if [[ -n "$comment_id" ]]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" \
+              -X PATCH -f body="$body" --silent
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+              -X POST -f body="$body" --silent
+          fi

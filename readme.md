@@ -21,7 +21,11 @@ Deployments lopen via het ZAD platform. Zie: https://zad.rijksapp.nl/dashboard. 
 
 ### Previews
 
-Zodra er een PR in Github geopend wordt, wordt er een preview-deployment afgetrapt die gezien kan worden op een URL zoals. Zie de PR URL in Github om te zien wat de URL is. Deze URLs zijn niet bedoeld om naar te verwijzen voor de lange termijn. Zodra er een nieuwe preview-deployment uitgevoerd wordt, worden de oude opgeruimd.
+Zodra er een PR in Github geopend wordt, wordt er een preview-deployment afgetrapt. Zie de PR URL in Github om te zien wat de URL is. Deze URLs zijn niet bedoeld om naar te verwijzen voor de lange termijn. Zodra er een nieuwe preview-deployment uitgevoerd wordt, worden de oude opgeruimd.
+
+#### Dependabot PRs
+
+Dependabot PRs worden niet op deze manier gedeployed. Er kan echter wel handmatig een preview afgetrapt worden, door in die PR een comment te schrijven met `/preview`. Dit is handig om bijvoorbeeld te controleren of een bepaalde package niet iets zal breken op de site.
 
 ### Image lokaal draaien
 
