@@ -17,7 +17,8 @@ export async function updateKvkCookie(newKvk: string) {
     name: "kvk",
     value: newKvk,
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
     path: "/",
   });
 }
@@ -29,7 +30,8 @@ export async function setOptionCookies(
     name: "kvkOpties",
     value: JSON.stringify(kvkOpties),
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
     path: "/",
   });
 }

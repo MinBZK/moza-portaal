@@ -1,9 +1,7 @@
 import { auth } from "@/auth";
 import { getKvkFromCookie, getKvkOptionsFromCookie } from "@/utils/kvknummer";
 import Header from "@/layouts/header";
-import Navigation from "@/layouts/navigation";
-import OngelezenBadge from "@/app/(public)/[personaId]/(portaal)/berichtenbox/_ongelezenBadge";
-import ZakenBadge from "@/app/(public)/[personaId]/(portaal)/lopendezaken/_zakenBadge";
+import PrivateNavigation from "@/layouts/privateNavigation";
 import Breadcrumb from "@/layouts/breadcrumb";
 import Providers from "@/app/providers";
 import { getFlagsFromServerCookie } from "@/app/actions";
@@ -34,10 +32,7 @@ export default async function PrivateLayout({
           <div className="utrecht-page-body__content">
             <div className="rhc-grid">
               <div className="main-navigation rhc-grid__cell rhc-grid__cell-t-3">
-                <Navigation
-                  berichtenboxBadge={<OngelezenBadge />}
-                  lopendeZakenBadge={<ZakenBadge />}
-                />
+                <PrivateNavigation />
               </div>
               <div className="rhc-grid__cell rhc-grid__cell-t-9 rhc-mox-main-container">
                 <Breadcrumb />
