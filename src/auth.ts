@@ -24,11 +24,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.accessToken = account.access_token;
         token.idToken = account.id_token;
         const kvkOpties = await GetKvknummersByBsn(profile.bsn);
-        setOptionCookies(kvkOpties);
+        await setOptionCookies(kvkOpties);
         if (kvkOpties.organisaties && kvkOpties.organisaties.length > 0) {
-          updateKvkCookie(kvkOpties.organisaties[0].kvkNummer);
+          await updateKvkCookie(kvkOpties.organisaties[0].kvkNummer);
         } else {
-          updateKvkCookie("");
+          await updateKvkCookie("");
         }
       }
       return token;
