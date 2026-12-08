@@ -392,6 +392,10 @@ body {
 
 	.rhc-language-navigation {
 		margin-inline-start: auto;
+		z-index: 9;
+		[aria-current="page"] {
+			background-color: var(--rhc-color-cool-grey-200);
+		}
 	}
 
 	.rhc-language-navigation__link {
