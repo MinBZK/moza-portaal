@@ -26,6 +26,7 @@ export function proxy(req: NextRequest) {
     pathname.startsWith("/static") ||
     // Inloggen staat buiten het portaal van de persona.
     pathname.startsWith("/inloggen") ||
+    pathname.startsWith("/contactherstel-brieventest") ||
     /\.[^/]+$/.test(lastSegment) ||
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt"
