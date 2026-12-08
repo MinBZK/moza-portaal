@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
         source: "/inloggen/digid-app/zakelijk",
         destination: "/inloggen/digid-app-zakelijk.html",
       },
+      {
+        source: "/contactherstel-brieventest",
+        destination: "/contactherstel-brieventest/index.html",
+      },
     ];
   },
 
