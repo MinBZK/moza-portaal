@@ -17,6 +17,7 @@ Werkafspraken van Team Lamarr voor issues in het GitHub-project **MijnOverheid Z
   - Fase: `Fase 5` (met hoofdletter), `fase 6` (zonder hoofdletter)
   - Team: `Lamarr`
 - Statussen op het bord: Ideeën, 🔖 To do, 🏃 In uitvoering, 👀 In review, In Test, In afwachting, ✔ Klaar.
+- GitHub-namen voor toewijzen: Swie = `swieoei`, Tessa = `tessasuper`. Bij een onbekende naam: vraag ernaar.
 - Fase-data staan niet in GitHub. Sprints (milestones) duren 2 weken en heten `Sprint <n> - Lamarr`. Een fase duurt ongeveer 4 maanden.
 
 ## Toegang
@@ -37,7 +38,7 @@ Werkafspraken van Team Lamarr voor issues in het GitHub-project **MijnOverheid Z
    - project 40
    - de status **🔖 To do**
    - een koppeling als sub-issue aan de gekozen epic of feature
-   - als de gebruiker erom vraagt: een milestone (de huidige sprint) en een toegewezen persoon
+   - als de gebruiker erom vraagt: een milestone en een toegewezen persoon. "Deze sprint" of "huidige sprint" betekent de milestone `Sprint <n> - Lamarr` met de eerstvolgende einddatum na vandaag. Zet die milestone.
 5. **Gebruik het story-format** hieronder voor de omschrijving. Verzin geen acceptatiecriteria. Als de gebruiker ze niet geeft, laat dan de placeholders staan of vraag ernaar.
 6. **Laat het concept eerst zien**: titel, labels, epic en omschrijving. Maak het issue pas aan na akkoord.
 7. **Geen @-vermeldingen** zonder bekende GitHub-naam, want een @ stuurt meteen een melding. Een tekstverwijzing zoals "Willem van KvK" is genoeg.
