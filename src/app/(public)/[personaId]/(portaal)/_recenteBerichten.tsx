@@ -1,9 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import Link from "next/link";
+import { format, isToday, parseISO } from "date-fns";
+import { nl } from "date-fns/locale";
 
 import {
-  Alert,
+  ActionGroup,
   Paragraph,
   Table,
   TableBody,
@@ -14,126 +16,119 @@ import {
 } from "@/components/rhc";
 import type { DemoBericht } from "@/demo";
 import BerichtRij from "./berichtenbox/_berichtRij";
-import {
-  bronnenVan,
-  useDruppelen,
-  useNieuweBerichten,
-  useUitval,
-} from "./berichtenbox/_demoSimulatie";
-import OphaalVoortgang, {
-  useNagebootstOphalen,
-} from "./berichtenbox/_ophaalVoortgang";
+import LaadTabel from "./berichtenbox/_laadTabel";
+import { useNieuweBerichten, useUitval } from "./berichtenbox/_demoSimulatie";
+import { useLaatstOpgehaald } from "./berichtenbox/_laatstOpgehaald";
 import {
   isGemarkeerd,
   isOngelezen,
   statusVanBericht,
   useBerichtenboxState,
 } from "./berichtenbox/_useBerichtenboxState";
-import { ketenFoutTekst, useKeten } from "./berichtenbox/_useKeten";
+import { useKeten } from "./berichtenbox/_useKeten";
 
 const AANTAL = 5;
 
+/** "vandaag om 9.12 uur" or "op 12 december 2026 om 9.12 uur". */
+const formatMoment = (iso: string) => {
+  const moment = parseISO(iso);
+  const tijd = `${format(moment, "H.mm")} uur`;
+  return isToday(moment)
+    ? `vandaag om ${tijd}`
+    : `op ${format(moment, "d MMMM yyyy", { locale: nl })} om ${tijd}`;
+};
+
+const NaarBerichtenbox = ({
+  href = "/berichtenbox",
+  children,
+}: {
+  href?: string;
+  children: string;
+}) => (
+  <ActionGroup>
+    <Link
+      href={href}
+      className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
+    >
+      {children}
+    </Link>
+  </ActionGroup>
+);
+
 /**
- * De vijf nieuwste berichten uit de berichtenbox. Net als in de berichtenbox worden
- * ze eerst opgehaald bij de organisaties, met de voortgang erbij: nagebootst
- * voor demo-berichten, echt voor een persona op het Federatief Berichtenstelsel.
+ * De vijf nieuwste berichten die de berichtenbox het laatst ophaalde. De
+ * homepage haalt zelf niets op bij de organisaties: dat gebeurt alleen in de
+ * berichtenbox. Daarom zegt de homepage hoe oud de lijst is.
  *
  * @param ontvanger Voor een aangesloten persona; zonder: de demo-berichten.
- * @param children Shown only once the messages have loaded, such as a link
- *   to the Berichtenbox.
+ * @param demoBron Waaronder de berichtenbox het ophalen van demo-berichten
+ *   bijhoudt.
  */
 const RecenteBerichten = ({
   berichten: demo,
   ontvanger = null,
-  children,
+  demoBron,
 }: {
   berichten: DemoBericht[];
   ontvanger?: string | null;
-  children?: ReactNode;
+  demoBron: string;
 }) => {
   const { staat, zetGemarkeerd } = useBerichtenboxState();
   const stelsel = !!ontvanger;
-  const keten = useKeten(ontvanger);
+  const keten = useKeten(ontvanger, false);
   const nieuwe = useNieuweBerichten();
   const uitval = useUitval();
+  const opgehaaldOp = useLaatstOpgehaald(ontvanger ?? demoBron);
 
+  if (!staat || (stelsel && keten.fase === "laden"))
+    return (
+      <>
+        <Paragraph role="status">Wij halen uw berichten op…</Paragraph>
+        <LaadTabel regels={AANTAL} />
+      </>
+    );
+
+  // Nog niet opgehaald in de berichtenbox, of de lijst is er niet meer.
+  const welOpgehaald = stelsel ? keten.fase === "klaar" : !!opgehaaldOp;
+  if (!welOpgehaald)
+    return (
+      <>
+        <Paragraph>
+          Uw berichten staan bij de organisaties die ze sturen. Wij halen ze op
+          als u uw berichtenbox opent. Daarna ziet u hier uw nieuwste berichten.
+        </Paragraph>
+        <NaarBerichtenbox>
+          Berichten ophalen in uw berichtenbox
+        </NaarBerichtenbox>
+      </>
+    );
+
+  // Een organisatie die bij het ophalen niet antwoordde, leverde geen berichten.
   const alle = stelsel ? keten.berichten : [...(nieuwe ?? []), ...demo];
-  // Een organisatie die niet antwoordt, levert geen berichten.
-  const storing = !stelsel && uitval.scenario ? uitval : null;
-  const berichten = storing
-    ? alle.filter((bericht) => !storing.blokkeert(bericht))
-    : alle;
-  const inInbox = (lijst: typeof alle) =>
-    staat
-      ? lijst.filter((bericht) => statusVanBericht(staat, bericht) === "inbox")
-      : null;
-  const inboxAlle = inInbox(alle);
-  const inbox = inInbox(berichten);
-
-  const nagebootst = useNagebootstOphalen(
-    !stelsel,
-    inboxAlle ? bronnenVan(inboxAlle).length : null,
-    inbox?.length ?? 0,
-    inbox ? bronnenVan(inbox).length : 0,
-  );
-  // Ook op de homepage komen nieuwe berichten vanzelf binnen.
-  useDruppelen(!stelsel && !!staat && !nagebootst.bezig, bronnenVan(demo));
-
-  const bezig = stelsel
-    ? keten.fase !== "klaar" && keten.fase !== "fout"
-    : nagebootst.bezig;
-  const voortgang = stelsel ? keten.voortgang : nagebootst.voortgang;
-
-  if (!staat || !inbox || (stelsel && bezig && !voortgang)) {
-    return <Paragraph role="status">Wij halen uw berichten op.</Paragraph>;
-  }
-
-  if (bezig) return <OphaalVoortgang voortgang={voortgang} />;
-
-  if (keten.fout)
-    return (
-      <>
-        <Alert type="error">{ketenFoutTekst[keten.fout]}</Alert>
-        {children}
-      </>
-    );
-
-  if (storing?.scenario === "geen") {
-    return (
-      <>
-        <Alert type="error">
-          <Paragraph>
-            Wij kunnen nu geen berichten ophalen bij de organisaties. Probeer
-            het later opnieuw.
-          </Paragraph>
-        </Alert>
-        {children}
-      </>
-    );
-  }
-
-  // Nieuwste eerst; een bericht dat net binnenkwam staat bovenaan.
-  const recent = [...inbox]
+  const berichten =
+    !stelsel && uitval.scenario
+      ? alle.filter((bericht) => !uitval.blokkeert(bericht))
+      : alle;
+  const recent = berichten
+    .filter((bericht) => statusVanBericht(staat, bericht) === "inbox")
     .sort((a, b) => b.datum.localeCompare(a.datum))
     .slice(0, AANTAL);
+  const wanneer = opgehaaldOp ? ` ${formatMoment(opgehaaldOp)}` : "";
 
   return (
     <>
-      {storing?.bron && (
-        <Alert type="warning">
-          <Paragraph>
-            <b>{storing.bron.naam}</b> is nu niet bereikbaar. Berichten van deze
-            organisatie staan daarom niet in de lijst. Probeer het later
-            opnieuw.
-          </Paragraph>
-        </Alert>
-      )}
-      {recent.length === 0 ? (
+      {(opgehaaldOp || recent.length === 0) && (
         <Paragraph>
-          Er zijn geen recente berichten. Oudere berichten vindt u in uw
-          berichtenbox.
+          Wij hebben uw berichten{wanneer} opgehaald.
+          {recent.length === 0 && (
+            <>
+              {" "}
+              Er stonden toen geen berichten in <strong>Ontvangen</strong>.
+            </>
+          )}
         </Paragraph>
-      ) : (
+      )}
+      {recent.length > 0 && (
         <div className="rhc-mox-table-container">
           <Table>
             <TableHeader>
@@ -170,7 +165,9 @@ const RecenteBerichten = ({
           </Table>
         </div>
       )}
-      {children}
+      <NaarBerichtenbox href="/berichtenbox?ophalen=nieuw">
+        Nieuwe berichten ophalen in uw berichtenbox
+      </NaarBerichtenbox>
     </>
   );
 };

@@ -25,6 +25,7 @@ import {
   type KetenVoortgang,
   type Volledigheid,
 } from "@/network/keten/client";
+import { markeerOpgehaald } from "./_laatstOpgehaald";
 import type { Weergave } from "./_useBerichtenboxState";
 
 /**
@@ -295,6 +296,12 @@ const zetLijst = (gen: number, { berichten, ...volledigheid }: KetenLijst) => {
   herhaal.forEach((gebeurtenis) => pasToe(gen, gebeurtenis));
 };
 
+/** Een lijst direct na een ophaalronde: de homepage toont hoe oud die is. */
+const zetVerseLijst = (gen: number, lijst: KetenLijst) => {
+  zetLijst(gen, lijst);
+  if (gen === generatie && staat.ontvanger) markeerOpgehaald(staat.ontvanger);
+};
+
 /** Een andere pagina of een ander tabblad haalt al op; wacht tot de lijst er is. */
 const wachtOpLijst = async () => {
   const einde = Date.now() + WACHT_OP_RONDE_MS;
@@ -318,7 +325,7 @@ const ronde = async (gen: number) => {
     laatste = voortgang;
     zet(gen, { voortgang });
   });
-  zetLijst(gen, await leesLijst());
+  zetVerseLijst(gen, await leesLijst());
   zet(gen, {
     opgehaald: { berichten: laatste.gevonden, organisaties: laatste.bronnen },
   });
@@ -332,7 +339,7 @@ const rondeEnLijst = async (gen: number) => {
   } catch (fout) {
     if (redenVan(fout) !== "bezig") throw fout;
     try {
-      zetLijst(gen, await wachtOpLijst());
+      zetVerseLijst(gen, await wachtOpLijst());
     } catch (elders) {
       // De ronde elders strandde; dan één keer zelf.
       if (redenVan(elders) !== "geenSessie") throw elders;
@@ -350,7 +357,7 @@ const lijstOfRonde = async (gen: number) => {
     if (reden === "geenSessie") return rondeEnLijst(gen);
     if (reden === "bezig") {
       try {
-        return zetLijst(gen, await wachtOpLijst());
+        return zetVerseLijst(gen, await wachtOpLijst());
       } catch (elders) {
         if (redenVan(elders) === "geenSessie") return rondeEnLijst(gen);
         throw elders;

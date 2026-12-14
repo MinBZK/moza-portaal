@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Alert, Paragraph } from "@/components/rhc";
 import BerichtenboxNav from "./_berichtenboxNav";
 import BerichtenLijst from "./_berichtenLijst";
@@ -7,13 +9,18 @@ import Volledigheidsmelding, {
   MeldingenRegio,
   SessieVerlopen,
 } from "./_ketenMeldingen";
+import { useLaatstOpgehaald } from "./_laatstOpgehaald";
 import {
+  haalOpnieuwOp,
   ketenFoutTekst,
   useKeten,
   verplaatsKetenBericht,
   zetKetenMap,
 } from "./_useKeten";
 import type { Weergave } from "./_useBerichtenboxState";
+
+// Liep de ronde net, dan geen tweede.
+const NET_OPGEHAALD_MS = 60000;
 
 /** De berichtenbox van een aangesloten persona: berichten uit het stelsel. */
 const StelselLijst = ({
@@ -37,6 +44,19 @@ const StelselLijst = ({
     nieuw,
     volgenGestopt,
   } = useKeten(ontvanger);
+  const router = useRouter();
+  const pathname = usePathname();
+  const ophalenGevraagd = useSearchParams().get("ophalen") === "nieuw";
+  const opgehaaldOp = useLaatstOpgehaald(ontvanger);
+
+  // Via "Nieuwe berichten ophalen" op de homepage: een nieuwe ophaalronde.
+  useEffect(() => {
+    if (!ophalenGevraagd || fase !== "klaar") return;
+    router.replace(pathname, { scroll: false });
+    const net =
+      !!opgehaaldOp && Date.now() - Date.parse(opgehaaldOp) < NET_OPGEHAALD_MS;
+    if (!net) void haalOpnieuwOp();
+  }, [ophalenGevraagd, fase, opgehaaldOp, router, pathname]);
   // Tijdens de ophaalronde groeit het mappenoverzicht mee met wat de
   // organisaties melden. Archief en prullenbak zijn tabbladen, geen map.
   const mappenTijdensOphalen = Object.keys(voortgang?.mappen ?? {}).filter(

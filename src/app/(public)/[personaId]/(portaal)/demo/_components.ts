@@ -65,6 +65,7 @@ export const DEMO_COMPONENTS = {
   Separator: "rhc",
   ShareButton: "custom",
   SiteSearch: "custom",
+  Skeleton: "custom",
   Spinner: "custom",
   StatusTrack: "custom",
   StepIndicator: "custom",
