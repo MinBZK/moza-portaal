@@ -25,7 +25,7 @@ import {
   type KetenVoortgang,
   type Volledigheid,
 } from "@/network/keten/client";
-import { markeerOpgehaald } from "./_laatstOpgehaald";
+import { isVersOpgehaald, markeerOpgehaald } from "./_laatstOpgehaald";
 import type { Weergave } from "./_useBerichtenboxState";
 
 /**
@@ -508,6 +508,27 @@ function sessieVerlopen() {
 export const haalOpnieuwOp = () => {
   herstelPogingen = 0;
   return herstel(!staat.verlopen);
+};
+
+/**
+ * Een stille ophaalronde vanaf de homepage, zodat de berichtenbox daarna meteen
+ * klaarstaat. Niet als er net een ronde was, er al iets loopt, of het lezen van
+ * de lijst al misging.
+ */
+export const haalOpAchtergrond = async (ontvanger: string) => {
+  await laad(ontvanger, false);
+  if (staat.ontvanger !== ontvanger || bezig || herstelBezig) return;
+  if (staat.fase === "fout") return;
+  if (staat.fase === "klaar" && isVersOpgehaald(ontvanger)) return;
+
+  const gen = generatie;
+  const taak = metSessie(() => rondeEnLijst(gen))
+    .catch((fout: unknown) => mislukt(gen, fout))
+    .finally(() => {
+      if (bezig === taak) bezig = null;
+    });
+  bezig = taak;
+  await taak;
 };
 
 // --- Volgen ------------------------------------------------------------------

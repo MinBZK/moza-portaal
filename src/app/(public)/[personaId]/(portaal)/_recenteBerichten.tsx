@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { format, isToday, parseISO } from "date-fns";
 import { nl } from "date-fns/locale";
 
 import {
   ActionGroup,
+  Alert,
   Paragraph,
   Table,
   TableBody,
@@ -16,18 +18,30 @@ import {
 } from "@/components/rhc";
 import type { DemoBericht } from "@/demo";
 import BerichtRij from "./berichtenbox/_berichtRij";
+import Spinner from "@/components/Spinner";
 import LaadTabel from "./berichtenbox/_laadTabel";
 import { useNieuweBerichten, useUitval } from "./berichtenbox/_demoSimulatie";
-import { useLaatstOpgehaald } from "./berichtenbox/_laatstOpgehaald";
+import {
+  isVersOpgehaald,
+  markeerOpgehaald,
+  useLaatstOpgehaald,
+} from "./berichtenbox/_laatstOpgehaald";
 import {
   isGemarkeerd,
   isOngelezen,
   statusVanBericht,
   useBerichtenboxState,
 } from "./berichtenbox/_useBerichtenboxState";
-import { useKeten } from "./berichtenbox/_useKeten";
+import {
+  haalOpAchtergrond,
+  ketenFoutTekst,
+  useKeten,
+} from "./berichtenbox/_useKeten";
+import { whenVisibleAndIdle } from "@/utils/whenVisibleAndIdle";
 
 const AANTAL = 5;
+// Zo lang duurt het nagebootste ophalen van demo-berichten.
+const DEMO_DUUR_MS = 2500;
 
 /** "vandaag om 9.12 uur" or "op 12 december 2026 om 9.12 uur". */
 const formatMoment = (iso: string) => {
@@ -38,16 +52,10 @@ const formatMoment = (iso: string) => {
     : `op ${format(moment, "d MMMM yyyy", { locale: nl })} om ${tijd}`;
 };
 
-const NaarBerichtenbox = ({
-  href = "/berichtenbox",
-  children,
-}: {
-  href?: string;
-  children: string;
-}) => (
+const NaarBerichtenbox = ({ children }: { children: string }) => (
   <ActionGroup>
     <Link
-      href={href}
+      href="/berichtenbox"
       className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
     >
       {children}
@@ -56,13 +64,12 @@ const NaarBerichtenbox = ({
 );
 
 /**
- * De vijf nieuwste berichten die de berichtenbox het laatst ophaalde. De
- * homepage haalt zelf niets op bij de organisaties: dat gebeurt alleen in de
- * berichtenbox. Daarom zegt de homepage hoe oud de lijst is.
+ * De vijf nieuwste berichten. De homepage haalt ze stil op de achtergrond op
+ * bij de organisaties, zonder voortgang, zodat de berichtenbox daarna meteen
+ * klaarstaat. Tot dan staat hier de vorige lijst, met de tijd erbij.
  *
  * @param ontvanger Voor een aangesloten persona; zonder: de demo-berichten.
- * @param demoBron Waaronder de berichtenbox het ophalen van demo-berichten
- *   bijhoudt.
+ * @param demoBron Waaronder het ophalen van demo-berichten wordt bijgehouden.
  */
 const RecenteBerichten = ({
   berichten: demo,
@@ -79,29 +86,41 @@ const RecenteBerichten = ({
   const nieuwe = useNieuweBerichten();
   const uitval = useUitval();
   const opgehaaldOp = useLaatstOpgehaald(ontvanger ?? demoBron);
+  const [demoBezig, setDemoBezig] = useState(false);
 
-  if (!staat || (stelsel && keten.fase === "laden"))
-    return (
-      <>
-        <Paragraph role="status">Wij halen uw berichten op…</Paragraph>
-        <LaadTabel regels={AANTAL} />
-      </>
-    );
+  useEffect(() => {
+    if (ontvanger)
+      return whenVisibleAndIdle(() => void haalOpAchtergrond(ontvanger));
+    let klok: ReturnType<typeof setTimeout> | undefined;
+    const stop = whenVisibleAndIdle(() => {
+      if (isVersOpgehaald(demoBron)) return;
+      setDemoBezig(true);
+      klok = setTimeout(() => {
+        markeerOpgehaald(demoBron);
+        setDemoBezig(false);
+      }, DEMO_DUUR_MS);
+    });
+    return () => {
+      stop();
+      clearTimeout(klok);
+    };
+  }, [ontvanger, demoBron]);
 
-  // Nog niet opgehaald in de berichtenbox, of de lijst is er niet meer.
-  const welOpgehaald = stelsel ? keten.fase === "klaar" : !!opgehaaldOp;
-  if (!welOpgehaald)
-    return (
-      <>
-        <Paragraph>
-          Uw berichten staan bij de organisaties die ze sturen. Wij halen ze op
-          als u uw berichtenbox opent. Daarna ziet u hier uw nieuwste berichten.
-        </Paragraph>
-        <NaarBerichtenbox>
-          Berichten ophalen in uw berichtenbox
-        </NaarBerichtenbox>
-      </>
-    );
+  const bezig = stelsel
+    ? keten.fase !== "klaar" && keten.fase !== "fout"
+    : demoBezig || !opgehaaldOp;
+  // Er is een lijst om te tonen, ook als die van een eerdere ronde is.
+  const lijstBekend = stelsel
+    ? keten.fase === "klaar" || keten.berichten.length > 0
+    : !!opgehaaldOp;
+  const v = keten.volledigheid;
+  const onvolledig =
+    keten.fase === "klaar" &&
+    !!v &&
+    (v.aantalNietGeleverd > 0 ||
+      v.afgekapt.length > 0 ||
+      v.teLang ||
+      v.onzeker);
 
   // Een organisatie die bij het ophalen niet antwoordde, leverde geen berichten.
   const alle = stelsel ? keten.berichten : [...(nieuwe ?? []), ...demo];
@@ -109,65 +128,91 @@ const RecenteBerichten = ({
     !stelsel && uitval.scenario
       ? alle.filter((bericht) => !uitval.blokkeert(bericht))
       : alle;
-  const recent = berichten
-    .filter((bericht) => statusVanBericht(staat, bericht) === "inbox")
-    .sort((a, b) => b.datum.localeCompare(a.datum))
-    .slice(0, AANTAL);
-  const wanneer = opgehaaldOp ? ` ${formatMoment(opgehaaldOp)}` : "";
+  const recent = staat
+    ? berichten
+        .filter((bericht) => statusVanBericht(staat, bericht) === "inbox")
+        .sort((a, b) => b.datum.localeCompare(a.datum))
+        .slice(0, AANTAL)
+    : [];
 
   return (
     <>
-      {(opgehaaldOp || recent.length === 0) && (
-        <Paragraph>
-          Wij hebben uw berichten{wanneer} opgehaald.
-          {recent.length === 0 && (
-            <>
-              {" "}
-              Er stonden toen geen berichten in <strong>Ontvangen</strong>.
-            </>
-          )}
-        </Paragraph>
+      {keten.fout && <Alert type="error">{ketenFoutTekst[keten.fout]}</Alert>}
+      {onvolledig && (
+        <Alert type="warning">
+          <Paragraph>
+            Misschien ontbreken er berichten. In uw berichtenbox leest u waarom.
+          </Paragraph>
+        </Alert>
       )}
-      {recent.length > 0 && (
-        <div className="rhc-mox-table-container">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHeaderCell scope="col">
-                  <VisuallyHidden>Gemarkeerd</VisuallyHidden>
-                </TableHeaderCell>
-                <TableHeaderCell scope="col">Afzender</TableHeaderCell>
-                <TableHeaderCell scope="col">Onderwerp</TableHeaderCell>
-                <TableHeaderCell scope="col">Datum</TableHeaderCell>
-                <TableHeaderCell scope="col">
-                  <VisuallyHidden>Bijlage</VisuallyHidden>
-                </TableHeaderCell>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recent.map((bericht) => {
-                const gemarkeerd = isGemarkeerd(staat, bericht.id);
-                return (
-                  <BerichtRij
-                    key={bericht.id}
-                    bericht={bericht}
-                    ongelezen={isOngelezen(
-                      staat,
-                      bericht.id,
-                      bericht.isOngelezen,
-                    )}
-                    gemarkeerd={gemarkeerd}
-                    onMarkeer={() => zetGemarkeerd(bericht.id, !gemarkeerd)}
-                  />
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
+      {!staat || (!lijstBekend && bezig) ? (
+        <LaadTabel regels={AANTAL} />
+      ) : (
+        recent.length > 0 && (
+          <div className="rhc-mox-table-container">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHeaderCell scope="col">
+                    <VisuallyHidden>Gemarkeerd</VisuallyHidden>
+                  </TableHeaderCell>
+                  <TableHeaderCell scope="col">Afzender</TableHeaderCell>
+                  <TableHeaderCell scope="col">Onderwerp</TableHeaderCell>
+                  <TableHeaderCell scope="col">Datum</TableHeaderCell>
+                  <TableHeaderCell scope="col">
+                    <VisuallyHidden>Bijlage</VisuallyHidden>
+                  </TableHeaderCell>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {recent.map((bericht) => {
+                  const gemarkeerd = isGemarkeerd(staat, bericht.id);
+                  return (
+                    <BerichtRij
+                      key={bericht.id}
+                      bericht={bericht}
+                      ongelezen={isOngelezen(
+                        staat,
+                        bericht.id,
+                        bericht.isOngelezen,
+                      )}
+                      gemarkeerd={gemarkeerd}
+                      onMarkeer={() => zetGemarkeerd(bericht.id, !gemarkeerd)}
+                    />
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        )
       )}
-      <NaarBerichtenbox href="/berichtenbox?ophalen=nieuw">
-        Nieuwe berichten ophalen in uw berichtenbox
-      </NaarBerichtenbox>
+      <Paragraph
+        role="status"
+        className={
+          bezig
+            ? "rhc-mox-cluster"
+            : recent.length > 0
+              ? "rhc-mox-small-text"
+              : undefined
+        }
+      >
+        {bezig ? (
+          <>
+            <Spinner label="" />
+            Wij halen uw berichten op…
+          </>
+        ) : lijstBekend ? (
+          <>
+            {recent.length === 0 && (
+              <>
+                Er staan geen berichten in <strong>Ontvangen</strong>.{" "}
+              </>
+            )}
+            {opgehaaldOp && `Bijgewerkt ${formatMoment(opgehaaldOp)}.`}
+          </>
+        ) : null}
+      </Paragraph>
+      <NaarBerichtenbox>Alle berichten bekijken</NaarBerichtenbox>
     </>
   );
 };

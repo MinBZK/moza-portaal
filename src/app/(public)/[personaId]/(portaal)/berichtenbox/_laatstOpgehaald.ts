@@ -32,6 +32,15 @@ const leesAlles = (): Record<string, string> => {
   }
 };
 
+/** Five minutes: a newer list is fresh enough; no new fetch from the homepage. */
+const VERS_MS = 5 * 60 * 1000;
+
+/** Did the berichtenbox fetch less than five minutes ago? */
+export const isVersOpgehaald = (bron: string) => {
+  const iso = leesAlles()[bron];
+  return !!iso && Date.now() - Date.parse(iso) < VERS_MS;
+};
+
 export const markeerOpgehaald = (bron: string) => {
   try {
     window.sessionStorage.setItem(

@@ -17,6 +17,7 @@ import {
   VisuallyHidden,
   Alert,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import { Icon } from "@rijkshuisstijl-community/icon-react";
 import { FolderIcon } from "@/components/icons/folderIcon";
 import { MailOpenIcon } from "@/components/icons/mailOpenIcon";
@@ -257,7 +258,7 @@ const BerichtenLijst = ({
   const vervangt = !!stelsel && bezig && uitBron.length > 0;
 
   if (!staat || (stelsel?.bezig && !stelsel.voortgang && !vervangt)) {
-    return <Paragraph role="status">Wij halen uw berichten op…</Paragraph>;
+    return <LoadingStatus>Wij halen uw berichten op…</LoadingStatus>;
   }
 
   const naarEerstePagina = () => {

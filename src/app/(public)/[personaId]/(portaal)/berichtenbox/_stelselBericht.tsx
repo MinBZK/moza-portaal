@@ -11,6 +11,7 @@ import {
   UnorderedList,
   UnorderedListItem,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import { KetenFout, type KetenInhoud } from "@/network/keten/client";
 import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
@@ -91,7 +92,7 @@ const StelselBericht = ({
     );
   // Tijdens een herstel blijft het bericht staan, zodat de focus niet kwijtraakt.
   if (!klaar && !bericht)
-    return <Paragraph role="status">Wij halen uw bericht op…</Paragraph>;
+    return <LoadingStatus>Wij halen uw bericht op…</LoadingStatus>;
   if (!bericht) {
     return (
       <>
@@ -149,7 +150,7 @@ const StelselBericht = ({
         {inhoudFout ? (
           <Alert type="error">{inhoudFout}</Alert>
         ) : !inhoud ? (
-          <Paragraph role="status">Wij halen de inhoud op…</Paragraph>
+          <LoadingStatus>Wij halen de inhoud op…</LoadingStatus>
         ) : (
           <>
             {inhoud.inhoud
