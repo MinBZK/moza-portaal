@@ -137,6 +137,14 @@ const RecenteBerichten = ({
 
   return (
     <>
+      <Paragraph role="status" className="rhc-mox-cluster">
+        {bezig && (
+          <>
+            <Spinner label="" />
+            Wij halen uw berichten op…
+          </>
+        )}
+      </Paragraph>
       {keten.fout && <Alert type="error">{ketenFoutTekst[keten.fout]}</Alert>}
       {onvolledig && (
         <Alert type="warning">
@@ -188,20 +196,9 @@ const RecenteBerichten = ({
       )}
       <Paragraph
         role="status"
-        className={
-          bezig
-            ? "rhc-mox-cluster"
-            : recent.length > 0
-              ? "rhc-mox-small-text"
-              : undefined
-        }
+        className={recent.length > 0 ? "rhc-mox-small-text" : undefined}
       >
-        {bezig ? (
-          <>
-            <Spinner label="" />
-            Wij halen uw berichten op…
-          </>
-        ) : lijstBekend ? (
+        {!bezig && lijstBekend && (
           <>
             {recent.length === 0 && (
               <>
@@ -210,7 +207,7 @@ const RecenteBerichten = ({
             )}
             {opgehaaldOp && `Bijgewerkt ${formatMoment(opgehaaldOp)}.`}
           </>
-        ) : null}
+        )}
       </Paragraph>
       <NaarBerichtenbox>Alle berichten bekijken</NaarBerichtenbox>
     </>
