@@ -20,6 +20,7 @@ import {
   FormFieldRadio,
   Paragraph,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import { useGetProfielInformation } from "@/network/profiel/hooks/getProfielInformation/useGetProfielInformation";
 import { updateVoorkeur } from "@/network/profiel/hooks/updateVoorkeur/action";
 import type { DemoProfielIdentiteit } from "@/demo";
@@ -84,7 +85,7 @@ const Formulier = ({
   }, [melding]);
 
   if (status === "pending")
-    return <Paragraph role="status">Wij halen uw voorkeuren op.</Paragraph>;
+    return <LoadingStatus>Wij halen uw voorkeuren op…</LoadingStatus>;
 
   const gekozenKanaal = kanaal ?? opgeslagenKanaal;
   const gekozenBellen = bellen ?? opgeslagenBellen;

@@ -1,12 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import {
-  SideNav,
-  SideNavItem,
-  SideNavLink,
-  SideNavList,
-} from "@/components/rhc";
+import { SideNav, SideNavItem, SideNavList } from "@/components/rhc";
+import SideNavNextLink from "@/components/SideNavNextLink";
 import { MENU_ID, useMenuOpen } from "@/layouts/navigation/menuKnop";
 
 const PrivateNavigation = () => {
@@ -29,58 +25,58 @@ const PrivateNavigation = () => {
       >
         <SideNavList>
           <SideNavItem>
-            <SideNavLink current={isActive("/")} href="/" icon="home">
+            <SideNavNextLink current={isActive("/")} href="/" icon="home">
               Home
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <SideNavList>
           <SideNavItem>
-            <SideNavLink
+            <SideNavNextLink
               current={isActive("/bedrijfsgegevens")}
               href="/bedrijfsgegevens"
               icon="briefcase"
             >
               Bedrijfsgegevens
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink
+            <SideNavNextLink
               current={isActive("/contactgegevens")}
               href="/contactgegevens/zakelijk"
               icon="inbox"
             >
               Contactgegevens
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink
+            <SideNavNextLink
               current={isActive("/actualiteiten")}
               href="/actualiteiten"
               icon="activiteit"
             >
               Actualiteiten
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink
+            <SideNavNextLink
               current={isActive("/berichteninuwbuurt")}
               href="/berichteninuwbuurt"
               icon="locatiemarker"
             >
               Berichten in uw buurt
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <SideNavList>
           <SideNavItem>
-            <SideNavLink
+            <SideNavNextLink
               current={isActive("/instellingen")}
               href="/instellingen"
               icon="instellingen"
             >
               Instellingen
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
       </div>

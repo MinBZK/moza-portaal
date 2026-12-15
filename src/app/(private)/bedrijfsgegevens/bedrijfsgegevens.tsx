@@ -7,6 +7,7 @@ import {
   Heading,
   Paragraph,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import { GetBasisprofielByKvkNummer } from "@/network/kvk/basisprofiel/fetchers/getBasisprofielByKvkNummer";
 import { format, isValid, parse } from "date-fns";
 import { nl } from "date-fns/locale";
@@ -35,7 +36,7 @@ const Bedrijfsgegevens = ({ kvk }: { kvk: string }) => {
             Dit zijn de gegevens die bij de overheid bekend zijn over uw
             bedrijf.
           </Paragraph>
-          <Paragraph role="status">Wij halen uw bedrijfsgegevens op…</Paragraph>
+          <LoadingStatus>Wij halen uw bedrijfsgegevens op…</LoadingStatus>
         </div>
       </>
     );

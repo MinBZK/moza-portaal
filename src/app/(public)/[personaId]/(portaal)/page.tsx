@@ -53,7 +53,7 @@ const HomePage = async ({
     getKetenAccount().then(getKetenStatus),
   ]);
 
-  // Only shown once the messages have loaded (RecenteBerichten).
+  // When the messages cannot come from the stelsel.
   const naarBerichtenbox = (
     <ActionGroup>
       <Link
@@ -78,9 +78,8 @@ const HomePage = async ({
           <RecenteBerichten
             berichten={keten.soort === "demo" ? berichten : []}
             ontvanger={keten.soort === "keten" ? keten.ontvanger : null}
-          >
-            {naarBerichtenbox}
-          </RecenteBerichten>
+            demoBron={`demo:${persona?.id}`}
+          />
         ) : (
           <>
             <Alert type="error">

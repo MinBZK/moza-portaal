@@ -2,6 +2,7 @@
 
 import StepNavigation from "@/components/StepNavigation";
 import LoadingStatus from "@/components/LoadingStatus";
+import Spinner from "@/components/Spinner";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import {
@@ -386,14 +387,26 @@ const VragenMetStaat = ({
       </div>
 
       <div className="rhc-mox-stack">
-        <Paragraph role="status" id="aanvragen-bezig" tabIndex={-1}>
-          {resultaat.fout
-            ? "Wij kunnen de bedragen nu niet berekenen. Laad de pagina opnieuw."
-            : !resultaat.bekend
-              ? "Wij berekenen de bedragen…"
-              : nietsAanTeVragen
-                ? "Bij deze antwoorden komt er geen bedrag uit. U hoeft niets aan te vragen."
-                : ""}
+        <Paragraph
+          role="status"
+          id="aanvragen-bezig"
+          tabIndex={-1}
+          className={
+            !resultaat.fout && !resultaat.bekend ? "rhc-mox-cluster" : undefined
+          }
+        >
+          {resultaat.fout ? (
+            "Wij kunnen de bedragen nu niet berekenen. Laad de pagina opnieuw."
+          ) : !resultaat.bekend ? (
+            <>
+              <Spinner label="" />
+              Wij berekenen de bedragen…
+            </>
+          ) : nietsAanTeVragen ? (
+            "Bij deze antwoorden komt er geen bedrag uit. U hoeft niets aan te vragen."
+          ) : (
+            ""
+          )}
         </Paragraph>
         {watGeldt.length > 0 && (
           <>

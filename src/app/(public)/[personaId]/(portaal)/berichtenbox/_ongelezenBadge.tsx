@@ -16,6 +16,7 @@ const OngelezenBadge = async () => {
   // Alleen wat de teller nodig heeft; deze badge staat op elke pagina.
   return (
     <OngelezenTeller
+      demoBron={`demo:${persona?.id}`}
       berichten={berichten.map(({ id, isOngelezen, afzenderId }) => ({
         id,
         isOngelezen,

@@ -268,6 +268,15 @@ Dit bestand bevat tijdelijke styling, om de ‘huidige MO styling’ vs. de nieu
 	.mox-badge-holder {
 		display: block;
 		line-height: 0;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition: opacity var(--rhc-mox-transition-duration)
+				var(--rhc-mox-transition-easing);
+
+			@starting-style {
+				opacity: 0;
+			}
+		}
 	}
 
 	/* ==== Kaarten ============================================================ */

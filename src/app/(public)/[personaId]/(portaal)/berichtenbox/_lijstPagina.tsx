@@ -67,6 +67,7 @@ const LijstPagina = async ({
           berichten={berichten}
           weergave={weergave}
           pagina={paginaNummer}
+          demoBron={`demo:${persona?.id}`}
         />
       </div>
     </>

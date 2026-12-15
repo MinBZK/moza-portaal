@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { Alert, Button, Paragraph } from "@/components/rhc";
+import Spinner from "@/components/Spinner";
 import type { Afgekapt, Volledigheid } from "@/network/keten/client";
 import { haalOpnieuwOp } from "./_useKeten";
 
@@ -118,7 +119,8 @@ export const SessieVerlopen = ({
 }) => (
   <Alert type="info" role="presentation">
     {herstelt ? (
-      <Paragraph>
+      <Paragraph className="rhc-mox-cluster">
+        <Spinner label="" />
         {opBericht
           ? "Wij halen dit bericht opnieuw op…"
           : "Wij halen uw berichten opnieuw op…"}

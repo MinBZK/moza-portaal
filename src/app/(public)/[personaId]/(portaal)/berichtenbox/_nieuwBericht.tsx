@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Heading, Paragraph } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
 import type { DemoBericht } from "@/demo";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
@@ -21,7 +22,7 @@ const NieuwBericht = ({
 }) => {
   const nieuwe = useNieuweBerichten();
   if (nieuwe === null)
-    return <Paragraph role="status">Wij halen uw bericht op.</Paragraph>;
+    return <LoadingStatus>Wij halen uw bericht op…</LoadingStatus>;
 
   const bericht = nieuwe.find((b) => b.id === berichtId);
   if (!bericht) {
