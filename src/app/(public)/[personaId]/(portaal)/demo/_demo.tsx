@@ -58,7 +58,6 @@ import {
   Separator,
   SideNav,
   SideNavItem,
-  SideNavLink,
   SideNavList,
   Table,
   TableBody,
@@ -79,6 +78,7 @@ import RangeSlider from "@/components/RangeSlider";
 import ChangedValue from "@/components/ChangedValue";
 import Card from "@/components/Card";
 import StepNavigation from "@/components/StepNavigation";
+import SideNavNextLink from "@/components/SideNavNextLink";
 import Skeleton from "@/components/Skeleton";
 import Spinner from "@/components/Spinner";
 import InfoToggletip from "@/components/InfoToggletip";
@@ -1194,6 +1194,7 @@ const layoutEntries: Entry[] = [
     description: [
       'Het menu aan de linkerkant. Groepen links staan in een eigen <SideNavList>, met een <Separator> ertussen. De link van de huidige pagina wordt voorzien van aria-current="page".',
       "Op een smal scherm is het menu dicht en opent de knop Menu in de header het.",
+      "De links zijn SideNavNextLink (src/components/SideNavNextLink.tsx): dezelfde opmaak en props als SideNavLink van RHC, maar via next/link. Zo laadt een klik in het menu niet de hele pagina opnieuw, en blijven het menu, de tellers en de opgehaalde berichten staan.",
     ],
     options: [
       [
@@ -1203,13 +1204,13 @@ const layoutEntries: Entry[] = [
         "Teller achter de link, zoals het aantal ongelezen berichten",
       ],
       [
-        "SideNavLink current",
+        "SideNavNextLink current",
         "boolean",
         "false",
         "De huidige pagina, of een pagina eronder",
       ],
       [
-        "SideNavLink icon",
+        "SideNavNextLink icon",
         "RHC-icoon",
         "–",
         "Icoon voor de tekst; een eigen icoon zet je als kind",
@@ -1219,39 +1220,39 @@ const layoutEntries: Entry[] = [
       <SideNav aria-label="Voorbeeld van het menu">
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/" icon="home">
+            <SideNavNextLink href="/" icon="home">
               Home
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/bedrijfsgegevens" icon="briefcase">
+            <SideNavNextLink href="/bedrijfsgegevens" icon="briefcase">
               Bedrijfsgegevens
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink href="/berichtenbox" icon="inbox" current>
+            <SideNavNextLink href="/berichtenbox" icon="inbox" current>
               Berichtenbox
               <span className="mox-badge-holder">
                 <NumberBadge>3</NumberBadge>
                 <VisuallyHidden>ongelezen</VisuallyHidden>
               </span>
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink href="/lopendezaken" icon="activiteit">
+            <SideNavNextLink href="/lopendezaken" icon="activiteit">
               Lopende zaken
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/contactvoorkeuren" icon="instellingen">
+            <SideNavNextLink href="/contactvoorkeuren" icon="instellingen">
               Contactvoorkeuren
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
       </SideNav>
