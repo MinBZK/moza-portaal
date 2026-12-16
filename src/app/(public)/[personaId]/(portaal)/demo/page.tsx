@@ -58,7 +58,6 @@ import {
   Separator,
   SideNav,
   SideNavItem,
-  SideNavLink,
   SideNavList,
   Table,
   TableBody,
@@ -72,12 +71,14 @@ import {
 } from "@/components/rhc";
 import BarGraph from "@/components/BarGraph";
 import { Dropdown, DropdownItem } from "@/components/Dropdown";
+import ContactCard from "@/components/ContactCard";
 import CountdownBar from "@/components/CountdownBar";
 import PageNumberNavigation from "@/components/pageNumberNavigation";
 import ProgressBar from "@/components/ProgressBar";
 import RangeSlider from "@/components/RangeSlider";
 import ChangedValue from "@/components/ChangedValue";
 import StepNavigation from "@/components/StepNavigation";
+import SideNavNextLink from "@/components/SideNavNextLink";
 import Skeleton from "@/components/Skeleton";
 import Spinner from "@/components/Spinner";
 import InfoToggletip from "@/components/InfoToggletip";
@@ -1203,13 +1204,13 @@ const layoutEntries: Entry[] = [
         "Teller achter de link, zoals het aantal ongelezen berichten",
       ],
       [
-        "SideNavLink current",
+        "SideNavNextLink current",
         "boolean",
         "false",
         "De huidige pagina, of een pagina eronder",
       ],
       [
-        "SideNavLink icon",
+        "SideNavNextLink icon",
         "RHC-icoon",
         "–",
         "Icoon voor de tekst; een eigen icoon zet je als kind",
@@ -1219,39 +1220,39 @@ const layoutEntries: Entry[] = [
       <SideNav aria-label="Voorbeeld van het menu">
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/" icon="home">
+            <SideNavNextLink href="/" icon="home">
               Home
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/bedrijfsgegevens" icon="briefcase">
+            <SideNavNextLink href="/bedrijfsgegevens" icon="briefcase">
               Bedrijfsgegevens
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink href="/berichtenbox" icon="inbox" current>
+            <SideNavNextLink href="/berichtenbox" icon="inbox" current>
               Berichtenbox
               <span className="mox-badge-holder">
                 <NumberBadge>3</NumberBadge>
                 <VisuallyHidden>ongelezen</VisuallyHidden>
               </span>
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavLink href="/lopendezaken" icon="activiteit">
+            <SideNavNextLink href="/lopendezaken" icon="activiteit">
               Lopende zaken
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavLink href="/contactvoorkeuren" icon="instellingen">
+            <SideNavNextLink href="/contactvoorkeuren" icon="instellingen">
               Contactvoorkeuren
-            </SideNavLink>
+            </SideNavNextLink>
           </SideNavItem>
         </SideNavList>
       </SideNav>
@@ -2107,11 +2108,11 @@ const ComponentsDemoPage = () => {
           "label",
           "string",
           "–",
-          "Statusmelding voor schermlezers, zoals Wij halen uw berichten op.",
+          "Statusmelding voor schermlezers, zoals “Wij halen uw berichten op…”",
         ],
         ["lines", "number", "3", "Aantal balken"],
       ],
-      example: <Skeleton label="Voorbeeld wordt geladen" lines={4} />,
+      example: <Skeleton label="Wij halen het voorbeeld op…" lines={4} />,
     },
     {
       name: "RangeSlider",
@@ -3457,6 +3458,29 @@ const ComponentsDemoPage = () => {
             </NextLink>
           </ActionGroup>
         </section>
+      ),
+    },
+    {
+      name: "ContactCard",
+      file: "src/components/ContactCard.tsx",
+      description:
+        "Kaart met de manieren om contact op te nemen met een organisatie: e-mail, contactformulier, telefoon, beeldbellen, lokaal loket en WhatsApp. Staat onder een taak bij ‘Wat u moet doen’.",
+      options: [
+        ["organisation", "string", "–", "Naam van de organisatie"],
+        [
+          "href",
+          "string",
+          "–",
+          "Waar elk contactmiddel heen gaat, zoals de website van de organisatie",
+        ],
+        ["headingLevel", "2–5", "3", "Niveau van de kop in de kaart"],
+      ],
+      example: (
+        <ContactCard
+          organisation="Belastingdienst"
+          href="https://www.belastingdienst.nl"
+          headingLevel={4}
+        />
       ),
     },
     {

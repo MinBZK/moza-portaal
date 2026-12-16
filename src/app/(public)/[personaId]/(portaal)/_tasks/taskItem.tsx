@@ -9,6 +9,7 @@ import {
   Icon,
   VisuallyHidden,
 } from "@/components/rhc";
+import ContactCard from "@/components/ContactCard";
 import TextBadge from "@/components/TextBadge";
 import {
   deadlineStatus,
@@ -153,19 +154,11 @@ export const TaskDetails = ({
           </Paragraph>
         </div>
       )}
-      <Paragraph className="rhc-mox-small-text">
-        {task.legalBasis ? "Klopt deze taak niet?" : "Klopt dit niet?"}{" "}
-        {website ? (
-          <Link href={website} className="utrecht-link utrecht-link--html-a">
-            Neem contact op met {task.organisation}
-          </Link>
-        ) : (
-          <Link href="/contact" className="utrecht-link utrecht-link--html-a">
-            Neem contact op met MijnOverheid Zakelijk
-          </Link>
-        )}
-        .
-      </Paragraph>
+      <ContactCard
+        organisation={website ? task.organisation : "MijnOverheid Zakelijk"}
+        href={website ?? "/contact"}
+        headingLevel={4}
+      />
     </div>
   );
 };

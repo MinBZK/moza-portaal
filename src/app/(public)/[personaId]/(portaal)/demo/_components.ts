@@ -23,6 +23,7 @@ export const DEMO_COMPONENTS = {
   "Button, IconButton en ActionGroup": "rhc",
   Card: "custom",
   "ChangedValue en ChangedValueGroup": "custom",
+  ContactCard: "custom",
   CountdownBar: "custom",
   "DataSummary en DataSummaryItem": "rhc",
   Deelverzoek: "custom",

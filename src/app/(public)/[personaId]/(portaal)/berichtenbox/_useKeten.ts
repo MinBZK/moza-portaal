@@ -15,6 +15,7 @@ import {
   type KetenLijstBericht,
   type KetenVoortgang,
 } from "@/network/keten/client";
+import { isVersOpgehaald, markeerOpgehaald } from "./_laatstOpgehaald";
 import type { Weergave } from "./_useBerichtenboxState";
 
 /**
@@ -128,6 +129,12 @@ const wachtOpLijst = async () => {
   }
 };
 
+/** Een lijst direct na een ophaalronde: de homepage toont hoe oud die is. */
+const zetVerseLijst = (lijst: KetenLijstBericht[]) => {
+  zetLijst(lijst);
+  if (staat.ontvanger) markeerOpgehaald(staat.ontvanger);
+};
+
 /**
  * Leest de lijst. Is er nog geen sessie, dan draait de ophaalronde, maar
  * alleen als `ophalen` aan staat: de teller in het menu laat dat aan de
@@ -157,10 +164,39 @@ const laad = async (ontvanger: string, ophalen: boolean) => {
     zet({ fase: "ophalen", voortgang: { bronnen: 0, klaar: 0, gevonden: 0 } });
     try {
       await haalOp((voortgang) => zet({ voortgang }));
-      zetLijst(await haalLijst());
+      zetVerseLijst(await haalLijst());
     } catch (fout) {
       if (redenVan(fout) !== "bezig") throw fout;
-      zetLijst(await wachtOpLijst());
+      zetVerseLijst(await wachtOpLijst());
+    }
+  })()
+    .catch((fout: unknown) => {
+      console.error("[Berichtenbox] stelsel", fout);
+      zet({ fase: "fout", voortgang: null, fout: redenVan(fout) });
+    })
+    .finally(() => {
+      bezig = null;
+    });
+  await bezig;
+};
+
+/**
+ * Een stille ophaalronde vanaf de homepage, zodat de berichtenbox daarna meteen
+ * klaarstaat. Niet als er net een ronde was, er al iets loopt, of het lezen van
+ * de lijst al misging.
+ */
+export const haalOpAchtergrond = async (ontvanger: string) => {
+  await laad(ontvanger, false);
+  if (staat.ontvanger !== ontvanger || bezig || staat.fase === "fout") return;
+  if (staat.fase === "klaar" && isVersOpgehaald(ontvanger)) return;
+  bezig = (async () => {
+    zet({ fase: "ophalen", voortgang: { bronnen: 0, klaar: 0, gevonden: 0 } });
+    try {
+      await haalOp((voortgang) => zet({ voortgang }));
+      zetVerseLijst(await haalLijst());
+    } catch (fout) {
+      if (redenVan(fout) !== "bezig") throw fout;
+      zetVerseLijst(await wachtOpLijst());
     }
   })()
     .catch((fout: unknown) => {

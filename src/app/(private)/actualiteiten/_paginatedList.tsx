@@ -2,10 +2,11 @@
 
 import { useState, type ReactNode } from "react";
 import { ActionGroup, Alert, Button, Paragraph } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 
 export type QueryStatus = "pending" | "error" | "success";
 
-const LOADING_MESSAGE = "Laden…";
+const LOADING_MESSAGE = "Wij halen de actualiteiten op…";
 const ERROR_MESSAGE =
   "Er ging iets mis bij het laden. Probeer het later opnieuw.";
 
@@ -32,7 +33,7 @@ const PaginatedList = <T,>({
   }
 
   if (status === "pending") {
-    return <Paragraph role="status">{LOADING_MESSAGE}</Paragraph>;
+    return <LoadingStatus>{LOADING_MESSAGE}</LoadingStatus>;
   }
   if (status === "error") {
     return (

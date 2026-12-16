@@ -1,4 +1,5 @@
-import { SideNavItem, SideNavLink, SideNavList } from "@/components/rhc";
+import { SideNavItem, SideNavList } from "@/components/rhc";
+import SideNavNextLink from "@/components/SideNavNextLink";
 import { PackagesIcon } from "@/components/icons/packagesIcon";
 import { PuzzleIcon } from "@/components/icons/puzzleIcon";
 
@@ -30,40 +31,40 @@ const DemoNavigation = ({
     <>
       <SideNavList>
         <SideNavItem>
-          <SideNavLink href="/" icon="home">
+          <SideNavNextLink href="/" icon="home">
             Home
-          </SideNavLink>
+          </SideNavNextLink>
         </SideNavItem>
       </SideNavList>
       {onPatterns ? (
         <>
           <SideNavList>
             <SideNavItem>
-              <SideNavLink href="/demo">
+              <SideNavNextLink href="/demo">
                 <PuzzleIcon />
                 Componenten
-              </SideNavLink>
+              </SideNavNextLink>
             </SideNavItem>
             <SideNavItem>
-              <SideNavLink
+              <SideNavNextLink
                 current={pathname === PATTERNS_PATH}
                 href={PATTERNS_PATH}
               >
                 <PackagesIcon />
                 Ontwerppatronen
-              </SideNavLink>
+              </SideNavNextLink>
             </SideNavItem>
           </SideNavList>
           <SideNavList>
             {menu.patterns.map(({ id, name }) => (
               <SideNavItem key={id}>
-                <SideNavLink
+                <SideNavNextLink
                   current={pathname === `${PATTERNS_PATH}/${id}`}
                   href={`${PATTERNS_PATH}/${id}`}
                 >
                   <PackagesIcon />
                   {name}
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
             ))}
           </SideNavList>
@@ -72,28 +73,28 @@ const DemoNavigation = ({
         <>
           <SideNavList>
             <SideNavItem>
-              <SideNavLink href={PATTERNS_PATH}>
+              <SideNavNextLink href={PATTERNS_PATH}>
                 <PackagesIcon />
                 Ontwerppatronen
-              </SideNavLink>
+              </SideNavNextLink>
             </SideNavItem>
           </SideNavList>
           <SideNavList>
             {menu.components.map(({ id, name }) => (
               <SideNavItem key={id}>
-                <SideNavLink href={`/demo#${id}`}>
+                <SideNavNextLink href={`/demo#${id}`}>
                   <PuzzleIcon />
                   {name}
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
             ))}
           </SideNavList>
           <SideNavList>
             {menu.lists.map(({ id, name }) => (
               <SideNavItem key={id}>
-                <SideNavLink href={`/demo#${id}`} icon="menu">
+                <SideNavNextLink href={`/demo#${id}`} icon="menu">
                   {name}
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
             ))}
           </SideNavList>

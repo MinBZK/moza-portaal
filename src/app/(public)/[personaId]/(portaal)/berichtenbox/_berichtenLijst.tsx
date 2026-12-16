@@ -39,6 +39,7 @@ import {
   useUitval,
 } from "./_demoSimulatie";
 import LaadTabel from "./_laadTabel";
+import { markeerOpgehaald } from "./_laatstOpgehaald";
 import MapDialog from "./_mapDialog";
 import OphaalVoortgang, {
   useNagebootstOphalen,
@@ -158,11 +159,14 @@ const BerichtenLijst = ({
   weergave,
   pagina,
   stelsel,
+  demoBron,
 }: {
   berichten: (DemoBericht & { plek?: Weergave })[];
   weergave: Weergave;
   pagina: number;
   stelsel?: StelselBron;
+  /** Demo messages: the key under which the homepage finds the fetch time. */
+  demoBron?: string;
 }) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -223,6 +227,9 @@ const BerichtenLijst = ({
     inbox ? bronnenVan(inbox).length : 0,
   );
   const naOphalen = simuleer && !!staat && !nagebootst.bezig;
+  useEffect(() => {
+    if (naOphalen && demoBron) markeerOpgehaald(demoBron);
+  }, [naOphalen, demoBron]);
   const alleBinnen = useDruppelen(naOphalen, bronnenVan(uitBron));
   usePlanUitval(naOphalen, uitval, bronnenVan(inbox ?? []));
 

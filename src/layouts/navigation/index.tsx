@@ -5,10 +5,10 @@ import {
   SideNav,
   SideNavList,
   SideNavItem,
-  SideNavLink,
   Separator,
   Icon,
 } from "@/components/rhc";
+import SideNavNextLink from "@/components/SideNavNextLink";
 import { MENU_ID, useMenuOpen } from "./menuKnop";
 import {
   useKiesOrganisatie,
@@ -69,14 +69,14 @@ const Navigation = ({
   const taskBased = !useFlag("mox_onderwerpenMenu");
   const lopendeZaken = (
     <SideNavItem>
-      <SideNavLink
+      <SideNavNextLink
         current={isActief("/lopendezaken")}
         href="/lopendezaken"
         icon="activiteit"
       >
         Lopende zaken
         {lopendeZakenBadge}
-      </SideNavLink>
+      </SideNavNextLink>
     </SideNavItem>
   );
 
@@ -96,33 +96,33 @@ const Navigation = ({
           <>
             <SideNavList>
               <SideNavItem>
-                <SideNavLink current={isActief("/")} href="/" icon="home">
+                <SideNavNextLink current={isActief("/")} href="/" icon="home">
                   Home
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
             </SideNavList>
             {taskBased && (
               <SideNavList>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/wat-u-moet-doen")}
                     href="/wat-u-moet-doen"
                   >
                     <ChecklistIcon />
                     Wat u moet doen
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/wat-u-kunt-doen")}
                     href="/wat-u-kunt-doen"
                   >
                     <BulbIcon />
                     Wat u kunt doen
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief(
                       "/wat-wij-voor-u-doen",
                       "/dataverwerking",
@@ -131,41 +131,41 @@ const Navigation = ({
                   >
                     <HeartHandshakeIcon />
                     Wat wij voor u doen
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
               </SideNavList>
             )}
             <SideNavList>
               <SideNavItem>
-                <SideNavLink
+                <SideNavNextLink
                   current={isActief("/berichtenbox")}
                   href="/berichtenbox"
                   icon="inbox"
                 >
                   Berichtenbox
                   {berichtenboxBadge}
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
               {/* A place to look things up, like the berichtenbox: not a task. */}
               {taskBased && lopendeZaken}
               <SideNavItem>
-                <SideNavLink
+                <SideNavNextLink
                   current={isActief("/bedrijfsgegevens")}
                   href="/bedrijfsgegevens"
                   icon="briefcase"
                 >
                   Bedrijfsgegevens
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
               {taskBased ? (
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/contactvoorkeuren")}
                     href="/contactvoorkeuren"
                     icon="instellingen"
                   >
                     Contactvoorkeuren
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
               ) : (
                 lopendeZaken
@@ -176,49 +176,52 @@ const Navigation = ({
                 {!taskBased && (
                   <>
                     <SideNavItem>
-                      <SideNavLink
+                      <SideNavNextLink
                         current={isActief("/subsidies")}
                         href="/subsidies"
                       >
                         <SubsidyIcon />
                         Subsidies en financiering
-                      </SideNavLink>
+                      </SideNavNextLink>
                     </SideNavItem>
                     <SideNavItem>
-                      <SideNavLink current={isActief("/wetten")} href="/wetten">
+                      <SideNavNextLink
+                        current={isActief("/wetten")}
+                        href="/wetten"
+                      >
                         <RegulationIcon />
                         Wetten en regelgeving
-                      </SideNavLink>
+                      </SideNavNextLink>
                     </SideNavItem>
                     <SideNavItem>
-                      <SideNavLink
+                      <SideNavNextLink
                         current={isActief("/buurtberichten")}
                         href="/buurtberichten"
                         icon="locatiemarker"
                       >
                         Berichten over uw buurt
-                      </SideNavLink>
+                      </SideNavNextLink>
                     </SideNavItem>
                     <SideNavItem>
-                      <SideNavLink
+                      <SideNavNextLink
                         current={isActief("/bewaard")}
                         href="/bewaard"
                         icon="favoriet"
                       >
                         Bewaarde items
-                      </SideNavLink>
+                      </SideNavNextLink>
                     </SideNavItem>
                   </>
                 )}
                 {metDigitaleAssistent && (
                   <SideNavItem>
-                    <SideNavLink
+                    <SideNavNextLink
                       current={isActief("/digitale-assistent")}
                       href="/digitale-assistent"
                     >
                       <DigitalAssistantIcon />
                       Digitale assistent (AI)
-                    </SideNavLink>
+                    </SideNavNextLink>
                   </SideNavItem>
                 )}
               </SideNavList>
@@ -226,62 +229,62 @@ const Navigation = ({
             {!taskBased && (
               <SideNavList>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/belastingen")}
                     href="/belastingen"
                     icon="currency-euro"
                   >
                     Belastingen
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/zakelijk-vervoer")}
                     href="/zakelijk-vervoer"
                     icon="car"
                   >
                     Zakelijk vervoer
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/personeel")}
                     href="/personeel"
                   >
                     <StaffIcon />
                     Personeel en rollen
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/verzuim-en-verlof")}
                     href="/verzuim-en-verlof"
                   >
                     <AbsenceIcon />
                     Ziekte en verlof
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
               </SideNavList>
             )}
             {!taskBased && (
               <SideNavList>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/dataverwerking")}
                     href="/dataverwerking"
                     icon="gegevensuitwisseling"
                   >
                     Gegevensdeling en dataverwerking
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>
-                  <SideNavLink
+                  <SideNavNextLink
                     current={isActief("/contactvoorkeuren")}
                     href="/contactvoorkeuren"
                     icon="instellingen"
                   >
                     Contactvoorkeuren
-                  </SideNavLink>
+                  </SideNavNextLink>
                 </SideNavItem>
               </SideNavList>
             )}
@@ -298,7 +301,7 @@ const Navigation = ({
           {organisaties.length <= 1 && (
             <SideNavList>
               <SideNavItem>
-                <SideNavLink href="/" icon="user">
+                <SideNavNextLink href="/" icon="user">
                   <span className="mox-menu-identity">
                     <span>{naam}</span>
                     {actieveOrganisatieNaam && (
@@ -307,7 +310,7 @@ const Navigation = ({
                       </span>
                     )}
                   </span>
-                </SideNavLink>
+                </SideNavNextLink>
               </SideNavItem>
             </SideNavList>
           )}

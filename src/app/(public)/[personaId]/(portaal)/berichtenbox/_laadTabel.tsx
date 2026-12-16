@@ -11,9 +11,10 @@ import Skeleton from "@/components/Skeleton";
 
 /**
  * De berichtentabel zolang de berichten worden opgehaald: de kolomkoppen met
- * een skelet eronder. Het wachten zelf meldt OphaalVoortgang erboven.
+ * per rij een skelet in de kolommen Afzender, Onderwerp en Datum. Het wachten
+ * zelf meldt de tekst erboven; de rijen zijn verborgen voor schermlezers.
  *
- * @param regels Aantal balken, zoals het aantal rijen dat straks verschijnt.
+ * @param regels Aantal rijen, zoals het aantal rijen dat straks verschijnt.
  * @param acties Met de kolom voor acties, zoals in de inbox.
  */
 const LaadTabel = ({
@@ -43,12 +44,23 @@ const LaadTabel = ({
           )}
         </TableRow>
       </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell colSpan={acties ? 6 : 5}>
-            <Skeleton lines={regels} />
-          </TableCell>
-        </TableRow>
+      <TableBody aria-hidden="true">
+        {Array.from({ length: regels }, (_, index) => (
+          <TableRow key={index}>
+            <TableCell />
+            <TableCell>
+              <Skeleton lines={1} />
+            </TableCell>
+            <TableCell>
+              <Skeleton lines={1} />
+            </TableCell>
+            <TableCell>
+              <Skeleton lines={1} />
+            </TableCell>
+            <TableCell />
+            {acties && <TableCell />}
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   </div>

@@ -9,6 +9,7 @@ import {
   Paragraph,
   VisuallyHidden,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import {
   bewaarFoutTekst,
   useBewaard,
@@ -61,8 +62,7 @@ const BewaardeItems = ({
     doel?.focus();
   }, [focusOp]);
 
-  if (!staat)
-    return <Paragraph role="status">Wij halen uw items op.</Paragraph>;
+  if (!staat) return <LoadingStatus>Wij halen uw items op…</LoadingStatus>;
 
   const items = Object.values(staat[soort]).filter(
     (item) =>

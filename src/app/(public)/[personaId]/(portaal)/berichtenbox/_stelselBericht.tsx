@@ -11,6 +11,7 @@ import {
   UnorderedList,
   UnorderedListItem,
 } from "@/components/rhc";
+import LoadingStatus from "@/components/LoadingStatus";
 import {
   bijlageAdres,
   haalInhoud,
@@ -71,8 +72,7 @@ const StelselBericht = ({
   }, [klaar, berichtId, magazijnId]);
 
   if (fout) return <Alert type="error">{ketenFoutTekst[fout]}</Alert>;
-  if (!klaar)
-    return <Paragraph role="status">Wij halen uw bericht op.</Paragraph>;
+  if (!klaar) return <LoadingStatus>Wij halen uw bericht op…</LoadingStatus>;
   if (!bericht) {
     return (
       <>
@@ -128,7 +128,7 @@ const StelselBericht = ({
         {inhoudFout ? (
           <Alert type="error">{inhoudFout}</Alert>
         ) : !inhoud ? (
-          <Paragraph role="status">Wij halen de inhoud op.</Paragraph>
+          <LoadingStatus>Wij halen de inhoud op…</LoadingStatus>
         ) : (
           <>
             {inhoud.inhoud
