@@ -66,7 +66,9 @@ const NaarBerichtenbox = ({ children }: { children: string }) => (
 /**
  * De vijf nieuwste berichten. De homepage haalt ze stil op de achtergrond op
  * bij de organisaties, zonder voortgang, zodat de berichtenbox daarna meteen
- * klaarstaat. Tot dan staat hier de vorige lijst, met de tijd erbij.
+ * klaarstaat. Tot dan staat hier de vorige lijst, met de tijd erbij. Komt de
+ * ondernemer later terug naar het tabblad, dan halen we opnieuw op als de
+ * lijst ouder is dan vijf minuten.
  *
  * @param ontvanger Voor een aangesloten persona; zonder: de demo-berichten.
  * @param demoBron Waaronder het ophalen van demo-berichten wordt bijgehouden.
@@ -87,6 +89,16 @@ const RecenteBerichten = ({
   const uitval = useUitval();
   const opgehaaldOp = useLaatstOpgehaald(ontvanger ?? demoBron);
   const [demoBezig, setDemoBezig] = useState(false);
+  // Counts how often the tab became visible again, e.g. the next day.
+  const [terug, setTerug] = useState(0);
+
+  useEffect(() => {
+    const zichtbaar = () => {
+      if (document.visibilityState === "visible") setTerug((n) => n + 1);
+    };
+    document.addEventListener("visibilitychange", zichtbaar);
+    return () => document.removeEventListener("visibilitychange", zichtbaar);
+  }, []);
 
   useEffect(() => {
     if (ontvanger)
@@ -104,7 +116,7 @@ const RecenteBerichten = ({
       stop();
       clearTimeout(klok);
     };
-  }, [ontvanger, demoBron]);
+  }, [ontvanger, demoBron, terug]);
 
   const bezig = stelsel
     ? keten.fase !== "klaar" && keten.fase !== "fout"
