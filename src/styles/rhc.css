@@ -867,6 +867,20 @@ small,
 /* Centred instead of baseline: an icon at the start would move the baseline. */
 .rhc-theme.mox-theme .utrecht-action-group {
 	align-items: center;
+
+	@media (width < 768px) {
+		:is(a, button) {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+	}
+
+	@container rhc-mox-card (width < 22rem) {
+		:is(a, button) {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+	}
 }
 
 /* Verder is first in the HTML: at the block start when wrapped, at the inline end in a row. */
@@ -1145,6 +1159,7 @@ small,
 /* ==== Card ============================================================== */
 .rhc-theme.mox-theme {
 	.rhc-mox-card {
+		container: rhc-mox-card / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--rhc-space-lg);
