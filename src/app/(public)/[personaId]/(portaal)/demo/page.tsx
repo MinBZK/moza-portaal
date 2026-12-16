@@ -2504,7 +2504,7 @@ const ComponentsDemoPage = () => {
     ],
     [
       "TimelineItem",
-      "Eén gebeurtenis op een tijdlijn, met datum en status (title, date, status, open).",
+      "Eén gebeurtenis op een tijdlijn, met datum en status (title, date, status, icon, open).",
     ],
     [
       "LogoutButton",

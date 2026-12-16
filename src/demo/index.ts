@@ -52,10 +52,14 @@ export {
 } from "./berichten";
 export {
   getDemoVerwerkingen,
-  getDemoVerwerkingVerwachtingen,
   getDemoVerwerkingVragen,
   type DemoVerwerking,
 } from "./dataverwerking";
+export {
+  getDemoJournaal,
+  type DemoJournaalItem,
+  type DemoJournaalSoort,
+} from "./journaal";
 export {
   getDemoContactorganisaties,
   getDemoContactvragen,

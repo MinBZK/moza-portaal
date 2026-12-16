@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
+import { Heading, Paragraph, AccordionProvider } from "@/components/rhc";
+import Link from "next/link";
 import {
-  Heading,
-  Paragraph,
-  UnorderedList,
-  UnorderedListItem,
-  AccordionProvider,
-} from "@/components/rhc";
-import {
+  getDemoJournaal,
+  getDemoOrganisatieWebsite,
   getDemoPersona,
-  getDemoVerwerkingen,
-  getDemoVerwerkingVerwachtingen,
   getDemoVerwerkingVragen,
 } from "@/demo";
 import { getActieveOrganisatie } from "@/app/(public)/_persona";
-import ActivityLog from "./_activityLog";
+import Journal from "./_journal";
 import WithFlag from "@/app/(public)/_flags/withFlag";
 import PageSearch from "@/layouts/search";
 
-export const metadata: Metadata = { title: "Gegevensdeling en dataverwerking" };
+export const metadata: Metadata = { title: "Activiteiten" };
 
 const DataverwerkingPage = async ({
   params,
@@ -29,40 +24,47 @@ const DataverwerkingPage = async ({
   const { pagina } = await searchParams;
   const persona = await getDemoPersona((await params).personaId);
   const organisatie = await getActieveOrganisatie(persona);
-  const [verwerkingen, verwachtingen, vragen] = await Promise.all([
-    getDemoVerwerkingen(organisatie),
-    getDemoVerwerkingVerwachtingen(),
+  const [journaal, vragen] = await Promise.all([
+    getDemoJournaal(persona?.id, organisatie),
     getDemoVerwerkingVragen(),
   ]);
+  const websites = Object.fromEntries(
+    [...new Set(journaal.map((item) => item.organisatie))].flatMap((naam) => {
+      const website = getDemoOrganisatieWebsite(naam);
+      return website ? [[naam, website]] : [];
+    }),
+  );
 
   return (
     <>
-      <Heading level={1}>Gegevensdeling en dataverwerking</Heading>
+      <Heading level={1}>Activiteiten</Heading>
       <PageSearch />
       <Paragraph>
-        Hier ziet u hoe overheidsorganisaties de gegevens van uw bedrijf delen
-        en gebruiken.
+        Hier ziet u wat overheidsorganisaties voor en met uw bedrijf deden. De
+        nieuwste activiteit staat bovenaan. U ziet besluiten, stappen in uw
+        zaken, berichten en wie uw gegevens gebruikte, en waarvoor.
       </Paragraph>
 
-      <div className="rhc-mox-card">
-        <Heading level={2}>Geschiedenis</Heading>
-        <Paragraph>
-          Dit is een overzicht van hoe uw bedrijfsgegevens worden gedeeld en
-          verwerkt door overheidsorganisaties.
-        </Paragraph>
-        <ActivityLog entries={verwerkingen} page={Number(pagina) || 1} />
+      <div className="rhc-mox-card rhc-mox-stack rhc-mox-stack--2xl">
+        <Journal
+          items={journaal}
+          websites={websites}
+          page={Number(pagina) || 1}
+        />
       </div>
 
-      <div className="rhc-mox-card">
-        <Heading level={2}>Wat kunt u straks doen?</Heading>
-        <UnorderedList>
-          {verwachtingen.map((verwachting) => (
-            <UnorderedListItem key={verwachting}>
-              {verwachting}
-            </UnorderedListItem>
-          ))}
-        </UnorderedList>
-      </div>
+      <Paragraph>
+        Klopt er iets niet? Neem contact op met de organisatie bij die
+        activiteit. Gaat het om het gebruik van uw gegevens en komt u er samen
+        niet uit? Dan kunt u een klacht indienen bij de{" "}
+        <Link
+          href="https://www.autoriteitpersoonsgegevens.nl"
+          className="utrecht-link utrecht-link--html-a"
+        >
+          Autoriteit Persoonsgegevens
+        </Link>
+        .
+      </Paragraph>
 
       <WithFlag flag="mox_onderwerpenMenu">
         <Heading level={2}>Veelgestelde vragen</Heading>

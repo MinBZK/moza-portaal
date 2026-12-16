@@ -479,7 +479,7 @@ const dataUse: DemoWeDoItem[] = [
     text: "Wij houden bij welke organisatie welke gegevens van uw bedrijf heeft opgevraagd, en waarom.",
     organisation: "Alle aangesloten organisaties",
     href: "/dataverwerking",
-    linkText: "Gegevensdeling en dataverwerking",
+    linkText: "Activiteiten",
   },
 ];
 

@@ -232,7 +232,7 @@ const WeDoPage = async ({
                 table="data-use"
                 link={{
                   href: "/dataverwerking",
-                  text: "Gegevensdeling en dataverwerking",
+                  text: "Activiteiten",
                 }}
               />
             ),

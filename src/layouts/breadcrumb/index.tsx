@@ -52,7 +52,7 @@ const breadcrumbLabels: Record<string, string> = {
   wia: "Doelgroepverklaring",
   besluit: "Besluit",
   "ziekte-verlof": "Ziekte en verlof",
-  dataverwerking: "Gegevensdeling en dataverwerking",
+  dataverwerking: "Activiteiten",
   contactvoorkeuren: "Contactvoorkeuren",
   prive: "Privé",
 };
@@ -82,10 +82,8 @@ const taskBasedMenuPages = new Set([
   "/digitale-assistent",
 ]);
 
-/** Task-based menu: sections that live under one of its entries. */
-const taskBasedParents: Record<string, string> = {
-  dataverwerking: "/wat-wij-voor-u-doen",
-};
+/** Pages without a breadcrumb, like the home page. */
+const withoutBreadcrumb = new Set(["/dataverwerking"]);
 
 /** Label of a segment: from the list, the footer, or the segment without dashes. */
 const labelOf = (segment: string) =>
@@ -110,7 +108,7 @@ const Breadcrumb = () => {
   const taskBased = !useFlag("mox_onderwerpenMenu");
 
   // Geen breadcrumbs op home page
-  if (pathNames.length == 0) {
+  if (pathNames.length == 0 || withoutBreadcrumb.has(paths)) {
     return;
   }
   if (taskBased && taskBasedMenuPages.has(paths)) {
@@ -123,10 +121,6 @@ const Breadcrumb = () => {
         ? huidigeKruimel.label
         : labelOf(segment),
   }));
-  const parent = taskBased && taskBasedParents[pathNames[0]];
-  if (parent) {
-    crumbs.unshift({ href: parent, label: labelOf(parent.slice(1)) });
-  }
 
   return (
     <>

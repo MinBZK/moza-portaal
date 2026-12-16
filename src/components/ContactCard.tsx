@@ -10,11 +10,11 @@ import { VideoIcon } from "@/components/icons/videoIcon";
 
 const CHANNELS = [
   { label: "E-mail", icon: <Icon icon="mail" /> },
-  { label: "Contactformulier", icon: <Icon icon="file-pencil" /> },
+  { label: "Contactformulier", icon: <Icon icon="bewerken" /> },
   { label: "Telefoon", icon: <Icon icon="telefoon" /> },
   { label: "Beeldbellen", icon: <VideoIcon /> },
-  { label: "Lokaal loket", icon: <Icon icon="persoon-aan-balie" /> },
-  { label: "WhatsApp", icon: <Icon icon="tekstballonnen" /> },
+  { label: "Lokaal loket", icon: <Icon icon="locatiemarker" /> },
+  { label: "WhatsApp", icon: <Icon icon="comment" /> },
 ];
 
 /**

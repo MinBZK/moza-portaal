@@ -21,10 +21,8 @@ const Content = () => (
       <Paragraph>
         Wij delen uw gegevens alleen met overheidsorganisaties, en alleen als
         dat nodig is. Bij{" "}
-        <TextLink href="/dataverwerking">
-          Gegevensdeling en dataverwerking
-        </TextLink>{" "}
-        ziet u welke organisatie welke gegevens gebruikt.
+        <TextLink href="/dataverwerking">Activiteiten</TextLink> ziet u welke
+        organisatie welke gegevens gebruikt.
       </Paragraph>
     </Section>
 

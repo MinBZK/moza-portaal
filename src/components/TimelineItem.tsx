@@ -28,6 +28,7 @@ const TimelineItem = ({
   title,
   date,
   status = "info",
+  icon,
   open = false,
   replaced = false,
   children,
@@ -36,6 +37,8 @@ const TimelineItem = ({
   /** Date, shown with a calendar icon; preferably a <time>. */
   date?: ReactNode;
   status?: TimelineStatus;
+  /** Instead of the icon of the status, such as for a kind of event. */
+  icon?: ReactNode;
   /** Expanded by default. */
   open?: boolean;
   /** Replaced by a later correction: the title is struck through. */
@@ -46,7 +49,7 @@ const TimelineItem = ({
     className={`rhc-mox-marker-list__item rhc-mox-timeline__item rhc-mox-timeline__item--${status}${replaced ? " rhc-mox-timeline__item--replaced" : ""}`}
   >
     <span className="rhc-mox-marker-list__marker" aria-hidden="true">
-      {ICON[status]}
+      {icon ?? ICON[status]}
     </span>
     <details open={open}>
       <summary>

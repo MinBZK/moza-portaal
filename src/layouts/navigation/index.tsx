@@ -9,6 +9,7 @@ import {
   Icon,
 } from "@/components/rhc";
 import SideNavNextLink from "@/components/SideNavNextLink";
+import { HistoryIcon } from "@/components/icons/historyIcon";
 import { MENU_ID, useMenuOpen } from "./menuKnop";
 import {
   useKiesOrganisatie,
@@ -79,6 +80,17 @@ const Navigation = ({
       </SideNavNextLink>
     </SideNavItem>
   );
+  const activiteiten = (
+    <SideNavItem>
+      <SideNavNextLink
+        current={isActief("/dataverwerking")}
+        href="/dataverwerking"
+      >
+        <HistoryIcon />
+        Activiteiten
+      </SideNavNextLink>
+    </SideNavItem>
+  );
 
   return (
     <SideNav aria-label={isDemo ? "Componenten" : "Hoofdmenu"}>
@@ -123,10 +135,7 @@ const Navigation = ({
                 </SideNavItem>
                 <SideNavItem>
                   <SideNavNextLink
-                    current={isActief(
-                      "/wat-wij-voor-u-doen",
-                      "/dataverwerking",
-                    )}
+                    current={isActief("/wat-wij-voor-u-doen")}
                     href="/wat-wij-voor-u-doen"
                   >
                     <HeartHandshakeIcon />
@@ -147,7 +156,12 @@ const Navigation = ({
                 </SideNavNextLink>
               </SideNavItem>
               {/* A place to look things up, like the berichtenbox: not a task. */}
-              {taskBased && lopendeZaken}
+              {taskBased && (
+                <>
+                  {lopendeZaken}
+                  {activiteiten}
+                </>
+              )}
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/bedrijfsgegevens")}
@@ -272,9 +286,9 @@ const Navigation = ({
                   <SideNavNextLink
                     current={isActief("/dataverwerking")}
                     href="/dataverwerking"
-                    icon="gegevensuitwisseling"
                   >
-                    Gegevensdeling en dataverwerking
+                    <HistoryIcon />
+                    Activiteiten
                   </SideNavNextLink>
                 </SideNavItem>
                 <SideNavItem>

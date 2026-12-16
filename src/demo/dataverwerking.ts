@@ -89,12 +89,6 @@ const waardeVoor = (
   return origineel;
 };
 
-const verwachtingen = [
-  "Bekijk welke overheidsorganisaties gegevens van uw bedrijf verwerken",
-  "Zie welke gegevens zijn uitgewisseld en wanneer",
-  "Beheer wie uw bedrijfsgegevens mag gebruiken",
-];
-
 const vragen: DemoVraag[] = [
   {
     vraag: "Welke gegevensverwerkingen zie ik hier?",
@@ -132,8 +126,5 @@ export const getDemoVerwerkingen = async (
       })),
     }))
     .sort((a, b) => b.tijdstip.localeCompare(a.tijdstip));
-
-export const getDemoVerwerkingVerwachtingen = async (): Promise<string[]> =>
-  verwachtingen;
 
 export const getDemoVerwerkingVragen = async (): Promise<DemoVraag[]> => vragen;
