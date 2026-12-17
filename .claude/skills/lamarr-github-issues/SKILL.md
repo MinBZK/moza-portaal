@@ -18,7 +18,9 @@ Werkafspraken van Team Lamarr voor issues in het GitHub-project **MijnOverheid Z
   - Team: `Lamarr`
 - Statussen op het bord: Ideeën, 🔖 To do, 🏃 In uitvoering, 👀 In review, In Test, In afwachting, ✔ Klaar.
 - GitHub-namen voor toewijzen: Swie = `swieoei`, Tessa = `tessasuper`. Bij een onbekende naam: vraag ernaar.
-- Fase-data staan niet in GitHub. Sprints (milestones) duren 2 weken en heten `Sprint <n> - Lamarr`. Een fase duurt ongeveer 4 maanden.
+- Sprints (milestones) duren 2 weken en heten `Sprint <n> - Lamarr`.
+- Een fase loopt vier maanden. Fase 5 loopt tot en met januari 2027, fase 6 begint daarna (februari tot en met mei 2027). De fasedata staan niet in GitHub, dus houd ze hier bij.
+- Leid de fase af uit de sprint: valt de einddatum van de milestone uiterlijk op 31 januari 2027, dan is het Fase 5, anders fase 6. Zonder sprint geldt de fase van de epic.
 
 ## Toegang
 
@@ -29,7 +31,7 @@ Werkafspraken van Team Lamarr voor issues in het GitHub-project **MijnOverheid Z
 ## Nieuw issue aanmaken
 
 1. **Controleer of het issue al bestaat.** Zoek op een trefwoord in de repo. Een bestaand issue aanvullen is beter dan een tweede aanmaken.
-2. **Vraag naar de fase** als de gebruiker die niet noemt: de huidige of een toekomstige fase.
+2. **Bepaal de fase** uit de sprint of de epic (zie Vaste gegevens). Vraag er alleen naar als je hem zo niet kunt afleiden.
 3. **Kies de epic** in die fase. Een epic heeft het label `epic`, het teamlabel en het fase-label. Stel de juiste epic voor. Als er geen past, stel dan een nieuwe epic voor.
 4. **Geef elk issue**:
    - het teamlabel (`Lamarr`)
@@ -75,9 +77,9 @@ De repo heeft ook een eigen sjabloon, "Story/Taak template (NL)", met de velden 
 - Een vooraf ingevuld issue open je met een URL:
   `https://github.com/MinBZK/MijnOverheidZakelijk/issues/new?title=...&body=...&labels=Story,Lamarr,Fase%205&projects=MinBZK/40&milestone=Sprint%2017%20-%20Lamarr&assignees=<github-naam>`
   Codeer de waarden met URL-encoding. Controleer de labels, het project, de milestone en de toegewezen persoon in de zijbalk en klik dan op Create.
-- Een issue koppel je als sub-issue vanaf de epic of feature. Kies daar **Create sub-issue ▾ > Add existing issue** en zoek op de titel.
+- Een issue koppel je als sub-issue vanaf de epic of feature. Het snelst gaat het met de sneltoets **⌥⇧A** (Alt+Shift+A) op de pagina van de parent: die opent "Add existing issue". Typ de titel en druk op Enter.
+  - Zonder sneltoets: **Create sub-issue ▾ > Add existing issue**. Bij een epic met veel sub-issues staat die knop onderaan de lijst. Scroll er eerst naartoe en maak dan een screenshot voordat je klikt, want de pagina verschuift tijdens het laden.
   - Via Relationships > Add parent op het child werkte de koppeling niet.
-  - Bij een epic met veel sub-issues staat de knop onderaan de lijst. Scroll er eerst naartoe en maak dan een screenshot voordat je klikt, want de pagina verschuift tijdens het laden.
   - Controleer de koppeling daarna via `https://api.github.com/repos/MinBZK/MijnOverheidZakelijk/issues/<epic>/sub_issues`.
 - De status zet je in de project-view via de Status-cel. Klik dezelfde optie niet nog een keer aan, want dan wordt de status weer leeg.
 - De titel wijzig je op de issuepagina via "Edit issue title".
@@ -104,7 +106,14 @@ Pas deze regels toe op de epics in view 44 en hun open sub-issues, en op feature
 - De interface zelf wijzigt items met `PUT /memexes/<projectId>/items` en een body als `{"memexProjectItemId":<id>,"fieldIds":["Title","Status"],"memexProjectColumnValues":[{"memexProjectColumnId":"Status","value":"<optie-id>"}]}`.
   - Bij labels is `value` de volledige lijst label-id's. Stuur dus altijd de bestaande labels mee.
   - Neem de headers over van een wijziging die je eerst via de interface hebt gedaan.
+  - Bij de milestone is `value` het id van de milestone (getal), bijvoorbeeld `{"memexProjectColumnId":"Milestone","value":<milestone-id>}`.
   - Dit is een interne, niet-gedocumenteerde route. Test eerst op een enkel item en controleer daarna het resultaat.
+- Je hoeft niet steeds naar een view te navigeren. Met `fetch` op de view-URL (met `filterQuery`) krijg je de HTML terug, en daarin staat dezelfde `memex-paginated-items-data`.
+- **Sub-issues koppelen in bulk:** de interface gebruikt `POST /MinBZK/MijnOverheidZakelijk/issues/<parent>/sub_issues?queryId=<id>` met body `{"input":{"subIssueId":"<globalRelayId>","replaceParent":true}}`.
+  - Haal `queryId` en de headers op door eerst één koppeling via ⌥⇧A te doen en die aanvraag af te vangen.
+  - De `globalRelayId` van een issue staat in `memex-paginated-items-data` onder `content.globalRelayId`.
+  - `replaceParent: true` verplaatst een issue dat al ergens onder hangt.
+- De publieke API (`api.github.com`) heeft zonder token een limiet van 60 aanvragen per uur. Gebruik die alleen om te controleren, niet voor bulkwerk. Haal gegevens voor bulkwerk uit het projectbord.
 - Laat na afloop zien wat er is gewijzigd en wat niet, met links.
 
 ## Automatisering
