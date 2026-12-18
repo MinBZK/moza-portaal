@@ -41,42 +41,58 @@ Werkafspraken van Team Lamarr voor issues in het GitHub-project **MijnOverheid Z
    - de status **🔖 To do**
    - een koppeling als sub-issue aan de gekozen epic of feature
    - als de gebruiker erom vraagt: een milestone en een toegewezen persoon. "Deze sprint" of "huidige sprint" betekent de milestone `Sprint <n> - Lamarr` met de eerstvolgende einddatum na vandaag. Zet die milestone.
-5. **Gebruik het story-format** hieronder voor de omschrijving. Verzin geen acceptatiecriteria. Als de gebruiker ze niet geeft, laat dan de placeholders staan of vraag ernaar.
+5. **Stories en taken maak je met het repo-sjabloon "Story/Taak template (NL)"** (zie hieronder). Features en epics krijgen het eigen format. Verzin geen acceptatiecriteria. Als de gebruiker ze niet geeft, vraag ernaar of zet een duidelijke placeholder.
 6. **Laat het concept eerst zien**: titel, labels, epic en omschrijving. Maak het issue pas aan na akkoord.
 7. **Geen @-vermeldingen** zonder bekende GitHub-naam, want een @ stuurt meteen een melding. Een tekstverwijzing zoals "Willem van KvK" is genoeg.
 8. **Een nieuwe epic** krijgt de labels `epic`, teamlabel en fase. De titel volgt de conventie `Fase 5 - <naam>`. Noem in de omschrijving een eventuele voorganger, bijvoorbeeld "Vervolg op #1136".
 9. **Verwijs naar een issue met alleen het nummer**, bijvoorbeeld `#1136`. GitHub toont daar zelf de titel bij, dus de titel erachter zetten levert dubbele tekst op.
 
-### Story-format
+### Stories en taken: Story/Taak template (NL)
+
+Stories en taken maak je altijd met het sjabloon van de repo: [story-task-template.yml](https://github.com/MinBZK/MijnOverheidZakelijk/blob/main/.github/ISSUE_TEMPLATE/story-task-template.yml). Lees het sjabloon elke keer opnieuw, want de velden kunnen veranderen. Op dit moment zijn het:
+
+| Veld (id) | Verplicht | Wat erin komt |
+|---|---|---|
+| Meerwaarde voor stakeholders (`meerwaarde`) | nee | Eén zin: "Als [gebruiker, team of organisatie] wil ik [...], zodat [...]". Vul dit in bij functionele en onderzoekende tickets; bij puur technisch werk mag het leeg blijven. |
+| Waarom (`waarom`) | ja | In een of enkele zinnen waarom dit ticket relevant is. |
+| Wat (`wat`) | ja | In enkele zinnen het doel van het ticket. |
+| Acceptatiecriteria (`acceptatiecriteria`) | ja | Concreet wanneer het af is, bijvoorbeeld: onderzoeksvraag beantwoord en bevindingen gelinkt, advies of besluit over het vervolg, document besproken en feedback verwerkt. |
+| Achtergrond informatie (`achtergrond_informatie`) | nee | Aanleiding, samenhang met andere tickets ("onderdeel van #1766", "bouwt voort op #123"), links naar documentatie en bredere overheidscontext. |
+
+Werkwijze:
+- Open het sjabloon met een vooraf ingevulde URL. De velden vul je via hun id:
+  `https://github.com/MinBZK/MijnOverheidZakelijk/issues/new?template=story-task-template.yml&title=...&meerwaarde=...&waarom=...&wat=...&acceptatiecriteria=...&achtergrond_informatie=...&labels=Story,Lamarr,Fase%205&projects=MinBZK/40&milestone=...&assignees=...`
+  Codeer alle waarden met URL-encoding.
+- **Geef `labels` altijd mee in de URL.** Die vervangen de standaardlabels van het sjabloon (`Story`, `Taak`, `Turing-Team`, `Lovelace`, `Lamarr`, `refine`). Zonder `labels` krijgt het issue al die labels, ook die van andere teams. Geef mee: `Lamarr`, precies een typelabel (`Story` of `Taak`) en het fase-label. Controleer de labels in de zijbalk voordat je op Create klikt.
+- Laat in het concept voor de gebruiker de vijf velden zien, met dezelfde koppen als het sjabloon.
+- Verwijs in Achtergrond informatie naar de parent met alleen het nummer, bijvoorbeeld "Onderdeel van #1766".
+
+### Features en epics
+
+Features en epics vallen niet onder het Story/Taak-sjabloon. Gebruik daarvoor dit format:
 
 ```
-Titel: [Korte, duidelijke naam van de functionaliteit]
-
-**[User Story | Feature | Taak | Epic]**
+**[Feature | Epic]**
 Als [type gebruiker / rol]
 Wil ik [een bepaalde actie uitvoeren / functionaliteit]
 Zodat [het doel / de meerwaarde die het oplevert]
 
-**Context / Toelichting** (optioneel)
-- [Eventuele achtergrondinformatie, links naar designs/Figma of technische randvoorwaarden]
+**Context / Toelichting**
+- [Achtergrond, links, onderdeel van #...]
 
-**Acceptatiecriteria** (Definition of Done voor deze story)
-- Gegeven [beginsituatie], wanneer [actie plaatsvindt], dan [verwacht resultaat].
-- [Specifieke eis 1, bijv. foutmelding bij verkeerde invoer]
-- [Specifieke eis 2, bijv. werkt zowel op mobiel als desktop]
+**Acceptatiecriteria**
+- [Wanneer is het af?]
 ```
 
-- Kies de kop aan de hand van het typelabel: `Story` krijgt **User Story**, `feature` krijgt **Feature**, `Taak` krijgt **Taak** en `epic` krijgt **Epic**. De opbouw blijft altijd hetzelfde.
-- Titel en Als / Wil ik / Zodat zijn functioneel en niet-technisch, zodat de Product Owner ze kan volgen. Technische details horen onder Context / Toelichting.
+- Titel en tekst zijn functioneel en niet-technisch, zodat de Product Owner ze kan volgen. Technische details horen onder Context / Toelichting of Achtergrond informatie.
 - Vergelijkbare features krijgen dezelfde opbouw en titelvorm, zodat je ze makkelijk naast elkaar kunt lezen. Een voorbeeld is `eHerkenning integreren in het MOZa-platform: functioneel en technisch` naast `DigiD integreren in het MOZa-platform: functioneel en technisch`.
-
-De repo heeft ook een eigen sjabloon, "Story/Taak template (NL)", met de velden Waarom, Wat en Acceptatiecriteria. Gebruik dat sjabloon niet. Het zet standaard het label `Lovelace` erbij. Gebruik het format hierboven. Komt er een titel met het voorvoegsel `[Story / Taak]` voorbij, dan komt die nog uit dat sjabloon. Haal het voorvoegsel weg als je de titel aanpast.
+- Komt er een titel met het voorvoegsel `[Story / Taak]` voorbij, dan komt die nog uit een oude versie van het sjabloon. Haal het voorvoegsel weg als je de titel aanpast.
 
 ### Handige werkwijze in de browser
 
-- Een vooraf ingevuld issue open je met een URL:
-  `https://github.com/MinBZK/MijnOverheidZakelijk/issues/new?title=...&body=...&labels=Story,Lamarr,Fase%205&projects=MinBZK/40&milestone=Sprint%2017%20-%20Lamarr&assignees=<github-naam>`
-  Codeer de waarden met URL-encoding. Controleer de labels, het project, de milestone en de toegewezen persoon in de zijbalk en klik dan op Create.
+- Een feature of epic open je vooraf ingevuld met een URL (zonder sjabloon):
+  `https://github.com/MinBZK/MijnOverheidZakelijk/issues/new?title=...&body=...&labels=feature,Lamarr,Fase%205&projects=MinBZK/40&milestone=Sprint%2017%20-%20Lamarr&assignees=<github-naam>`
+  Codeer de waarden met URL-encoding. Controleer de labels, het project, de milestone en de toegewezen persoon in de zijbalk en klik dan op Create. Voor stories en taken: zie het Story/Taak-sjabloon hierboven.
 - Een issue koppel je als sub-issue vanaf de epic of feature. Het snelst gaat het met de sneltoets **⌥⇧A** (Alt+Shift+A) op de pagina van de parent: die opent "Add existing issue". Typ de titel en druk op Enter.
   - Zonder sneltoets: **Create sub-issue ▾ > Add existing issue**. Bij een epic met veel sub-issues staat die knop onderaan de lijst. Scroll er eerst naartoe en maak dan een screenshot voordat je klikt, want de pagina verschuift tijdens het laden.
   - Via Relationships > Add parent op het child werkte de koppeling niet.
