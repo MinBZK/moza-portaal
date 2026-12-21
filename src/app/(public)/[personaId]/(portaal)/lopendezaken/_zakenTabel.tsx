@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Table,
   TableBody,
@@ -9,6 +8,7 @@ import {
   Alert,
   VisuallyHidden,
 } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import type { DemoZaak } from "@/demo";
 import AssistentZakenRijen from "./_assistentZakenRijen";
 
@@ -25,16 +25,19 @@ const StatusLink = ({ zaak }: { zaak: DemoZaak }) => {
     </>
   );
   return zaak.actieNodig ? (
-    <Link href={`/lopendezaken/${zaak.id}`} className="rhc-mox-alert-link">
+    <PersonaLink
+      href={`/lopendezaken/${zaak.id}`}
+      className="rhc-mox-alert-link"
+    >
       <Alert type="warning">{tekst}</Alert>
-    </Link>
+    </PersonaLink>
   ) : (
-    <Link
+    <PersonaLink
       href={`/lopendezaken/${zaak.id}`}
       className="utrecht-link utrecht-link--html-a"
     >
       {tekst}
-    </Link>
+    </PersonaLink>
   );
 };
 
@@ -66,12 +69,12 @@ const ZakenTabel = ({
           <TableRow key={zaak.id}>
             <TableCell>{zaak.organisatie}</TableCell>
             <TableCell>
-              <Link
+              <PersonaLink
                 href={`/lopendezaken/${zaak.id}`}
                 className="utrecht-link utrecht-link--html-a"
               >
                 {zaak.titel}
-              </Link>
+              </PersonaLink>
             </TableCell>
             <TableCell className="rhc-mox-table-cell-date">
               {zaak.datum}

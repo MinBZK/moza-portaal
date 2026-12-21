@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   AccordionProvider,
   ActionGroup,
@@ -56,12 +56,12 @@ const HomePage = async ({
   // When the messages cannot come from the stelsel.
   const naarBerichtenbox = (
     <ActionGroup>
-      <Link
+      <PersonaLink
         href="/berichtenbox"
         className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
       >
         Naar uw berichtenbox
-      </Link>
+      </PersonaLink>
     </ActionGroup>
   );
 
@@ -104,12 +104,12 @@ const HomePage = async ({
               : `Er zijn ${subsidies.length} nieuwe subsidies en financieringen die interessant kunnen zijn voor uw bedrijf.`}
           </Paragraph>
           <ActionGroup>
-            <Link
+            <PersonaLink
               href="/subsidies"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
             >
               Naar Subsidies en financiering
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </section>
 
@@ -126,12 +126,12 @@ const HomePage = async ({
               : `Er zijn ${wetten.length} nieuwe of gewijzigde regels die misschien voor uw bedrijf gelden.`}
           </Paragraph>
           <ActionGroup>
-            <Link
+            <PersonaLink
               href="/wetten"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
             >
               Naar Wetten en regelgeving
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </section>
       </div>

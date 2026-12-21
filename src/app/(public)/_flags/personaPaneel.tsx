@@ -8,6 +8,7 @@ import SideOverlay from "@/components/SideOverlay";
 import { useCookie } from "@/utils/useCookie";
 import { useRouter } from "next/navigation";
 import { beeindigSessie } from "@/network/keten/client";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 export type PersonaKeuze = {
   id: string;
@@ -54,6 +55,7 @@ const PersonaPaneel = ({
 }) => {
   const pathname = usePathname();
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { set: setPersonaId } = useCookie("personaId");
   const { set: setOrganisatieId } = useCookie("organisatieId");
 
@@ -74,9 +76,9 @@ const PersonaPaneel = ({
     });
     // Open pages that read this storage start again right away.
     window.dispatchEvent(new StorageEvent("storage"));
-    if (pathname.startsWith("/berichtenbox/"))
+    if (pathname.startsWith(personaHref("/berichtenbox/")))
       // A full reload on purpose: all client state belongs to the previous persona.
-      router.push("/berichtenbox");
+      router.push(personaHref("/berichtenbox"));
     else router.refresh();
   };
 

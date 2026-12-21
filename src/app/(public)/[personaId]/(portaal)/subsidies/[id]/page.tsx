@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heading, Icon, Paragraph } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { getDemoSubsidieById } from "@/demo";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
 import { RelevantItem } from "@/components/save/saveActions";
@@ -14,7 +14,7 @@ import SubsidieGegevens from "../_subsidieGegevens";
 export const generateMetadata = async ({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; personaId: string }>;
 }): Promise<Metadata> => {
   const subsidie = await getDemoSubsidieById((await params).id);
   return {
@@ -25,24 +25,27 @@ export const generateMetadata = async ({
 const SubsidiePage = async ({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; personaId: string }>;
 }) => {
-  const { id } = await params;
+  const { id, personaId } = await params;
   const subsidie = await getDemoSubsidieById(id);
   if (!subsidie) notFound();
 
   return (
     <>
       <HuidigeKruimel
-        pad={`/subsidies/${subsidie.id}`}
+        pad={`/${personaId}/subsidies/${subsidie.id}`}
         label={subsidie.titel}
       />
       <Heading level={1}>{subsidie.titel}</Heading>
       <Paragraph>
-        <Link href="/subsidies" className="utrecht-link utrecht-link--html-a">
+        <PersonaLink
+          href="/subsidies"
+          className="utrecht-link utrecht-link--html-a"
+        >
           <Icon icon="chevron-left" />
           Terug naar Subsidies en financiering
-        </Link>
+        </PersonaLink>
       </Paragraph>
 
       <RelevantItem item={bewaarItemVan(subsidie)}>
@@ -56,12 +59,12 @@ const SubsidiePage = async ({
 
           <Heading level={2}>Vragen over deze subsidie</Heading>
           <Paragraph>
-            <Link
+            <PersonaLink
               href={assistentLink(subsidie)}
               className="utrecht-link utrecht-link--html-a"
             >
               Vraag aan de digitale assistent
-            </Link>
+            </PersonaLink>
             . Bijvoorbeeld: komt u in aanmerking voor deze subsidie, en wat moet
             u doen vóór de aanvraagperiode sluit?
           </Paragraph>

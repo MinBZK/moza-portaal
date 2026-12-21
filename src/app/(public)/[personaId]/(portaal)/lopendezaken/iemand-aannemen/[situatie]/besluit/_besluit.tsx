@@ -1,7 +1,7 @@
 "use client";
 
 import LoadingStatus from "@/components/LoadingStatus";
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { useMemo, useState, type FormEvent } from "react";
 import InfoToggletip from "@/components/InfoToggletip";
 import {
@@ -113,9 +113,12 @@ const Besluit = ({
         <Alert type="info">
           <Paragraph>
             Er is nog geen besluit op deze aanvraag.{" "}
-            <Link href={zaak.url} className="utrecht-link utrecht-link--html-a">
+            <PersonaLink
+              href={zaak.url}
+              className="utrecht-link utrecht-link--html-a"
+            >
               Bekijk het dossier in Lopende zaken
-            </Link>
+            </PersonaLink>
             .
           </Paragraph>
         </Alert>
@@ -142,9 +145,12 @@ const Besluit = ({
 
   return (
     <div className="rhc-mox-card rhc-mox-row-gap">
-      <Link href={zaak.url} className="utrecht-link utrecht-link--html-a">
+      <PersonaLink
+        href={zaak.url}
+        className="utrecht-link utrecht-link--html-a"
+      >
         Terug naar het dossier
-      </Link>
+      </PersonaLink>
       {kop}
 
       <DataSummary appearance="column">

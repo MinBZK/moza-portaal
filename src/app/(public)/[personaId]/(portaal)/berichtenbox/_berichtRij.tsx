@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { TableCell, TableRow, VisuallyHidden } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { Icon } from "@rijkshuisstijl-community/icon-react";
 import { FlagIcon } from "@/components/icons/flagIcon";
 import type { DemoBericht } from "@/demo";
@@ -56,12 +56,12 @@ const BerichtRij = ({
       </span>
     </TableCell>
     <TableCell>
-      <Link
+      <PersonaLink
         href={`/berichtenbox/${encodeURIComponent(bericht.id)}`}
         className={`utrecht-link utrecht-link--html-a rhc-mox-row-linked__link ${ongelezen ? "rhc-mox-unread" : ""}`}
       >
         {bericht.onderwerp}
-      </Link>
+      </PersonaLink>
     </TableCell>
     <TableCell className="rhc-mox-table-cell-date">
       {formatDatum(bericht.datum)}

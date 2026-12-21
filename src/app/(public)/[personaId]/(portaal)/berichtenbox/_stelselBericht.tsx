@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   Alert,
   DataSummary,
@@ -99,12 +99,12 @@ const StelselBericht = ({
         <Heading level={1}>Bericht niet gevonden</Heading>
         <Paragraph>Dit bericht staat niet in uw berichtenbox.</Paragraph>
         <Paragraph>
-          <Link
+          <PersonaLink
             href="/berichtenbox"
             className="utrecht-link utrecht-link--html-a"
           >
             Terug naar Berichtenbox
-          </Link>
+          </PersonaLink>
         </Paragraph>
       </>
     );

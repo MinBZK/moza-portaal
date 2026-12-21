@@ -3,8 +3,8 @@
 import StepNavigation from "@/components/StepNavigation";
 import RangeSlider from "@/components/RangeSlider";
 import InfoToggletip from "@/components/InfoToggletip";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PersonaLink, usePersonaHref } from "@/app/(public)/_personaLink";
 import {
   useAssistentZaken,
   veld as zaakVeld,
@@ -171,6 +171,7 @@ const Bronnen = ({
   perSituatie: Record<"gemeente" | "wajong" | "wia", DemoAannemen>;
 }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { staat, werkBij } = useAannemen();
   const situatie = situatieVan(staat?.antwoorden.doelgroepen ?? []);
   // Zonder iets om aan te vragen gaat de route na de gegevens naar het overzicht.
@@ -492,12 +493,12 @@ const Bronnen = ({
                 Ja, toch een nieuwe aanvraag doen
               </Button>
               {zaakRoute(lopend) && (
-                <Link
+                <PersonaLink
                   href={zaakRoute(lopend)}
                   className="utrecht-link utrecht-link--html-a"
                 >
                   Bekijk de aanvraag die al loopt
-                </Link>
+                </PersonaLink>
               )}
             </ActionGroup>
           </Alert>
@@ -630,7 +631,9 @@ const Bronnen = ({
             onClick: () => {
               if (ontbreekt) naarInvoer();
               else if (resultaat.bekend || resultaat.fout)
-                router.push("/personeel/iemand-aannemen/concept-aanvraag");
+                router.push(
+                  personaHref("/personeel/iemand-aannemen/concept-aanvraag"),
+                );
             },
           }}
         />

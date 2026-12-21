@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Heading, Paragraph } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { getFlagsFromServerCookie } from "@/app/actions";
 import PageSearch from "@/layouts/search";
 import TextBadge from "@/components/TextBadge";
@@ -89,12 +89,12 @@ const ZoekenPage = async ({ searchParams }: { searchParams: SearchParams }) => {
               className="rhc-mox-stack rhc-mox-stack--sm"
             >
               <Heading level={3}>
-                <Link
+                <PersonaLink
                   href={resultaat.href}
                   className="utrecht-link utrecht-link--html-a"
                 >
                   {resultaat.titel}
-                </Link>
+                </PersonaLink>
               </Heading>
               <Paragraph>
                 <TextBadge>{resultaat.soort}</TextBadge>
@@ -114,12 +114,12 @@ const ZoekenPage = async ({ searchParams }: { searchParams: SearchParams }) => {
             Staat het antwoord er niet bij? Stel uw vraag in uw eigen woorden.
           </Paragraph>
           <Paragraph>
-            <Link
+            <PersonaLink
               href={`/digitale-assistent?vraag=${encodeURIComponent(query)}`}
               className="utrecht-link utrecht-link--html-a"
             >
               Vraag het de digitale assistent: “{query}”
-            </Link>
+            </PersonaLink>
           </Paragraph>
         </section>
       )}

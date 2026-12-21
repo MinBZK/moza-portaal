@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ActionGroup } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import ShareButton from "@/components/ShareButton";
 import { DigitalAssistantIcon } from "@/components/icons/digitalAssistantIcon";
 import type { DemoWet } from "@/demo";
@@ -33,10 +33,10 @@ const WetActies = ({ wet }: { wet: DemoWet }) => {
       <BewaarKnop item={item} alsLink />
       <ShareButton title={wet.titel} text={wet.samenvatting} url={item.href} />
       {/* Een echte link (naar de assistent), met dezelfde opmaak. */}
-      <Link href={assistentLink(wet)} className="utrecht-link-button">
+      <PersonaLink href={assistentLink(wet)} className="utrecht-link-button">
         <DigitalAssistantIcon />
         Vraag aan de digitale assistent
-      </Link>
+      </PersonaLink>
       <NietRelevantKnop item={item} alsLink />
     </ActionGroup>
   );

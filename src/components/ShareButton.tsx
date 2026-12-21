@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Icon, LinkButton, VisuallyHidden } from "@/components/rhc";
 import { useDropdownClose } from "@/components/Dropdown";
 import { CheckIcon } from "@/components/icons/checkIcon";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 /** How long the "copied" confirmation stays visible. */
 const CONFIRM_MS = 3000;
@@ -34,6 +35,7 @@ const ShareButton = ({
 }) => {
   const [result, setResult] = useState<"copied" | "failed" | null>(null);
   const closeDropdown = useDropdownClose();
+  const personaHref = usePersonaHref();
 
   useEffect(() => {
     if (!result) return;
@@ -45,7 +47,10 @@ const ShareButton = ({
     const data = {
       title: title ?? document.title,
       text,
-      url: new URL(url ?? window.location.href, window.location.origin).href,
+      url: new URL(
+        url ? personaHref(url) : window.location.href,
+        window.location.origin,
+      ).href,
     };
 
     if (navigator.share && (navigator.canShare?.(data) ?? true)) {

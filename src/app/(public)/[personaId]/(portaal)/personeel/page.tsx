@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   ActionGroup,
   DataSummary,
@@ -66,18 +66,18 @@ const PersoneelPage = async () => {
             ze opleveren, of vraag ze direct aan.
           </Paragraph>
           <ActionGroup>
-            <Link
+            <PersonaLink
               href="/personeel/iemand-aannemen"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
             >
               Maak een voorbeeldberekening
-            </Link>
-            <Link
+            </PersonaLink>
+            <PersonaLink
               href="/personeel/iemand-aannemen?naar=aanvragen"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
             >
               Regelingen aanvragen
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </section>
         <section
@@ -92,12 +92,12 @@ const PersoneelPage = async () => {
             personeel kan opnemen.
           </Paragraph>
           <ActionGroup>
-            <Link
+            <PersonaLink
               href="/verzuim-en-verlof"
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
             >
               Naar Ziekte en verlof
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </section>
         <section

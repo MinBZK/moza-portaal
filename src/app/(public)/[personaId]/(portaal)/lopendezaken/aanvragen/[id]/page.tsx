@@ -26,18 +26,21 @@ export const generateMetadata = async ({
 const AanvraagPage = async ({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; personaId: string }>;
 }) => {
-  const [{ id }, persona] = await Promise.all([params, getActievePersona()]);
+  const [{ id, personaId }, persona] = await Promise.all([
+    params,
+    getActievePersona(),
+  ]);
   const aanvraag = await getDemoConceptAanvraagById(persona?.id, id);
   if (!aanvraag) notFound();
   // Iemand aannemen hoort bij Personeel en rollen; oude links komen daar uit.
   if (aanvraag.flow === "iemand-aannemen")
-    redirect("/personeel/iemand-aannemen/voorbeeldberekening");
+    redirect(`/${personaId}/personeel/iemand-aannemen/voorbeeldberekening`);
   return (
     <>
       <HuidigeKruimel
-        pad={`/lopendezaken/aanvragen/${aanvraag.id}`}
+        pad={`/${personaId}/lopendezaken/aanvragen/${aanvraag.id}`}
         label={aanvraag.titel}
       />
       <Heading level={1}>{aanvraag.titel}</Heading>

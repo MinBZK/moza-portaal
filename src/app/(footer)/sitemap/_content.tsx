@@ -1,4 +1,6 @@
 import { Paragraph, UnorderedList, UnorderedListItem } from "@/components/rhc";
+import { getActievePersona } from "@/app/(public)/_persona";
+import { STANDAARD_PERSONA_ID } from "@/demo";
 import { footerGroups } from "@/layouts/footer";
 import { FooterArticle, Section, TextLink } from "../_article";
 
@@ -76,20 +78,32 @@ const Links = ({ links }: { links: SitemapLink[] }) => (
   </UnorderedList>
 );
 
-const Content = () => (
-  <FooterArticle title="Sitemap">
-    <Paragraph>Alle pagina’s van MijnOverheid Zakelijk op een rij.</Paragraph>
+const metPersona = (links: SitemapLink[], personaId: string): SitemapLink[] =>
+  links.map(({ href, children, ...link }) => ({
+    ...link,
+    href: `/${personaId}${href === "/" ? "" : href}`,
+    ...(children ? { children: metPersona(children, personaId) } : {}),
+  }));
 
-    <Section id="portaal" title="Na het inloggen">
-      <Links links={PORTAL} />
-    </Section>
+const Content = async () => {
+  const persona = await getActievePersona();
+  const portalLinks = metPersona(PORTAL, persona?.id ?? STANDAARD_PERSONA_ID);
 
-    {footerGroups.map(({ id, kop, links }) => (
-      <Section key={id} id={`sitemap-${id}`} title={kop}>
-        <Links links={links.filter(({ extern }) => !extern)} />
+  return (
+    <FooterArticle title="Sitemap">
+      <Paragraph>Alle pagina’s van MijnOverheid Zakelijk op een rij.</Paragraph>
+
+      <Section id="portaal" title="Na het inloggen">
+        <Links links={portalLinks} />
       </Section>
-    ))}
-  </FooterArticle>
-);
+
+      {footerGroups.map(({ id, kop, links }) => (
+        <Section key={id} id={`sitemap-${id}`} title={kop}>
+          <Links links={links.filter(({ extern }) => !extern)} />
+        </Section>
+      ))}
+    </FooterArticle>
+  );
+};
 
 export default Content;

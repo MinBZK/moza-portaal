@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import {
   Button,
   FormFieldSelect,
@@ -172,6 +173,7 @@ const BerichtenLijst = ({
 }) => {
   const router = useRouter();
   const pathname = usePathname();
+  const personaHref = usePersonaHref();
   const {
     staat,
     fout,
@@ -612,7 +614,9 @@ const BerichtenLijst = ({
                         <TableCell className="rhc-mox-table-cell-actions">
                           <RijActies
                             onderwerp={bericht.onderwerp}
-                            href={`/berichtenbox/${encodeURIComponent(bericht.id)}`}
+                            href={personaHref(
+                              `/berichtenbox/${encodeURIComponent(bericht.id)}`,
+                            )}
                             ongelezen={isOngelezen(
                               staat,
                               bericht.id,

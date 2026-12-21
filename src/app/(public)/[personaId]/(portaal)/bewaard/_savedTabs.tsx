@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Icon } from "@/components/rhc";
 import { DigitalAssistantIcon } from "@/components/icons/digitalAssistantIcon";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 
 type SavedTab = "saved" | "conversations" | "notRelevant";
 
@@ -30,14 +30,14 @@ const SavedTabs = ({ active }: { active: SavedTab }) => (
     <ul className="rhc-mox-tabs">
       {TABS.map(({ tab, href, label }) => (
         <li key={tab}>
-          <Link
+          <PersonaLink
             href={href}
             className="rhc-mox-tab utrecht-link utrecht-link--html-a"
             aria-current={active === tab ? "page" : undefined}
           >
             {tabIcon(tab)}
             {label}
-          </Link>
+          </PersonaLink>
         </li>
       ))}
     </ul>

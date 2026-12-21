@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   Heading,
   Table,
@@ -11,6 +10,7 @@ import {
   TableRow,
   VisuallyHidden,
 } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import type { DemoAannemen, DemoAannemenSituatie } from "@/demo";
 import { statusTekst, useAannemen, zaakVan } from "./_useAannemen";
 import { datumNL } from "./_werkgever";
@@ -52,24 +52,24 @@ const PersoneelZaak = ({
                 <TableRow key={situatie}>
                   <TableCell>{zaken[situatie].organisatie}</TableCell>
                   <TableCell>
-                    <Link
+                    <PersonaLink
                       href={zaken[situatie].url}
                       className="utrecht-link utrecht-link--html-a"
                     >
                       {onderwerp}
-                    </Link>
+                    </PersonaLink>
                   </TableCell>
                   <TableCell className="rhc-mox-table-cell-date">
                     {zaak.verstuurdOp ? datumNL(zaak.verstuurdOp) : ""}
                   </TableCell>
                   <TableCell>
-                    <Link
+                    <PersonaLink
                       href={zaken[situatie].url}
                       className="utrecht-link utrecht-link--html-a"
                     >
                       {statusTekst(zaak, situatie)}
                       <VisuallyHidden>: {onderwerp}</VisuallyHidden>
-                    </Link>
+                    </PersonaLink>
                   </TableCell>
                 </TableRow>
               );

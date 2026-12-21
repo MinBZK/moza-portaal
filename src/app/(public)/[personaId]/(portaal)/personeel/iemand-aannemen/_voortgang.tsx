@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import StepIndicator from "@/components/StepIndicator";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import { useAannemen } from "./_useAannemen";
 
 /**
@@ -19,6 +20,7 @@ const Voortgang = ({
   volgendeBereikbaar?: boolean;
 }) => {
   const { staat, werkBij } = useAannemen();
+  const personaHref = usePersonaHref();
   // Een sessie van voor de drie stappen kan nog 4 bewaard hebben.
   const verst = Math.min(
     Math.max(staat?.verstStap ?? 0, huidige),
@@ -31,7 +33,10 @@ const Voortgang = ({
 
   return (
     <StepIndicator
-      steps={steps}
+      steps={steps.map((step) => ({
+        ...step,
+        href: personaHref(step.href),
+      }))}
       current={huidige - 1}
       reached={volgendeBereikbaar ? verst - 1 : huidige - 1}
       label="Stappen"

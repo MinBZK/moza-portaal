@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import LoadingStatus from "@/components/LoadingStatus";
 import { useRouter } from "next/navigation";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import { isIngediend, nieuweAanvraag, useAannemen } from "./_useAannemen";
 
 /**
@@ -13,6 +14,7 @@ import { isIngediend, nieuweAanvraag, useAannemen } from "./_useAannemen";
  */
 const IemandAannemenPage = () => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { staat, werkBij } = useAannemen();
   const gestart = useRef(false);
   const [direct, setDirect] = useState(false);
@@ -30,9 +32,9 @@ const IemandAannemenPage = () => {
       // Zonder eerdere voorbeeldberekening geen voorbeeldbedragen.
       if (nieuw || staat.voorbeeldBerekend !== true)
         werkBij({ voorbeeldBerekend: false });
-      router.replace("/personeel/iemand-aannemen/gegevens");
-    } else router.replace("/personeel/iemand-aannemen/uitleg");
-  }, [staat, router, werkBij]);
+      router.replace(personaHref("/personeel/iemand-aannemen/gegevens"));
+    } else router.replace(personaHref("/personeel/iemand-aannemen/uitleg"));
+  }, [staat, router, werkBij, personaHref]);
 
   return (
     <LoadingStatus>

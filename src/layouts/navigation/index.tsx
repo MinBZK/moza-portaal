@@ -23,6 +23,7 @@ import { SubsidyIcon } from "@/components/icons/subsidyIcon";
 import LogoutButton from "@/components/LogoutButton";
 import DemoNavigation, { type DemoMenu } from "./demoNavigation";
 import { useFlag } from "@/app/(public)/_flags/flagsContext";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 const Navigation = ({
   berichtenboxBadge,
@@ -47,17 +48,21 @@ const Navigation = ({
   demoMenu?: DemoMenu;
 }) => {
   const pathname = usePathname();
+  const personaHref = usePersonaHref();
   // Actief op de pagina zelf en op onderliggende pagina's. "/" alleen exact.
   const isActief = (...hrefs: string[]) =>
-    hrefs.some((href) =>
-      href === "/"
-        ? pathname === "/"
-        : pathname === href || pathname.startsWith(`${href}/`),
-    );
+    hrefs.some((href) => {
+      const path = personaHref(href);
+      return href === "/"
+        ? pathname === path
+        : pathname === path || pathname.startsWith(`${path}/`);
+    });
 
   // The demo pages get their own menu, to each component.
   const isDemo =
-    !!demoMenu && (pathname === "/demo" || pathname.startsWith("/demo/"));
+    !!demoMenu &&
+    (pathname === personaHref("/demo") ||
+      pathname.startsWith(`${personaHref("/demo")}/`));
 
   const open = useMenuOpen();
   const kiesOrganisatie = useKiesOrganisatie(actieveOrganisatieId);
@@ -79,7 +84,11 @@ const Navigation = ({
           <>
             <SideNavList>
               <SideNavItem>
-                <SideNavNextLink current={isActief("/")} href="/" icon="home">
+                <SideNavNextLink
+                  current={isActief("/")}
+                  href={personaHref("/")}
+                  icon="home"
+                >
                   Home
                 </SideNavNextLink>
               </SideNavItem>
@@ -88,7 +97,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/bedrijfsgegevens")}
-                  href="/bedrijfsgegevens"
+                  href={personaHref("/bedrijfsgegevens")}
                   icon="briefcase"
                 >
                   Bedrijfsgegevens
@@ -97,7 +106,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/berichtenbox")}
-                  href="/berichtenbox"
+                  href={personaHref("/berichtenbox")}
                   icon="inbox"
                 >
                   Berichtenbox
@@ -107,7 +116,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/lopendezaken")}
-                  href="/lopendezaken"
+                  href={personaHref("/lopendezaken")}
                   icon="activiteit"
                 >
                   Lopende zaken
@@ -119,14 +128,17 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/subsidies")}
-                  href="/subsidies"
+                  href={personaHref("/subsidies")}
                 >
                   <SubsidyIcon />
                   Subsidies en financiering
                 </SideNavNextLink>
               </SideNavItem>
               <SideNavItem>
-                <SideNavNextLink current={isActief("/wetten")} href="/wetten">
+                <SideNavNextLink
+                  current={isActief("/wetten")}
+                  href={personaHref("/wetten")}
+                >
                   <RegulationIcon />
                   Wetten en regelgeving
                 </SideNavNextLink>
@@ -134,7 +146,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/buurtberichten")}
-                  href="/buurtberichten"
+                  href={personaHref("/buurtberichten")}
                   icon="locatiemarker"
                 >
                   Berichten over uw buurt
@@ -143,7 +155,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/bewaard")}
-                  href="/bewaard"
+                  href={personaHref("/bewaard")}
                   icon="favoriet"
                 >
                   Bewaarde items
@@ -153,7 +165,7 @@ const Navigation = ({
                 <SideNavItem>
                   <SideNavNextLink
                     current={isActief("/digitale-assistent")}
-                    href="/digitale-assistent"
+                    href={personaHref("/digitale-assistent")}
                   >
                     <DigitalAssistantIcon />
                     Digitale assistent (AI)
@@ -165,7 +177,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/belastingen")}
-                  href="/belastingen"
+                  href={personaHref("/belastingen")}
                   icon="currency-euro"
                 >
                   Belastingen
@@ -174,7 +186,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/zakelijk-vervoer")}
-                  href="/zakelijk-vervoer"
+                  href={personaHref("/zakelijk-vervoer")}
                   icon="car"
                 >
                   Zakelijk vervoer
@@ -183,7 +195,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/personeel")}
-                  href="/personeel"
+                  href={personaHref("/personeel")}
                 >
                   <StaffIcon />
                   Personeel en rollen
@@ -192,7 +204,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/verzuim-en-verlof")}
-                  href="/verzuim-en-verlof"
+                  href={personaHref("/verzuim-en-verlof")}
                 >
                   <AbsenceIcon />
                   Ziekte en verlof
@@ -203,7 +215,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/dataverwerking")}
-                  href="/dataverwerking"
+                  href={personaHref("/dataverwerking")}
                   icon="gegevensuitwisseling"
                 >
                   Gegevensdeling en dataverwerking
@@ -212,7 +224,7 @@ const Navigation = ({
               <SideNavItem>
                 <SideNavNextLink
                   current={isActief("/contactvoorkeuren")}
-                  href="/contactvoorkeuren"
+                  href={personaHref("/contactvoorkeuren")}
                   icon="instellingen"
                 >
                   Contactvoorkeuren
@@ -226,7 +238,7 @@ const Navigation = ({
           <Separator />
           <SideNavList>
             <SideNavItem>
-              <SideNavNextLink href="/" icon="user">
+              <SideNavNextLink href={personaHref("/")} icon="user">
                 <span className="mox-menu-identity">
                   <span>{naam}</span>
                   {actieveOrganisatieNaam && (

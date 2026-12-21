@@ -1,9 +1,12 @@
 "use client";
 
+"use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { ActionGroup, Alert, Button, Icon, Paragraph } from "@/components/rhc";
 import { CheckIcon } from "@/components/icons/checkIcon";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 type Next = {
   /** Text of the button; "Verder" by default. */
@@ -67,6 +70,7 @@ const StepNavigation = ({
   /** Save and leave the task: go to this address. */
   later?: string;
 }) => {
+  const personaHref = usePersonaHref();
   // Clicked while busy: say that it is still loading, until it is done.
   const [clickedWhileBusy, setClickedWhileBusy] = useState(false);
   if (clickedWhileBusy && !next?.busy) setClickedWhileBusy(false);
@@ -97,7 +101,7 @@ const StepNavigation = ({
         {next &&
           (next.href && !next.onClick ? (
             <Link
-              href={next.href}
+              href={personaHref(next.href)}
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
               aria-disabled={next.disabled || undefined}
               aria-busy={next.busy || undefined}
@@ -134,7 +138,7 @@ const StepNavigation = ({
           ))}
         {later && (
           <Link
-            href={later}
+            href={personaHref(later)}
             className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
           >
             <Icon icon="save" />
@@ -143,7 +147,7 @@ const StepNavigation = ({
         )}
         {back && (
           <Link
-            href={back}
+            href={personaHref(back)}
             className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
           >
             {backIcon && <Icon icon="chevron-left" />}

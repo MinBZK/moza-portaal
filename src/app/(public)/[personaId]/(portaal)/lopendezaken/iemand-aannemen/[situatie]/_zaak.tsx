@@ -20,6 +20,7 @@ import type {
   DemoAannemenSituatie,
   DemoZaakStap,
 } from "@/demo";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import InfoToggletip from "@/components/InfoToggletip";
 import StatusTrack from "@/components/StatusTrack";
 import TextBadge from "@/components/TextBadge";
@@ -91,6 +92,7 @@ const Zaak = ({
   situatie: DemoAannemenSituatie;
   demo: DemoAannemen;
 }) => {
+  const personaHref = usePersonaHref();
   const { staat, werkBij, werkZaakBij } = useAannemen();
   // De zaak rekent met de antwoorden van het indienen, niet met die van nu.
   const antwoorden = staat
@@ -180,7 +182,7 @@ const Zaak = ({
             Dit dossier bestaat nog niet: u heeft de aanvraag nog niet
             verstuurd.{" "}
             <Link
-              href="/personeel/iemand-aannemen/concept-aanvraag"
+              href={personaHref("/personeel/iemand-aannemen/concept-aanvraag")}
               className="utrecht-link utrecht-link--html-a"
             >
               Ga naar Controleren en versturen
@@ -377,7 +379,7 @@ const Zaak = ({
               {besluitBereikt && (
                 <Paragraph>
                   <Link
-                    href={`${zaak.url}/besluit`}
+                    href={personaHref(`${zaak.url}/besluit`)}
                     className="utrecht-link utrecht-link--html-a"
                   >
                     Bekijk het besluit van {datumNL(besluit.datum)}
@@ -429,7 +431,7 @@ const Zaak = ({
                     {g.url && (
                       <Paragraph>
                         <Link
-                          href={g.url}
+                          href={personaHref(g.url)}
                           className="utrecht-link utrecht-link--html-a"
                         >
                           Bekijk het besluit

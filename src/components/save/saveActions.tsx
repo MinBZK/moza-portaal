@@ -14,6 +14,7 @@ import {
   useBewaard,
   type BewaarItem,
 } from "@/components/save/useSaved";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 // Een span: de knoppen staan in een ActionGroup, en dat is een <p>.
 const FoutMelding = () => <span role="alert">{bewaarFoutTekst}</span>;
@@ -110,6 +111,7 @@ export const RelevantItem = ({
   children: ReactNode;
 }) => {
   const { staat, zetNietRelevant } = useBewaard();
+  const personaHref = usePersonaHref();
   const verborgen = staat ? !!staat.nietRelevant[item.sleutel] : null;
   const [vorige, setVorige] = useState(verborgen);
   const [toonMelding, setToonMelding] = useState(false);
@@ -132,7 +134,7 @@ export const RelevantItem = ({
     <div ref={meldingRef} tabIndex={-1} className="rhc-mox-card">
       <Paragraph>
         U ziet “{item.titel}” niet meer. U vindt het terug bij{" "}
-        <Link inline href="/bewaard/niet-relevant">
+        <Link inline href={personaHref("/bewaard/niet-relevant")}>
           Niet relevant voor mij
         </Link>
         .

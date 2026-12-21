@@ -19,6 +19,7 @@ import {
 } from "@/app/(public)/_flags/assistentInstellingen";
 import { leesBewaardItem, useBewaard } from "@/components/save/useSaved";
 import { voegZaakToe } from "../lopendezaken/_assistentZaken";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import {
   DEMO_DREMPEL,
   DEMO_STATUS,
@@ -143,6 +144,7 @@ const Chat = ({
   backendIngesteld: boolean;
   toonBronstatus: boolean;
 }) => {
+  const personaHref = usePersonaHref();
   const instellingen = useAssistentInstellingen();
   const demo = instellingen.demoModus ?? !backendIngesteld;
   const combo = `${instellingen.llm}:${instellingen.transport}:${persona.id}`;
@@ -343,7 +345,10 @@ const Chat = ({
             tekst: uitTekst.tekst,
             bronnen,
             vervolg: beurt.zaakGemaakt
-              ? { label: "In Lopende zaken bekijken", href: "/lopendezaken" }
+              ? {
+                  label: "In Lopende zaken bekijken",
+                  href: personaHref("/lopendezaken"),
+                }
               : undefined,
           });
         }
@@ -366,7 +371,7 @@ const Chat = ({
         verbergDenken();
       }
     },
-    [bewaarHistorie, voegToe],
+    [bewaarHistorie, personaHref, voegToe],
   );
 
   const speelDemoBeurt = async (bericht: string, beurt: Beurt) => {
