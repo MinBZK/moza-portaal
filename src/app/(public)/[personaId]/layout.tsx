@@ -37,13 +37,10 @@ export async function PublicLayout({
   children,
   withNavigation = true,
   signedIn = true,
-  keycloakLogin = false,
 }: {
   children: ReactNode;
   withNavigation?: boolean;
   signedIn?: boolean;
-  /** Show the Keycloak login among the prototype options (landing page). */
-  keycloakLogin?: boolean;
 }) {
   const [flags, persona, personas, berichtenboxVariant] = await Promise.all([
     getFlagsFromServerCookie(),
@@ -119,7 +116,7 @@ export async function PublicLayout({
         </div>
       </main>
 
-      <PrototypeOpties keycloakLogin={keycloakLogin} />
+      <PrototypeOpties />
       <FlagsPaneel
         flags={flags}
         berichtenboxVariant={berichtenboxVariant}

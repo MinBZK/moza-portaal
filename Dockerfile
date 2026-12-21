@@ -24,9 +24,6 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 ENV GIT_COMMIT_SHA=${COMMIT_SHA}
 ENV BUILD_DATE=${BUILD_DATE}
-# next-auth draait achter de ZAD-proxy en moet de host daarvan vertrouwen
-ENV AUTH_TRUST_HOST=true
-
 RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 
 COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./

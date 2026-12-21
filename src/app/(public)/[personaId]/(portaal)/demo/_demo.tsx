@@ -2551,10 +2551,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
       "SortableHeaderCell",
       "Kolomkop van een tabel die op die kolom sorteert (sortKey, sorting, onSort).",
     ],
-    [
-      "LogoutButton",
-      "Knop om uit te loggen, ook zonder werkende Keycloak (children, className).",
-    ],
+    ["LogoutButton", "Knop om de persona af te sluiten (children, className)."],
     ["ContactMoment", "Eén contactmoment in de private route (notification)."],
     [
       "form/FormField, FieldInfo",
