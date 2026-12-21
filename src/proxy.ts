@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 import {
   BERICHTENBOX_VARIANT_COOKIE,
   isBerichtenboxVariant,
-} from "@/app/(private)/instellingen/_featureFlags";
+} from "@/app/(public)/_flags/_featureFlags";
 
 export function proxy(req: NextRequest) {
   const url = req.nextUrl.clone();

@@ -9,7 +9,7 @@ import {
   UnorderedListItem,
   VisuallyHidden,
 } from "@/components/rhc";
-import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
+import type { BerichtenboxVariant } from "@/app/(public)/_flags/_featureFlags";
 import type { DemoBericht } from "@/demo";
 import { formatDatum } from "./_formatDatum";
 import PdfVoorbeeld from "./_pdfVoorbeeld";

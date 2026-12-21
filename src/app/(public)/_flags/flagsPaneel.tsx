@@ -24,7 +24,7 @@ import {
   type BerichtenboxVariant,
   type FeatureFlagKey,
   type FeatureFlags,
-} from "@/app/(private)/instellingen/_featureFlags";
+} from "@/app/(public)/_flags/_featureFlags";
 import SideOverlay from "@/components/SideOverlay";
 import Switch from "@/components/Switch";
 import AssistentPaneel from "./assistentPaneel";
