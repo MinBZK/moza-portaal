@@ -3,7 +3,7 @@ import { PublicLayout } from "./(public)/[personaId]/layout";
 
 export default function Page() {
   return (
-    <PublicLayout withNavigation={false} signedIn={false} keycloakLogin>
+    <PublicLayout withNavigation={false} signedIn={false}>
       <PublicPage />
     </PublicLayout>
   );

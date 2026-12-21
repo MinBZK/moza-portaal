@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import { defineConfig } from "@playwright/test";
 
 const port = process.env.SMOKE_TEST_PORT ?? "3000";
@@ -21,11 +20,6 @@ export default defineConfig({
     env: {
       API_URL_KVK_MOCK: "http://127.0.0.1:9",
       API_URL_KVK_BASISPROFIEL: "http://127.0.0.1:9",
-      AUTH_SECRET: randomBytes(32).toString("base64url"),
-      AUTH_TRUST_HOST: "true",
-      AUTH_KEYCLOAK_ID: "playwright-smoke",
-      AUTH_KEYCLOAK_ISSUER: "http://127.0.0.1:9/realms/playwright-smoke",
-      AUTH_KEYCLOAK_SECRET: randomBytes(32).toString("base64url"),
       HOSTNAME: "0.0.0.0",
       PORT: port,
     },

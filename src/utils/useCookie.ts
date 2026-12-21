@@ -3,7 +3,6 @@ import { z, ZodSchema } from "zod";
 
 // All the cookies that can be set, should have a schema associated with them for some validation
 const schemas = {
-  loginMethod: z.enum(["digid", "eherkenning"]),
   opties: z.string(),
   personaId: z.string(),
   organisatieId: z.string(),

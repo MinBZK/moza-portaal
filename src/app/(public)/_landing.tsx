@@ -4,8 +4,6 @@ import {
   Icon,
   UnorderedList,
   UnorderedListItem,
-  DataSummary,
-  DataSummaryItem,
   NavigationList,
 } from "@/components/rhc";
 import Image from "next/image";
@@ -197,9 +195,6 @@ const PublicPage = () => {
               <UnorderedListItem>
                 <code>F</code>: schakel flags in of uit
               </UnorderedListItem>
-              <UnorderedListItem>
-                <code>K</code>: log in via Keycloak met DigiD of eHerkenning
-              </UnorderedListItem>
             </UnorderedList>
             <Paragraph>
               Het is ook mogelijk om een persona te selecteren via de URL.
@@ -207,34 +202,6 @@ const PublicPage = () => {
               <code>
                 https://proef.mijnoverheidzakelijk.nl/?persona=gebruiker1
               </code>
-            </Paragraph>
-          </section>
-          <Heading level={3}>Functionaliteiten testen</Heading>
-          <section>
-            <Paragraph>
-              Voor de beveiligde omgeving logt u in via de knop{" "}
-              <strong>Keycloak</strong> rechtsonder, of met de toets{" "}
-              <code>K</code>. Kies DigiD of eHerkenning en gebruik deze
-              testgegevens:
-            </Paragraph>
-            <DataSummary>
-              <DataSummaryItem
-                itemKey="Gebruikersnaam"
-                itemValue="gebruiker1, gebruiker2 of gebruiker3, bedrijf"
-              />
-              <DataSummaryItem itemKey="Wachtwoord" itemValue="password" />
-            </DataSummary>
-            <Paragraph>
-              Gebruiker 1 heeft een onderneming met bsn 000000036.
-            </Paragraph>
-            <Paragraph>
-              Gebruiker 2 heeft twee ondernemingen met bsn 000000024.
-            </Paragraph>
-            <Paragraph>
-              Gebruiker 3 heeft drie ondernemingen met bsn 000000012.
-            </Paragraph>
-            <Paragraph>
-              Bedrijf is een mock van eHerkenning voor een enkele onderneming.
             </Paragraph>
           </section>
           <section>

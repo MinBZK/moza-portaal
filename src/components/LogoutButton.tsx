@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 const LogoutButton = ({
@@ -17,7 +16,7 @@ const LogoutButton = ({
     <button
       type="button"
       className={className}
-      onClick={async () => {
+      onClick={() => {
         // An API route that clears the cookies, not a page: a full navigation.
         router.push("/api/persona-logout");
       }}
