@@ -16,12 +16,46 @@ export type DemoOrganisatie = {
 export type DemoProfielIdentiteit = {
   identificatieType: "KVK" | "BSN";
   identificatieNummer: string;
+  contactgegevens: DemoContactgegevens;
+};
+
+export type DemoContactgegevens = {
+  salutation: string;
+  language: string;
+  email: string;
+  phone: string;
+};
+
+export const DEMO_CONTACTGEGEVENS: Record<
+  "zakelijk" | "prive",
+  DemoContactgegevens
+> = {
+  zakelijk: {
+    salutation: "Geachte R. Vogel",
+    language: "Nederlands",
+    email: "contact@example.com",
+    phone: "06 12 34 56 78",
+  },
+  prive: {
+    salutation: "Geachte R. Vogel",
+    language: "Nederlands",
+    email: "robin.vogel@example.com",
+    phone: "06 12 34 56 78",
+  },
 };
 
 const profielIdentiteiten: Record<"zakelijk" | "prive", DemoProfielIdentiteit> =
   {
-    zakelijk: { identificatieType: "KVK", identificatieNummer: "90006623" },
-    prive: { identificatieType: "BSN", identificatieNummer: "000000036" },
+    zakelijk: {
+      identificatieType: "KVK",
+      identificatieNummer: "90006623",
+      contactgegevens: DEMO_CONTACTGEGEVENS.zakelijk,
+    },
+    prive: {
+      identificatieType: "BSN",
+      identificatieNummer: "000000036",
+      contactgegevens: DEMO_CONTACTGEGEVENS.prive,
+    },
   };
 
 export const getDemoProfielIdentiteit = async (

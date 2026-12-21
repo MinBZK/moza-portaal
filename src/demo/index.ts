@@ -41,9 +41,11 @@ export {
   type DemoVerwerking,
 } from "./dataverwerking";
 export {
+  DEMO_CONTACTGEGEVENS,
   getDemoContactorganisaties,
   getDemoContactvragen,
   getDemoProfielIdentiteit,
+  type DemoContactgegevens,
   type DemoOrganisatie,
   type DemoProfielIdentiteit,
 } from "./contactvoorkeuren";
