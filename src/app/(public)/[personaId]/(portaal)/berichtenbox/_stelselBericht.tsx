@@ -13,7 +13,7 @@ import {
 } from "@/components/rhc";
 import LoadingStatus from "@/components/LoadingStatus";
 import { KetenFout, type KetenInhoud } from "@/network/keten/client";
-import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
+import type { BerichtenboxVariant } from "@/app/(public)/_flags/_featureFlags";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
 import BerichtDetail from "./_berichtDetail";
 import { formatDatum } from "./_formatDatum";

@@ -5,7 +5,7 @@ import {
   defaultFlags,
   type FeatureFlagKey,
   type FeatureFlags,
-} from "@/app/(private)/instellingen/_featureFlags";
+} from "./_featureFlags";
 
 const FlagsContext = createContext<FeatureFlags>(defaultFlags);
 

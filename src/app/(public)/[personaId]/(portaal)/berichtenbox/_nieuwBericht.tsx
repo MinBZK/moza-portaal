@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { Heading, Paragraph } from "@/components/rhc";
+<<<<<<< HEAD
 import LoadingStatus from "@/components/LoadingStatus";
 import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
+=======
+import type { BerichtenboxVariant } from "@/app/(public)/_flags/_featureFlags";
+>>>>>>> 484da14 (✨ Verplaats feature flags naar gedeelde map)
 import type { DemoBericht } from "@/demo";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
 import BerichtDetail from "./_berichtDetail";
