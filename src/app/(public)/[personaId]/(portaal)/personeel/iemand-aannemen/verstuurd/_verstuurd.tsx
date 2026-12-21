@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   ActionGroup,
   Alert,
@@ -109,19 +109,19 @@ const Verstuurd = ({
           {gegevens(perSituatie[wia ? "wia" : situatie], "Uw gegevens")}
           <ActionGroup>
             {wia && (
-              <Link
+              <PersonaLink
                 href={perSituatie.wia.zaak.url}
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
               >
                 Bekijk het dossier in Lopende zaken
-              </Link>
+              </PersonaLink>
             )}
-            <Link
+            <PersonaLink
               href="/personeel"
               className="utrecht-link utrecht-link--html-a"
             >
               Terug naar Personeel en rollen
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </div>
       </>
@@ -137,12 +137,12 @@ const Verstuurd = ({
           <strong>Aanvraag versturen</strong> of <strong>Afronden</strong>.
         </Paragraph>
         <Paragraph>
-          <Link
+          <PersonaLink
             href="/personeel/iemand-aannemen/concept-aanvraag"
             className="utrecht-link utrecht-link--html-a"
           >
             Ga naar Controleren en versturen
-          </Link>
+          </PersonaLink>
         </Paragraph>
       </>
     );
@@ -175,12 +175,12 @@ const Verstuurd = ({
           <OrderedList>
             <OrderedListItem>
               U krijgt een ontvangstbevestiging met het zaaknummer in uw{" "}
-              <Link
+              <PersonaLink
                 href="/berichtenbox"
                 className="utrecht-link utrecht-link--html-a"
               >
                 berichtenbox
-              </Link>
+              </PersonaLink>
               .
             </OrderedListItem>
             <OrderedListItem>
@@ -204,18 +204,18 @@ const Verstuurd = ({
             afzender, tot en met het besluit.
           </Paragraph>
           <ActionGroup>
-            <Link
+            <PersonaLink
               href={zaak.url}
               className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
             >
               Bekijk het dossier in Lopende zaken
-            </Link>
-            <Link
+            </PersonaLink>
+            <PersonaLink
               href="/personeel"
               className="utrecht-link utrecht-link--html-a"
             >
               Terug naar Personeel en rollen
-            </Link>
+            </PersonaLink>
           </ActionGroup>
         </section>
       </div>

@@ -2,6 +2,7 @@ import { SideNavItem, SideNavList } from "@/components/rhc";
 import SideNavNextLink from "@/components/SideNavNextLink";
 import { PackagesIcon } from "@/components/icons/packagesIcon";
 import { PuzzleIcon } from "@/components/icons/puzzleIcon";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 type MenuItem = { id: string; name: string };
 
@@ -25,13 +26,16 @@ const DemoNavigation = ({
   pathname: string;
   menu: DemoMenu;
 }) => {
+  const personaHref = usePersonaHref();
+  const patternsPath = personaHref(PATTERNS_PATH);
+  const demoPath = personaHref("/demo");
   const onPatterns =
-    pathname === PATTERNS_PATH || pathname.startsWith(`${PATTERNS_PATH}/`);
+    pathname === patternsPath || pathname.startsWith(`${patternsPath}/`);
   return (
     <>
       <SideNavList>
         <SideNavItem>
-          <SideNavNextLink href="/" icon="home">
+          <SideNavNextLink href={personaHref("/")} icon="home">
             Home
           </SideNavNextLink>
         </SideNavItem>
@@ -40,15 +44,15 @@ const DemoNavigation = ({
         <>
           <SideNavList>
             <SideNavItem>
-              <SideNavNextLink href="/demo">
+              <SideNavNextLink href={demoPath}>
                 <PuzzleIcon />
                 Componenten
               </SideNavNextLink>
             </SideNavItem>
             <SideNavItem>
               <SideNavNextLink
-                current={pathname === PATTERNS_PATH}
-                href={PATTERNS_PATH}
+                current={pathname === patternsPath}
+                href={patternsPath}
               >
                 <PackagesIcon />
                 Ontwerppatronen
@@ -59,8 +63,8 @@ const DemoNavigation = ({
             {menu.patterns.map(({ id, name }) => (
               <SideNavItem key={id}>
                 <SideNavNextLink
-                  current={pathname === `${PATTERNS_PATH}/${id}`}
-                  href={`${PATTERNS_PATH}/${id}`}
+                  current={pathname === `${patternsPath}/${id}`}
+                  href={`${patternsPath}/${id}`}
                 >
                   <PackagesIcon />
                   {name}
@@ -73,13 +77,13 @@ const DemoNavigation = ({
         <>
           <SideNavList>
             <SideNavItem>
-              <SideNavNextLink current={pathname === "/demo"} href="/demo">
+              <SideNavNextLink current={pathname === demoPath} href={demoPath}>
                 <PuzzleIcon />
                 Componenten
               </SideNavNextLink>
             </SideNavItem>
             <SideNavItem>
-              <SideNavNextLink href={PATTERNS_PATH}>
+              <SideNavNextLink href={patternsPath}>
                 <PackagesIcon />
                 Ontwerppatronen
               </SideNavNextLink>
@@ -89,8 +93,8 @@ const DemoNavigation = ({
             {menu.components.map(({ id, name }) => (
               <SideNavItem key={id}>
                 <SideNavNextLink
-                  current={pathname === `/demo/${id}`}
-                  href={`/demo/${id}`}
+                  current={pathname === `${demoPath}/${id}`}
+                  href={`${demoPath}/${id}`}
                 >
                   <PuzzleIcon />
                   {name}
@@ -102,8 +106,8 @@ const DemoNavigation = ({
             {menu.lists.map(({ id, name }) => (
               <SideNavItem key={id}>
                 <SideNavNextLink
-                  current={pathname === `/demo/${id}`}
-                  href={`/demo/${id}`}
+                  current={pathname === `${demoPath}/${id}`}
+                  href={`${demoPath}/${id}`}
                   icon="menu"
                 >
                   {name}

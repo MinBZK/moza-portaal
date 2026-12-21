@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Alert, Heading, Icon, Paragraph } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import PageNumberNavigation from "@/components/pageNumberNavigation";
 import { getDemoSubsidies } from "@/demo";
 import { getActievePersona } from "@/app/(public)/_persona";
@@ -67,13 +67,13 @@ const SubsidiesPage = async ({
             aria-labelledby={`kop-${subsidie.id}`}
           >
             <Heading level={2} id={`kop-${subsidie.id}`}>
-              <Link
+              <PersonaLink
                 href={`/subsidies/${subsidie.id}`}
                 className="utrecht-link utrecht-link--html-a"
               >
                 {subsidie.titel}
                 <Icon icon="chevron-right" />
-              </Link>
+              </PersonaLink>
             </Heading>
             <Paragraph>{subsidie.samenvatting}</Paragraph>
             <SubsidieGegevens subsidie={subsidie} />

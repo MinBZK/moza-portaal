@@ -4,8 +4,8 @@ import Card from "@/components/Card";
 import TextBadge from "@/components/TextBadge";
 import LoadingStatus from "@/components/LoadingStatus";
 import StepNavigation from "@/components/StepNavigation";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PersonaLink, usePersonaHref } from "@/app/(public)/_personaLink";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Accordion,
@@ -117,6 +117,7 @@ const AanvraagInhoud = ({
   staat,
 }: Props & { staat: AannemenStaat }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { werkBij, werkZaakBij } = useAannemen();
   const [bevestigd, setBevestigd] = useState(false);
   const [bevestigFout, setBevestigFout] = useState(false);
@@ -226,12 +227,12 @@ const AanvraagInhoud = ({
     if (bedrag !== undefined && staat.voorbeeldBerekend === false)
       return (
         <Paragraph>
-          <Link
+          <PersonaLink
             href="/personeel/iemand-aannemen/voorbeeldberekening"
             className="utrecht-link utrecht-link--html-a"
           >
             Maak een voorbeeldberekening
-          </Link>{" "}
+          </PersonaLink>{" "}
           om een bedrag te zien.
         </Paragraph>
       );
@@ -581,7 +582,7 @@ const AanvraagInhoud = ({
           }
         : {}),
     });
-    router.push("/personeel/iemand-aannemen/verstuurd");
+    router.push(personaHref("/personeel/iemand-aannemen/verstuurd"));
   };
 
   // Versturen staat onderaan deze stap: wat erheen gaat, naar wie, en de
@@ -631,7 +632,7 @@ const AanvraagInhoud = ({
       kandidaat.bsnMasker,
     );
     // Na Versturen direct naar de lopende zaak.
-    router.push(demo.zaak.url);
+    router.push(personaHref(demo.zaak.url));
   };
 
   if (isIngediend(staat))

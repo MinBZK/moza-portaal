@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ActionGroup, Alert, Button, Paragraph } from "@/components/rhc";
+import { PersonaLink, usePersonaHref } from "@/app/(public)/_personaLink";
 import { nieuweAanvraag, useAannemen } from "./_useAannemen";
 
 /**
@@ -12,6 +12,7 @@ import { nieuweAanvraag, useAannemen } from "./_useAannemen";
  */
 const AlIngediend = ({ knop = true }: { knop?: boolean }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { staat } = useAannemen();
   // Afgerond zonder versturen: er is niets ingediend.
   const verstuurd = !staat?.afgerond || !!staat?.aanvraagIngediend;
@@ -32,18 +33,20 @@ const AlIngediend = ({ knop = true }: { knop?: boolean }) => {
             appearance="secondary-action-button"
             onClick={() => {
               nieuweAanvraag();
-              router.push("/personeel/iemand-aannemen/voorbeeldberekening");
+              router.push(
+                personaHref("/personeel/iemand-aannemen/voorbeeldberekening"),
+              );
             }}
           >
             Nieuwe aanvraag starten
           </Button>
         )}
-        <Link
+        <PersonaLink
           href="/lopendezaken"
           className="utrecht-link utrecht-link--html-a"
         >
           Naar Lopende zaken
-        </Link>
+        </PersonaLink>
       </ActionGroup>
     </Alert>
   );

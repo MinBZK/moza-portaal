@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heading, Icon, Paragraph } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { getDemoWetById } from "@/demo";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
 import { RelevantItem } from "@/components/save/saveActions";
@@ -11,26 +11,36 @@ import WetGegevens from "../_wetGegevens";
 export const generateMetadata = async ({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; personaId: string }>;
 }): Promise<Metadata> => {
   const wet = await getDemoWetById((await params).id);
   return { title: `${wet?.titel ?? "Wet"} - Wetten en regelgeving` };
 };
 
-const WetPage = async ({ params }: { params: Promise<{ id: string }> }) => {
-  const { id } = await params;
+const WetPage = async ({
+  params,
+}: {
+  params: Promise<{ id: string; personaId: string }>;
+}) => {
+  const { id, personaId } = await params;
   const wet = await getDemoWetById(id);
   if (!wet) notFound();
 
   return (
     <>
-      <HuidigeKruimel pad={`/wetten/${wet.id}`} label={wet.titel} />
+      <HuidigeKruimel
+        pad={`/${personaId}/wetten/${wet.id}`}
+        label={wet.titel}
+      />
       <Heading level={1}>{wet.titel}</Heading>
       <Paragraph>
-        <Link href="/wetten" className="utrecht-link utrecht-link--html-a">
+        <PersonaLink
+          href="/wetten"
+          className="utrecht-link utrecht-link--html-a"
+        >
           <Icon icon="chevron-left" />
           Terug naar Wetten en regelgeving
-        </Link>
+        </PersonaLink>
       </Paragraph>
 
       <RelevantItem item={bewaarItemVan(wet)}>
@@ -44,12 +54,12 @@ const WetPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 
           <Heading level={2}>Vragen over deze regel</Heading>
           <Paragraph>
-            <Link
+            <PersonaLink
               href={assistentLink(wet)}
               className="utrecht-link utrecht-link--html-a"
             >
               Vraag aan de digitale assistent
-            </Link>
+            </PersonaLink>
             . Bijvoorbeeld: geldt deze regel voor uw bedrijf, en wat moet u dan
             doen?
           </Paragraph>

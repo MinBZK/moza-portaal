@@ -18,6 +18,7 @@ import { ArchiveIcon } from "@/components/icons/archiveIcon";
 import ShareButton from "@/components/ShareButton";
 import { FlagIcon } from "@/components/icons/flagIcon";
 import type { DemoBericht } from "@/demo";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import BerichtenboxNav from "./_berichtenboxNav";
 import MapDialog from "./_mapDialog";
 import {
@@ -59,6 +60,7 @@ const BerichtDetail = ({
   children: ReactNode;
 }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const {
     staat,
     fout,
@@ -172,7 +174,7 @@ const BerichtDetail = ({
     if (stelsel) {
       const tekst = await stelsel.verplaats(plek);
       if (tekst) setActieFout(tekst);
-      else router.push(lijstVan[status]);
+      else router.push(personaHref(lijstVan[status]));
       return;
     }
     const actie = {
@@ -180,17 +182,18 @@ const BerichtDetail = ({
       archief: archiveer,
       prullenbak: verwijder,
     }[plek];
-    if (actie(berichtId)) router.push(lijstVan[status]);
+    if (actie(berichtId)) router.push(personaHref(lijstVan[status]));
   };
 
   const verwijderDefinitief = async () => {
     if (!stelsel) {
-      if (verwijderVoorgoed(berichtId)) router.push(lijstVan.prullenbak);
+      if (verwijderVoorgoed(berichtId))
+        router.push(personaHref(lijstVan.prullenbak));
       return;
     }
     const tekst = await stelsel.verwijderVoorgoed();
     if (!tekst) {
-      router.push(lijstVan.prullenbak);
+      router.push(personaHref(lijstVan.prullenbak));
       return;
     }
     setVraagVoorgoed(false);
@@ -218,7 +221,7 @@ const BerichtDetail = ({
             </Paragraph>
             <Paragraph>
               <Link
-                href="/berichtenbox"
+                href={personaHref("/berichtenbox")}
                 className="utrecht-link utrecht-link--html-a"
               >
                 Naar uw berichtenbox
@@ -246,7 +249,9 @@ const BerichtDetail = ({
               <Paragraph>
                 <FolderIcon /> Dit bericht staat in de map{" "}
                 <Link
-                  href={`/berichtenbox?${new URLSearchParams({ map })}`}
+                  href={personaHref(
+                    `/berichtenbox?${new URLSearchParams({ map })}`,
+                  )}
                   className="utrecht-link utrecht-link--html-a"
                 >
                   {map}
@@ -297,7 +302,9 @@ const BerichtDetail = ({
 
                 <ShareButton
                   title={bericht?.onderwerp}
-                  url={`/berichtenbox/${encodeURIComponent(berichtId)}`}
+                  url={personaHref(
+                    `/berichtenbox/${encodeURIComponent(berichtId)}`,
+                  )}
                 />
 
                 {status !== "archief" && (

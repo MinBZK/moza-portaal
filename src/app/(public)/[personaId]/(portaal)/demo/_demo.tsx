@@ -9,11 +9,13 @@ import {
   useRef,
   useState,
   useTransition,
+  type ComponentProps,
   type ReactNode,
 } from "react";
 import { notFound, useRouter } from "next/navigation";
 import { setFeatureFlag } from "@/app/actions";
 import { useFlag } from "@/app/(public)/_flags/flagsContext";
+import { PersonaLink, usePersonaHref } from "@/app/(public)/_personaLink";
 import {
   FormFieldSelect,
   FormFieldTextarea,
@@ -118,6 +120,40 @@ import {
   demoId,
   type DemoComponentName,
 } from "./_components";
+
+const PersonaSideNavLink = ({
+  href,
+  ...props
+}: Omit<ComponentProps<typeof SideNavNextLink>, "href"> & { href: string }) => {
+  const personaHref = usePersonaHref();
+  return <SideNavNextLink {...props} href={personaHref(href)} />;
+};
+
+const PersonaBreadcrumbNavLink = (
+  props: ComponentProps<typeof BreadcrumbNavLink>,
+) => {
+  const personaHref = usePersonaHref();
+  return (
+    <BreadcrumbNavLink
+      {...props}
+      href={props.href ? personaHref(props.href) : props.href}
+    >
+      {props.children}
+    </BreadcrumbNavLink>
+  );
+};
+
+const PersonaNavigationListItem = (
+  props: ComponentProps<typeof NavigationListItem>,
+) => {
+  const personaHref = usePersonaHref();
+  return (
+    <NavigationListItem
+      {...props}
+      href={props.href ? personaHref(props.href) : props.href}
+    />
+  );
+};
 
 /** One option: name, type, default and what it does. */
 type Option = [
@@ -972,7 +1008,7 @@ const assistantEntries: Entry[] = [
     description: [
       "Vraag om toestemming om gegevens uit een bron te gebruiken. Na delen of weigeren toont de kaart de uitkomst.",
       <>
-        Gebruikt de gewone <NextLink href="/demo/card">Card</NextLink> (
+        Gebruikt de gewone <PersonaLink href="/demo/card">Card</PersonaLink> (
         <code>rhc-mox-card</code>) met de varianten <code>compact</code> en{" "}
         <code>info</code>.
       </>,
@@ -1174,13 +1210,13 @@ const layoutEntries: Entry[] = [
                 </Dropdown>
               </li>
               <li className="rhc-nav-bar__item">
-                <NextLink
+                <PersonaLink
                   href="/demo"
                   className="rhc-nav-bar__link mox-logout-button"
                 >
                   <Icon icon="uitloggen" />
                   <span className="rhc-nav-bar__label">Uitloggen</span>
-                </NextLink>
+                </PersonaLink>
               </li>
             </ul>
           </NavBar>
@@ -1220,39 +1256,39 @@ const layoutEntries: Entry[] = [
       <SideNav aria-label="Voorbeeld van het menu">
         <SideNavList>
           <SideNavItem>
-            <SideNavNextLink href="/" icon="home">
+            <PersonaSideNavLink href="/" icon="home">
               Home
-            </SideNavNextLink>
+            </PersonaSideNavLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavNextLink href="/bedrijfsgegevens" icon="briefcase">
+            <PersonaSideNavLink href="/bedrijfsgegevens" icon="briefcase">
               Bedrijfsgegevens
-            </SideNavNextLink>
+            </PersonaSideNavLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavNextLink href="/berichtenbox" icon="inbox" current>
+            <PersonaSideNavLink href="/berichtenbox" icon="inbox" current>
               Berichtenbox
               <span className="mox-badge-holder">
                 <NumberBadge>3</NumberBadge>
                 <VisuallyHidden>ongelezen</VisuallyHidden>
               </span>
-            </SideNavNextLink>
+            </PersonaSideNavLink>
           </SideNavItem>
           <SideNavItem>
-            <SideNavNextLink href="/lopendezaken" icon="activiteit">
+            <PersonaSideNavLink href="/lopendezaken" icon="activiteit">
               Lopende zaken
-            </SideNavNextLink>
+            </PersonaSideNavLink>
           </SideNavItem>
         </SideNavList>
         <Separator />
         <SideNavList>
           <SideNavItem>
-            <SideNavNextLink href="/contactvoorkeuren" icon="instellingen">
+            <PersonaSideNavLink href="/contactvoorkeuren" icon="instellingen">
               Contactvoorkeuren
-            </SideNavNextLink>
+            </PersonaSideNavLink>
           </SideNavItem>
         </SideNavList>
       </SideNav>
@@ -1291,26 +1327,26 @@ const layoutEntries: Entry[] = [
     ],
     example: (
       <BreadcrumbNav label="Voorbeeld van een kruimelpad">
-        <BreadcrumbNavLink href="/" index={0} rel="home">
+        <PersonaBreadcrumbNavLink href="/" index={0} rel="home">
           Home
-        </BreadcrumbNavLink>
+        </PersonaBreadcrumbNavLink>
         <BreadcrumbNavSeparator>
           <Icon icon="chevron-right" />
         </BreadcrumbNavSeparator>
-        <BreadcrumbNavLink href="/berichtenbox" index={1}>
+        <PersonaBreadcrumbNavLink href="/berichtenbox" index={1}>
           Eerste niveau
-        </BreadcrumbNavLink>
+        </PersonaBreadcrumbNavLink>
         <BreadcrumbNavSeparator>
           <Icon icon="chevron-right" />
         </BreadcrumbNavSeparator>
-        <BreadcrumbNavLink
+        <PersonaBreadcrumbNavLink
           href="/berichtenbox/demo-1"
           index={2}
           current
           disabled
         >
           Huidige pagina
-        </BreadcrumbNavLink>
+        </PersonaBreadcrumbNavLink>
       </BreadcrumbNav>
     ),
   },
@@ -1438,25 +1474,25 @@ const layoutEntries: Entry[] = [
     ],
     example: (
       <NavigationList className="rhc-mox-navigation-grid">
-        <NavigationListItem
+        <PersonaNavigationListItem
           label="Berichtenbox"
           description="Berichten van organisaties aan uw bedrijf"
           href="/berichtenbox"
           icon=""
         />
-        <NavigationListItem
+        <PersonaNavigationListItem
           label="Lopende zaken"
           description="Aanvragen en meldingen die nog lopen"
           href="/lopendezaken"
           icon=""
         />
-        <NavigationListItem
+        <PersonaNavigationListItem
           label="Subsidies en financiering"
           description="Regelingen die bij uw bedrijf passen"
           href="/subsidies"
           icon=""
         />
-        <NavigationListItem
+        <PersonaNavigationListItem
           label="Contactvoorkeuren"
           description="Hoe organisaties u bereiken"
           href="/contactvoorkeuren"
@@ -1472,6 +1508,7 @@ const layoutEntries: Entry[] = [
  * page of that component, or of one of the lists without an example.
  */
 const ComponentsDemo = ({ id }: { id?: string }) => {
+  const personaHref = usePersonaHref();
   const [organisation, setOrganisation] = useState("Bloemenkwekerij");
   const [slider, setSlider] = useState(32);
   const countdownRef = useRef<{ reset: () => void }>(null);
@@ -1808,7 +1845,9 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
         <>
           Een waarde die verandert door wat de gebruiker invult, wordt even vet
           en groter. Voor het patroon{" "}
-          <NextLink href="/demo/ontwerppatronen/veranderde-waarden-tonen">
+          <NextLink
+            href={personaHref("/demo/ontwerppatronen/veranderde-waarden-tonen")}
+          >
             Veranderde waarden tonen
           </NextLink>
           .
@@ -2253,7 +2292,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
       description: [
         <>
           Terug en Verder onderaan een stap in een taak. Voor het patroon{" "}
-          <NextLink href="/demo/ontwerppatronen/terug-en-verder">
+          <NextLink href={personaHref("/demo/ontwerppatronen/terug-en-verder")}>
             Terug en Verder in een taak
           </NextLink>
           .
@@ -2335,7 +2374,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
         <>
           Eén veld om in het hele portaal te zoeken of een vraag te stellen.
           Voor het patroon{" "}
-          <NextLink href="/demo/ontwerppatronen/zoeken-en-hulp">
+          <NextLink href={personaHref("/demo/ontwerppatronen/zoeken-en-hulp")}>
             Zoeken en hulp op elke pagina
           </NextLink>
           .
@@ -2481,7 +2520,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
           </Paragraph>
           <Paragraph>
             Als link:{" "}
-            <TextBadge variant="warning" href="/lopendezaken">
+            <TextBadge variant="warning" href={personaHref("/lopendezaken")}>
               Actie nodig
             </TextBadge>
           </Paragraph>
@@ -3037,10 +3076,16 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
       ],
       example: (
         <LinkList>
-          <LinkListLink href="/wetten" icon={<Icon icon="chevron-right" />}>
+          <LinkListLink
+            href={personaHref("/wetten")}
+            icon={<Icon icon="chevron-right" />}
+          >
             Wetten en regelgeving
           </LinkListLink>
-          <LinkListLink href="/subsidies" icon={<Icon icon="chevron-right" />}>
+          <LinkListLink
+            href={personaHref("/subsidies")}
+            icon={<Icon icon="chevron-right" />}
+          >
             Subsidies en financiering
           </LinkListLink>
         </LinkList>
@@ -3580,7 +3625,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             action={
               <ActionGroup>
                 <NextLink
-                  href="/lopendezaken"
+                  href={personaHref("/lopendezaken")}
                   className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--secondary-action"
                 >
                   Naar Lopende zaken
@@ -3611,7 +3656,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </Paragraph>
             <ActionGroup>
               <NextLink
-                href="/subsidies"
+                href={personaHref("/subsidies")}
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
               >
                 Naar Subsidies en financiering
@@ -3677,7 +3722,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
           <ul className="rhc-mox-tabs">
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 aria-current="page"
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
@@ -3687,7 +3732,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </li>
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
                 <ArchiveIcon />
@@ -3699,7 +3744,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </li>
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
                 <FolderIcon />
@@ -3708,7 +3753,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </li>
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
                 <FolderIcon />
@@ -3717,7 +3762,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </li>
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
                 <FolderIcon />
@@ -3726,7 +3771,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
             </li>
             <li>
               <NextLink
-                href="/demo"
+                href={personaHref("/demo")}
                 className="rhc-mox-tab utrecht-link utrecht-link--html-a"
               >
                 <FolderIcon />
@@ -3940,7 +3985,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
         </>,
         <>
           Bekijk alle kolommen en breekpunten op de testpagina{" "}
-          <NextLink href="/page-grid" className="utrecht-link">
+          <NextLink href={personaHref("/page-grid")} className="utrecht-link">
             Pagina-grid
           </NextLink>
           .
@@ -4162,7 +4207,7 @@ const ComponentsDemo = ({ id }: { id?: string }) => {
         <Paragraph>
           Voor oplossingen voor een hele taak, zie de{" "}
           <NextLink
-            href="/demo/ontwerppatronen"
+            href={personaHref("/demo/ontwerppatronen")}
             className="utrecht-link utrecht-link--html-a"
           >
             ontwerppatronen

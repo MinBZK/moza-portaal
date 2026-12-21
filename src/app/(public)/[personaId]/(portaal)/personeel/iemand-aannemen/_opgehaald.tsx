@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import InfoToggletip from "@/components/InfoToggletip";
 import { Heading, Icon, Separator } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import type { DemoAannemen } from "@/demo";
 import { BegripInfo, type BegripId } from "./_begrippen";
 import { datumNL } from "./_werkgever";
@@ -140,14 +140,14 @@ const Rijen = ({ rijen }: { rijen: Rij[] }) => (
         </dd>
         {r.wijzig && (
           <dd className="rhc-data-summary__item-action">
-            <Link
+            <PersonaLink
               href={r.wijzig}
               className="utrecht-link utrecht-link--html-a"
               aria-label={`Wijzigen: ${r.label.toLowerCase()}`}
             >
               <Icon icon="bewerken" />
               Wijzigen
-            </Link>
+            </PersonaLink>
           </dd>
         )}
       </div>

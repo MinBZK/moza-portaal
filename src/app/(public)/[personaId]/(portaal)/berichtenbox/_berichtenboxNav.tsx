@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { NumberBadge, VisuallyHidden } from "@/components/rhc";
 import { Icon } from "@rijkshuisstijl-community/icon-react";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import { FolderIcon } from "@/components/icons/folderIcon";
 import { ArchiveIcon } from "@/components/icons/archiveIcon";
 import type { DemoBericht } from "@/demo";
@@ -60,6 +61,7 @@ const BerichtenboxNav = ({
   /** Mappen die de organisaties al meldden terwijl de berichten nog komen. */
   extraMappen?: string[];
 }) => {
+  const personaHref = usePersonaHref();
   const { staat } = useBerichtenboxState();
   const zoekParams = useSearchParams();
   const nieuwe = useNieuweBerichten();
@@ -117,7 +119,7 @@ const BerichtenboxNav = ({
           return (
             <li key={tab.weergave}>
               <Link
-                href={tab.href}
+                href={personaHref(tab.href)}
                 aria-current={
                   isActief ? (opLijst ? "page" : "true") : undefined
                 }
@@ -143,7 +145,9 @@ const BerichtenboxNav = ({
         {mappen.map((map) => (
           <li key={map}>
             <Link
-              href={`/berichtenbox?${new URLSearchParams({ map })}`}
+              href={personaHref(
+                `/berichtenbox?${new URLSearchParams({ map })}`,
+              )}
               aria-current={map === actieveMap ? "page" : undefined}
               className="rhc-mox-tab utrecht-link utrecht-link--html-a"
             >

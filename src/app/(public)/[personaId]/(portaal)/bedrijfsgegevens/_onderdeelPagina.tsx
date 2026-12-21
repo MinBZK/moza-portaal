@@ -7,6 +7,7 @@ import {
   Link,
   Paragraph,
 } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   getDemoBedrijfsdetails,
   getDemoBedrijfsonderdeel,
@@ -32,9 +33,10 @@ const OnderdeelPagina = async ({
   id: string;
   inhoud: (details: DemoBedrijfsdetails) => ReactNode;
 }) => {
+  const { personaId } = await params;
   const [onderdeel, persona] = await Promise.all([
     getDemoBedrijfsonderdeel(id),
-    params.then(({ personaId }) => getDemoPersona(personaId)),
+    getDemoPersona(personaId),
   ]);
   if (!onderdeel || !persona) notFound();
   const organisatie = await getActieveOrganisatie(persona);
@@ -45,10 +47,13 @@ const OnderdeelPagina = async ({
     <>
       <Heading level={1}>{onderdeel.titel}</Heading>
       <Paragraph>
-        <Link href="/bedrijfsgegevens">
+        <PersonaLink
+          href="/bedrijfsgegevens"
+          className="utrecht-link utrecht-link--html-a"
+        >
           <Icon icon="chevron-left" />
           Terug naar Bedrijfsgegevens
-        </Link>
+        </PersonaLink>
       </Paragraph>
 
       <section className="rhc-mox-card" aria-labelledby="onderdeel-kop">

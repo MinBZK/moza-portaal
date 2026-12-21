@@ -4,6 +4,7 @@ import StepNavigation from "@/components/StepNavigation";
 import LoadingStatus from "@/components/LoadingStatus";
 import Spinner from "@/components/Spinner";
 import { useRouter } from "next/navigation";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 import type { ReactNode } from "react";
 import {
   Alert,
@@ -229,6 +230,7 @@ const VragenMetStaat = ({
   nieuw?: boolean;
 }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const { werkBij } = useAannemen();
   const resultaat = useUitkomsten(a);
   // Geen bedrag: de voorbeeldberekening levert niets op, ook geen regeling die
@@ -448,7 +450,9 @@ const VragenMetStaat = ({
                   }
                   if (nieuw) nieuweAanvraag(a);
                   werkBij({ voorbeeldBerekend: true });
-                  router.push("/personeel/iemand-aannemen/gegevens");
+                  router.push(
+                    personaHref("/personeel/iemand-aannemen/gegevens"),
+                  );
                 },
               }
         }

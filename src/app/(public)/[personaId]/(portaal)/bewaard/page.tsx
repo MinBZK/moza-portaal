@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Heading, Paragraph, Alert, Link } from "@/components/rhc";
+import { Heading, Paragraph, Alert } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import BewaardeItems from "./_bewaardeItems";
 import SavedTabs from "./_savedTabs";
 
@@ -19,17 +20,26 @@ const BewaardPage = async () => {
               <Paragraph>
                 U heeft nog niets bewaard. Gebruik de knop{" "}
                 <strong>Bewaren</strong> bij{" "}
-                <Link inline href="/subsidies">
+                <PersonaLink
+                  href="/subsidies"
+                  className="utrecht-link utrecht-link--html-a"
+                >
                   Subsidies en financiering
-                </Link>
+                </PersonaLink>
                 ,{" "}
-                <Link inline href="/wetten">
+                <PersonaLink
+                  href="/wetten"
+                  className="utrecht-link utrecht-link--html-a"
+                >
                   Wetten en regelgeving
-                </Link>{" "}
+                </PersonaLink>{" "}
                 of{" "}
-                <Link inline href="/buurtberichten">
+                <PersonaLink
+                  href="/buurtberichten"
+                  className="utrecht-link utrecht-link--html-a"
+                >
                   Berichten over uw buurt
-                </Link>
+                </PersonaLink>
                 .
               </Paragraph>
             </Alert>

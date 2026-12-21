@@ -46,33 +46,33 @@ const nextConfig: NextConfig = {
       },
       {
         // Oude naam van de stap Controleren en versturen.
-        source: "/personeel/iemand-aannemen/indienen",
-        destination: "/personeel/iemand-aannemen/versturen",
+        source: "/:personaId/personeel/iemand-aannemen/indienen",
+        destination: "/:personaId/personeel/iemand-aannemen/versturen",
         permanent: true,
       },
       {
-        source: "/contactgegevens",
-        destination: "/contactgegevens/prive",
+        source: "/:personaId/contactgegevens",
+        destination: "/:personaId/contactvoorkeuren",
         permanent: true,
       },
       {
-        source: "/aanvragen",
-        destination: "/lopendezaken",
+        source: "/:personaId/aanvragen",
+        destination: "/:personaId/lopendezaken",
         permanent: true,
       },
       {
-        source: "/medewerkers",
-        destination: "/personeel",
+        source: "/:personaId/medewerkers",
+        destination: "/:personaId/personeel",
         permanent: true,
       },
       {
-        source: "/omgevingsberichten",
-        destination: "/buurtberichten",
+        source: "/:personaId/omgevingsberichten",
+        destination: "/:personaId/buurtberichten",
         permanent: true,
       },
       {
-        source: "/ondernemingsgegevens",
-        destination: "/bedrijfsgegevens",
+        source: "/:personaId/ondernemingsgegevens",
+        destination: "/:personaId/bedrijfsgegevens",
         permanent: true,
       },
     ];

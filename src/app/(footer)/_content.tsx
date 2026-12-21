@@ -14,7 +14,10 @@ import Klachtafhandeling from "./klachtafhandeling/_content";
 import AangeslotenOrganisaties from "./aangesloten-organisaties/_content";
 
 /** Content per page from the footer, with and without a persona. */
-const CONTENT: Record<string, () => React.JSX.Element> = {
+const CONTENT: Record<
+  string,
+  () => React.JSX.Element | Promise<React.JSX.Element>
+> = {
   "wat-is-mijnoverheid-zakelijk": About,
   toegankelijkheid: Toegankelijkheid,
   sitemap: Sitemap,
@@ -31,9 +34,9 @@ const CONTENT: Record<string, () => React.JSX.Element> = {
 };
 
 /** The content of a footer page, or a placeholder if there is none yet. */
-const FooterContent = ({ slug }: { slug: string }) => {
+const FooterContent = async ({ slug }: { slug: string }) => {
   const Content = CONTENT[slug];
-  return Content ? <Content /> : <Placeholder slug={slug} />;
+  return Content ? await Content() : <Placeholder slug={slug} />;
 };
 
 export default FooterContent;

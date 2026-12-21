@@ -8,9 +8,11 @@ import {
   zaakDatum,
   zaakRoute,
 } from "./_assistentZaken";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 /** Zaken uit de Digitale assistent, nieuwste eerst, bovenaan het overzicht. */
 const AssistentZakenRijen = () => {
+  const personaHref = usePersonaHref();
   const zaken = useAssistentZaken();
   if (!zaken?.length) return null;
   return (
@@ -31,7 +33,7 @@ const AssistentZakenRijen = () => {
               <TableCell>
                 {route ? (
                   <Link
-                    href={route}
+                    href={personaHref(route)}
                     className="utrecht-link utrecht-link--html-a"
                   >
                     {onderwerp}

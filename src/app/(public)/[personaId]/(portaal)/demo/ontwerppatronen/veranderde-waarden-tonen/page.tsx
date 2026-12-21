@@ -142,7 +142,7 @@ const Page = () => (
       </Paragraph>
       <Paragraph>
         Probeer het in{" "}
-        <TextLink href="/lopendezaken/aanvragen/iemand-aannemen-met-afstand-tot-de-arbeidsmarkt">
+        <TextLink href="/personeel/iemand-aannemen/voorbeeldberekening">
           de voorbeeldberekening van Iemand aannemen
         </TextLink>
         : verander het aantal uren per week.

@@ -6,27 +6,28 @@ import {
   DataSummaryItem,
   ActionGroup,
   AccordionProvider,
-  Link,
 } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   getDemoOndernemingsgegevens,
   getDemoOndernemingsonderdelen,
   getDemoOndernemingsvragen,
+  getDemoPersona,
 } from "@/demo";
-import {
-  getActieveOrganisatie,
-  getActievePersona,
-} from "@/app/(public)/_persona";
-import NextLink from "next/link";
+import { getActieveOrganisatie } from "@/app/(public)/_persona";
 
 export const metadata: Metadata = { title: "Bedrijfsgegevens" };
 
-const OndernemingsgegevensPage = async () => {
+const OndernemingsgegevensPage = async ({
+  params,
+}: {
+  params: Promise<{ personaId: string }>;
+}) => {
+  const { personaId } = await params;
+  const persona = await getDemoPersona(personaId);
   const [gegevens, onderdelen, vragen] = await Promise.all([
-    getActievePersona().then((persona) =>
-      getActieveOrganisatie(persona).then((organisatie) =>
-        getDemoOndernemingsgegevens(organisatie),
-      ),
+    getActieveOrganisatie(persona).then((organisatie) =>
+      getDemoOndernemingsgegevens(organisatie),
     ),
     getDemoOndernemingsonderdelen(),
     getDemoOndernemingsvragen(),
@@ -48,7 +49,12 @@ const OndernemingsgegevensPage = async () => {
               <div key={label} className="rhc-data-summary__item">
                 <dt className="rhc-data-summary__item-key">{label}</dt>
                 <dd className="rhc-data-summary__item-value">
-                  <Link href={href}>{waarde}</Link>
+                  <PersonaLink
+                    href={href}
+                    className="utrecht-link utrecht-link--html-a"
+                  >
+                    {waarde}
+                  </PersonaLink>
                 </dd>
               </div>
             ) : (
@@ -59,9 +65,12 @@ const OndernemingsgegevensPage = async () => {
 
         <Paragraph>
           Uw contactgegevens staan bij{" "}
-          <Link inline href="/contactvoorkeuren">
+          <PersonaLink
+            href="/contactvoorkeuren"
+            className="utrecht-link utrecht-link--html-a"
+          >
             Contactvoorkeuren
-          </Link>
+          </PersonaLink>
           .
         </Paragraph>
       </div>
@@ -79,12 +88,12 @@ const OndernemingsgegevensPage = async () => {
             </Heading>
             <Paragraph>{beschrijving}</Paragraph>
             <ActionGroup>
-              <NextLink
+              <PersonaLink
                 href={href}
                 className="utrecht-button-link utrecht-button-link--html-a utrecht-button-link--primary-action"
               >
                 Naar {titel}
-              </NextLink>
+              </PersonaLink>
             </ActionGroup>
           </section>
         ))}

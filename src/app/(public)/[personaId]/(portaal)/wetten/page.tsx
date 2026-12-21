@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Alert, Heading, Icon, Paragraph } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import PageNumberNavigation from "@/components/pageNumberNavigation";
 import { getDemoWetten } from "@/demo";
 import { getActievePersona } from "@/app/(public)/_persona";
@@ -64,13 +64,13 @@ const WettenPage = async ({
         <RelevantItem key={wet.id} item={bewaarItemVan(wet)}>
           <article className="rhc-mox-card" aria-labelledby={`kop-${wet.id}`}>
             <Heading level={2} id={`kop-${wet.id}`}>
-              <Link
+              <PersonaLink
                 href={`/wetten/${wet.id}`}
                 className="utrecht-link utrecht-link--html-a"
               >
                 {wet.titel}
                 <Icon icon="chevron-right" />
-              </Link>
+              </PersonaLink>
             </Heading>
             <Paragraph>{wet.samenvatting}</Paragraph>
             <WetGegevens wet={wet} />

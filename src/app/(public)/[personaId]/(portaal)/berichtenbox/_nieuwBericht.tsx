@@ -1,13 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import { Heading, Paragraph } from "@/components/rhc";
-<<<<<<< HEAD
 import LoadingStatus from "@/components/LoadingStatus";
-import type { BerichtenboxVariant } from "@/app/(private)/instellingen/_featureFlags";
-=======
 import type { BerichtenboxVariant } from "@/app/(public)/_flags/_featureFlags";
->>>>>>> 484da14 (✨ Verplaats feature flags naar gedeelde map)
 import type { DemoBericht } from "@/demo";
 import { HuidigeKruimel } from "@/layouts/breadcrumb/huidigeKruimel";
 import BerichtDetail from "./_berichtDetail";
@@ -35,12 +31,12 @@ const NieuwBericht = ({
         <Heading level={1}>Bericht niet gevonden</Heading>
         <Paragraph>Dit bericht staat niet (meer) in uw berichtenbox.</Paragraph>
         <Paragraph>
-          <Link
+          <PersonaLink
             href="/berichtenbox"
             className="utrecht-link utrecht-link--html-a"
           >
             Naar uw berichtenbox
-          </Link>
+          </PersonaLink>
         </Paragraph>
       </>
     );

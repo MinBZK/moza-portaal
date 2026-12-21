@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ActionGroup } from "@/components/rhc";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import ShareButton from "@/components/ShareButton";
 import { DigitalAssistantIcon } from "@/components/icons/digitalAssistantIcon";
 import type { DemoSubsidie } from "@/demo";
@@ -37,10 +37,13 @@ const SubsidieActies = ({ subsidie }: { subsidie: DemoSubsidie }) => {
         url={item.href}
       />
       {/* Een echte link (naar de assistent), met dezelfde opmaak. */}
-      <Link href={assistentLink(subsidie)} className="utrecht-link-button">
+      <PersonaLink
+        href={assistentLink(subsidie)}
+        className="utrecht-link-button"
+      >
         <DigitalAssistantIcon />
         Vraag aan de digitale assistent
-      </Link>
+      </PersonaLink>
       <NietRelevantKnop item={item} alsLink />
     </ActionGroup>
   );

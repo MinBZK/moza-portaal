@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 /**
  * Label voor de laatste kruimel als de URL dat niet kan geven, zoals bij een
@@ -35,10 +36,11 @@ export const HuidigeKruimel = ({
   pad: string;
   label: string;
 }) => {
+  const personaHref = usePersonaHref();
   // Layout-effect: de breadcrumb past zich aan voordat de browser tekent.
   useLayoutEffect(() => {
-    zet({ pad, label });
+    zet({ pad: personaHref(pad), label });
     return () => zet(null);
-  }, [pad, label]);
+  }, [pad, label, personaHref]);
   return null;
 };

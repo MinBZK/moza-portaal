@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { Button, Icon, TextInput } from "@/components/rhc";
 import FieldLabel from "@/components/FieldLabel";
 import { DigitalAssistantIcon } from "@/components/icons/digitalAssistantIcon";
+import { usePersonaHref } from "@/app/(public)/_personaLink";
 
 type Option = {
   kind: "page" | "recent" | "query" | "assistant";
@@ -104,6 +105,7 @@ const SiteSearch = ({
   onSearch?: (query: string) => void;
 }) => {
   const router = useRouter();
+  const personaHref = usePersonaHref();
   const id = useId();
   const inputId = `${id}-input`;
   const listId = `${id}-list`;
@@ -162,13 +164,17 @@ const SiteSearch = ({
     close();
     sessionStorage.setItem(LAST_SEARCH_KEY, q);
     if (onSearch) onSearch(q);
-    else router.push(`${action}?q=${encodeURIComponent(q)}`);
+    else router.push(personaHref(`${action}?q=${encodeURIComponent(q)}`));
   };
 
   const choose = (option: Option) => {
     if (option.kind === "assistant") {
       close();
-      router.push(`${assistantHref}?vraag=${encodeURIComponent(option.text)}`);
+      router.push(
+        personaHref(
+          `${assistantHref}?vraag=${encodeURIComponent(option.text)}`,
+        ),
+      );
       return;
     }
     setValue(option.text);
@@ -264,7 +270,7 @@ const SiteSearch = ({
 
   return (
     <search className="rhc-mox-site-search">
-      <form action={action} method="get" onSubmit={onSubmit}>
+      <form action={personaHref(action)} method="get" onSubmit={onSubmit}>
         <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
         <div className="rhc-mox-site-search__field">
           <div className="rhc-mox-site-search__input">

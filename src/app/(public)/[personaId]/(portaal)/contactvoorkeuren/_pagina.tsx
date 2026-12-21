@@ -1,5 +1,5 @@
 import { Heading, Paragraph, AccordionProvider } from "@/components/rhc";
-import Link from "next/link";
+import { PersonaLink } from "@/app/(public)/_personaLink";
 import {
   getDemoContactorganisaties,
   getDemoContactvragen,
@@ -49,13 +49,13 @@ const ContactvoorkeurenPagina = async ({
           <ul className="rhc-mox-tabs">
             {tabs.map((tab) => (
               <li key={tab.soort}>
-                <Link
+                <PersonaLink
                   href={tab.href}
                   aria-current={tab.soort === soort ? "page" : undefined}
                   className="rhc-mox-tab utrecht-link utrecht-link--html-a"
                 >
                   {tab.label}
-                </Link>
+                </PersonaLink>
               </li>
             ))}
           </ul>
