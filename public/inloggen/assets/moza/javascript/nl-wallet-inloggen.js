@@ -2,7 +2,7 @@
  * nl-wallet-inloggen.js
  *
  * Inloggen met NL Wallet vanaf de inlogkeuze (/inloggen/zakelijk/) en de terugkeer na een
- * sessie op dezelfde telefoon (/inloggen/nl-wallet/terug/). Markup: _includes/nl-wallet-inloggen.njk.
+ * sessie op dezelfde telefoon (/inloggen/nl-wallet/terug/).
  *
  * Een klik op [data-nl-wallet-inloggen] (de kaart "Inloggen met een wallet") opent direct het
  * venster van NL Wallet met de QR-code. De knoppen van NL Wallet zelf
@@ -342,7 +342,7 @@
 		});
 	}
 
-	document.addEventListener("DOMContentLoaded", function () {
+	function start() {
 		var params = new URLSearchParams(window.location.search);
 
 		// Terugkeer op dezelfde telefoon.
@@ -358,14 +358,6 @@
 		plek = document.querySelector("[data-nl-wallet-knoppen]");
 		var kaart = document.querySelector("[data-nl-wallet-inloggen]");
 		if (!plek || !kaart) return;
-
-		// Het venster en de link erin zijn position: fixed. Een voorouder met container-type (zoals op
-		// de inlogpagina) wordt dan hun referentie en het venster beslaat maar een deel van het scherm.
-		// Direct onder <body> hebben ze het hele scherm.
-		document.body.appendChild(plek);
-		document.querySelectorAll("[data-nl-wallet-overlay]").forEach(function (el) {
-			document.body.appendChild(el);
-		});
 
 		toevoegen = params.get("onderneming") === "toevoegen";
 
@@ -402,5 +394,8 @@
 				openInloggen();
 			});
 		});
-	});
+	}
+
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+	else start();
 })();

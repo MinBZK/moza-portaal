@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import FooterContent from "@/app/(footer)/_content";
-import { metadataOf } from "@/app/(footer)/_placeholder";
+import FooterContent from "@/app/(public)/(footer)/_content";
+import { metadataOf } from "@/app/(public)/(footer)/_placeholder";
 
 export const generateMetadata = async ({
   params,

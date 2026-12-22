@@ -12,7 +12,7 @@ import {
   getActieveOrganisatie,
   getActievePersona,
 } from "@/app/(public)/_persona";
-import { ExternalLink } from "@/app/(footer)/_article";
+import { ExternalLink } from "@/app/(public)/(footer)/_article";
 import PersoneelZaak from "./iemand-aannemen/_personeelZaak";
 import { TAAK_TITEL } from "./iemand-aannemen/_stappen";
 

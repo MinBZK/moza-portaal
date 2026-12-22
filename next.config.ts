@@ -4,31 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   agentRules: false,
+  experimental: { globalNotFound: true },
 
-  // De inlogflow uit moza-poc staat als losse HTML in public/inloggen, met de
-  // eigen CSS en bestanden van moza-poc en DigiD in public/inloggen/assets.
   async rewrites() {
     return [
-      {
-        source: "/inloggen/zakelijk",
-        destination: "/inloggen/zakelijk.html",
-      },
-      {
-        source: "/inloggen/nl-wallet/terug",
-        destination: "/inloggen/nl-wallet-terug.html",
-      },
-      {
-        source: "/inloggen/nl-wallet/app",
-        destination: "/inloggen/nl-wallet-app.html",
-      },
-      {
-        source: "/inloggen/digid/zakelijk",
-        destination: "/inloggen/digid-zakelijk.html",
-      },
-      {
-        source: "/inloggen/digid-app/zakelijk",
-        destination: "/inloggen/digid-app-zakelijk.html",
-      },
       {
         source: "/contactherstel-brieventest",
         destination: "/contactherstel-brieventest/index.html",
@@ -38,6 +17,17 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      ...[
+        ["zakelijk", "zakelijk"],
+        ["nl-wallet-terug", "nl-wallet/terug"],
+        ["nl-wallet-app", "nl-wallet/app"],
+        ["digid-zakelijk", "digid/zakelijk"],
+        ["digid-app-zakelijk", "digid-app/zakelijk"],
+      ].map(([bestand, route]) => ({
+        source: `/inloggen/${bestand}.html`,
+        destination: `/inloggen/${route}`,
+        permanent: true,
+      })),
       {
         // De componentenvoorbeelden staan nu op /demo.
         source: "/componenten-voorbeeld",
