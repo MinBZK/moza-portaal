@@ -1,5 +1,10 @@
-const Homepage = () => {
-  return <div>Welcome to the Homepage2</div>;
-};
+import PublicPage from "./_landing";
+import { PublicLayout } from "./[personaId]/layout";
 
-export default Homepage;
+export default function Page() {
+  return (
+    <PublicLayout withNavigation={false} signedIn={false}>
+      <PublicPage />
+    </PublicLayout>
+  );
+}

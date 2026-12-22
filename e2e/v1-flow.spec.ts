@@ -27,6 +27,9 @@ test("the DigiD flow reaches the v1 organization choice", async ({ page }) => {
     }),
   ).toBeVisible();
 
+  await expect(
+    page.getByRole("textbox", { name: "Veld 4 van 4" }),
+  ).toBeFocused();
   await page.getByRole("button", { name: "Volgende" }).click();
   await expect(
     page.getByRole("heading", {

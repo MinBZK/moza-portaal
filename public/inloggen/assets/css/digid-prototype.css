@@ -1,0 +1,59 @@
+.temp-moza-poc-banner {
+	background: oklch(38.71% 0.1016 137.1);
+	color: #fff;
+	font-weight: 600;
+	inline-size: 256px;
+	inset-block-start: 3rem;
+	inset-inline-end: -4rem;
+	padding-block: 0.75rem;
+	padding-inline: 1.5rem;
+	position: fixed;
+	text-align: center;
+	text-decoration: none;
+	transform: rotate(45deg);
+	transform-origin: center;
+	z-index: 9;
+}
+
+.temp-moza-poc-banner:hover,
+.temp-moza-poc-banner:focus-visible {
+	text-decoration-line: underline;
+}
+
+.login_tile.active.app {
+	background-image: none;
+}
+
+.login_tile.active.app::before {
+	background: url(../images/authenticatie.svg) no-repeat bottom left / auto 90px;
+	block-size: 90px;
+	content: "";
+	inline-size: 68px;
+	inset-block-end: 0;
+	inset-inline-start: 0;
+	pointer-events: none;
+	position: absolute;
+}
+
+.main.background-koppelcode {
+	background-image: none;
+	isolation: isolate;
+	position: relative;
+}
+
+.main.background-koppelcode::before {
+	background: url(../images/koppelcode.svg) no-repeat 50% 100% / 90%;
+	content: "";
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: -1;
+}
+
+.digid-username {
+	position: absolute;
+	inline-size: 0;
+	block-size: 0;
+	opacity: 0;
+	pointer-events: none;
+}

@@ -35,6 +35,16 @@ const eslintConfig = [
     },
   },
   {
+    // De gemigreerde inlogschermen gebruiken de bestaande prototype-CSS en
+    // documentnavigatie: de meegeleverde scripts starten per paginalading.
+    files: ["src/app/(inloggen)/**/*.tsx"],
+    rules: {
+      "mox/geen-tailwind": "off",
+      "@next/next/no-html-link-for-pages": "off",
+      "@next/next/no-css-tags": "off",
+    },
+  },
+  {
     // CommonJS-scripts (Node) gebruiken require() by design.
     files: ["**/*.cjs"],
     rules: {

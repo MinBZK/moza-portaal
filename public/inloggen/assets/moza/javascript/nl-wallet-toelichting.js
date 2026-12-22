@@ -1,8 +1,8 @@
 /**
  * nl-wallet-toelichting.js
  *
- * Toelichting bij "Inloggen met een wallet" op /inloggen/zakelijk/, voor presentaties. Markup:
- * _includes/nl-wallet-toelichting.njk. Naar het voorbeeld van de presentatiemodus van bg.rijks.app:
+ * Toelichting bij "Inloggen met een wallet" op /inloggen/zakelijk/, voor presentaties.
+ * Naar het voorbeeld van de presentatiemodus van bg.rijks.app:
  * een blauw paneel links, de pagina schuift op (html.toelichting-open).
  *
  *   - Shift+P toont of verbergt het paneel (niet tijdens typen in een veld).
@@ -68,12 +68,9 @@
 		return !!(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
 	}
 
-	document.addEventListener("DOMContentLoaded", function () {
+	function start() {
 		paneel = document.querySelector("[data-toelichting]");
 		if (!paneel) return;
-
-		// Direct onder <body>, net als de overlay van NL Wallet: vrij van voorouders met container-type.
-		document.body.appendChild(paneel);
 
 		paneel.querySelector("[data-toelichting-sluit]").addEventListener("click", sluit);
 
@@ -101,5 +98,8 @@
 		);
 
 		if (new URLSearchParams(window.location.search).get("toelichting") === "1") open();
-	});
+	}
+
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+	else start();
 })();

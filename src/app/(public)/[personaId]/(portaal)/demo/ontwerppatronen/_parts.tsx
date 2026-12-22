@@ -9,7 +9,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from "@/components/rhc";
-import { ExternalLink } from "@/app/(footer)/_article";
+import { ExternalLink } from "@/app/(public)/(footer)/_article";
 import PersonaTextLink from "./_textLink";
 
 export { ExternalLink, PersonaTextLink as TextLink };
