@@ -39,7 +39,10 @@ export default function V1LandingLayout({
           <div className="rhc-v1-landing__actions">
             <Link
               className="rhc-v1-landing__digid"
-              href="/v1/digid"
+              href={{
+                pathname: "/inloggen/digid/zakelijk",
+                query: { vervolg: "/v1/kiezen" },
+              }}
               aria-label="Inloggen met DigiD"
             >
               <Image
@@ -51,7 +54,13 @@ export default function V1LandingLayout({
               />
               <span>Inloggen met DigiD</span>
             </Link>
-            <Link className="rhc-v1-landing__secondary" href="/v1/digid">
+            <Link
+              className="rhc-v1-landing__secondary"
+              href={{
+                pathname: "/inloggen/digid/zakelijk",
+                query: { vervolg: "/v1/kiezen" },
+              }}
+            >
               Ik ben nieuw
             </Link>
           </div>
