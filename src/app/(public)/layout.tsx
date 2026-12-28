@@ -14,7 +14,6 @@ import type { Metadata } from "next";
 import { Footer } from "@/layouts/footer";
 
 import { SkipLink } from "@/components/rhc";
-import { getFlagsFromServerCookie } from "@/app/actions";
 import MovedNotice from "@/app/_movedNotice";
 
 export const metadata: Metadata = {
@@ -26,27 +25,17 @@ export const metadata: Metadata = {
   description: "MijnOverheid Zakelijk",
 };
 
-export default async function RootLayout({
+export default function PubliekeLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const flags = await getFlagsFromServerCookie();
-  // mox.css geldt alleen met de huidige huisstijl (keuze in het Flags-paneel).
-  const huisstijl = flags.mox_nieuweHuisstijl ? "" : " mox-current-brand";
-
   return (
-    <html
-      lang="nl"
-      data-latest-commit={process.env.GIT_COMMIT_SHA ?? "unknown"}
-      data-build-date={process.env.BUILD_DATE ?? "unknown"}
-    >
-      <body className={`rhc-theme mox-theme${huisstijl}`}>
-        <SkipLink href="#hoofd-inhoud">Naar de hoofdinhoud</SkipLink>
-        {children}
-        <Footer />
-        <MovedNotice />
-      </body>
-    </html>
+    <>
+      <SkipLink href="#hoofd-inhoud">Naar de hoofdinhoud</SkipLink>
+      {children}
+      <Footer />
+      <MovedNotice />
+    </>
   );
 }

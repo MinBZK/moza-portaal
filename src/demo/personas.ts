@@ -65,7 +65,12 @@ export const getDemoPersona = async (
   idOfLabel: string | undefined,
 ): Promise<DemoPersona | undefined> => {
   if (!idOfLabel) return undefined;
-  const sleutel = decodeURIComponent(idOfLabel);
+  let sleutel: string;
+  try {
+    sleutel = decodeURIComponent(idOfLabel);
+  } catch {
+    return undefined;
+  }
   const id = ALIASSEN[sleutel] ?? sleutel;
   return (
     demoPersonas.find((persona) => persona.id === id) ??

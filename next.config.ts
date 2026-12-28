@@ -3,8 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/**": ["./content/presentatie/*.md"],
+  },
   agentRules: false,
-  experimental: { globalNotFound: true },
 
   async rewrites() {
     return [

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Heading, Paragraph } from "@/components/rhc";
-import RootLayout from "./(public)/layout";
+import PubliekeLayout from "./(public)/layout";
 
-export default function GlobalNotFound() {
+export default function NotFound() {
   return (
-    <RootLayout>
+    <PubliekeLayout>
       <main id="hoofd-inhoud" className="utrecht-page-body">
         <Heading level={1}>Pagina niet gevonden</Heading>
         <div className="rhc-mox-card">
@@ -19,6 +19,6 @@ export default function GlobalNotFound() {
           </Paragraph>
         </div>
       </main>
-    </RootLayout>
+    </PubliekeLayout>
   );
 }

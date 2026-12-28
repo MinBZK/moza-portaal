@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
+const digidInlogpad = "/inloggen/digid/zakelijk?vervolg=%2Fv1%2Fkiezen";
+
 export default function V1LandingLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -37,12 +39,9 @@ export default function V1LandingLayout({
             Uw zakelijke gegevens op één plek
           </p>
           <div className="rhc-v1-landing__actions">
-            <Link
+            <a
               className="rhc-v1-landing__digid"
-              href={{
-                pathname: "/inloggen/digid/zakelijk",
-                query: { vervolg: "/v1/kiezen" },
-              }}
+              href={digidInlogpad}
               aria-label="Inloggen met DigiD"
             >
               <Image
@@ -53,16 +52,10 @@ export default function V1LandingLayout({
                 unoptimized
               />
               <span>Inloggen met DigiD</span>
-            </Link>
-            <Link
-              className="rhc-v1-landing__secondary"
-              href={{
-                pathname: "/inloggen/digid/zakelijk",
-                query: { vervolg: "/v1/kiezen" },
-              }}
-            >
+            </a>
+            <a className="rhc-v1-landing__secondary" href={digidInlogpad}>
               Ik ben nieuw
-            </Link>
+            </a>
           </div>
         </div>
       </header>

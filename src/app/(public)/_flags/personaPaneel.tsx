@@ -78,7 +78,7 @@ const PersonaPaneel = ({
     window.dispatchEvent(new StorageEvent("storage"));
     if (pathname.startsWith(personaHref("/berichtenbox/")))
       // A full reload on purpose: all client state belongs to the previous persona.
-      router.push(personaHref("/berichtenbox"));
+      window.location.assign(personaHref("/berichtenbox"));
     else router.refresh();
   };
 
