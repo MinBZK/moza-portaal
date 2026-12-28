@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Behoud de afbeeldingen uit het prototype. */
 import type { Metadata } from "next";
 import Script from "next/script";
-import WalletToelichting from "./_walletToelichting";
+import WalletToelichtingLinks from "./_walletToelichtingLinks";
 
 export const metadata: Metadata = {
   title: "Inloggen bij MijnOverheid Zakelijk",
@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Inlogkeuze() {
   return (
     <>
+      <WalletToelichtingLinks />
       <main>
         <article id="hoofd-inhoud">
           <h1>
@@ -359,7 +360,6 @@ export default function Inlogkeuze() {
           </div>
         </article>
       </main>
-      <WalletToelichting />
       <p
         className="nl-wallet-overlay-titel"
         hidden
@@ -386,7 +386,6 @@ export default function Inlogkeuze() {
         src="/inloggen/assets/moza/javascript/vendor/nl-wallet-web.iife.js"
       />
       <Script src="/inloggen/assets/moza/javascript/nl-wallet-inloggen.js" />
-      <Script src="/inloggen/assets/moza/javascript/nl-wallet-toelichting.js" />
     </>
   );
 }

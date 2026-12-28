@@ -1,0 +1,224 @@
+:root {
+	--presentation-indicator-width: var(--toepassing-space-2xs, 0.25rem);
+	--presentation-panel-width: max(40vw, 22rem);
+	--presentation-blue: var(--toepassing-color-background-inverse, #154273);
+}
+
+body:has(> .presentation-indicator:not([hidden])) {
+	padding-inline-start: var(--presentation-indicator-width);
+}
+
+.presentation-indicator:not([hidden]) {
+	background: var(--presentation-blue);
+	inline-size: var(--presentation-indicator-width);
+	inset-block: 0;
+	inset-inline-start: 0;
+	max-inline-size: none;
+	min-inline-size: 0;
+	position: fixed;
+	view-transition-name: presentation-panel;
+}
+
+.toelichting-paneel {
+	--presentation-gap: var(--toepassing-space-md, 1rem);
+	--presentation-small-gap: var(--toepassing-space-xs, 0.5rem);
+	--presentation-button-size: var(--toepassing-space-2xl, 2.5rem);
+	--presentation-text: var(--toepassing-color-text-inverse, white);
+
+	background: var(--presentation-blue);
+	box-shadow: var(--toepassing-box-shadow-default, none);
+	box-sizing: border-box;
+	color: var(--presentation-text);
+	display: flex;
+	flex-direction: column;
+	font-family: var(--toepassing-text-font-family-body, inherit);
+	gap: var(--presentation-gap);
+	inline-size: var(--presentation-panel-width);
+	inset-block: 0;
+	inset-inline-start: 0;
+	max-inline-size: none;
+	padding: var(--presentation-button-size) var(--presentation-button-size)
+		var(--presentation-gap);
+	position: fixed;
+	view-transition-name: presentation-panel;
+	z-index: 1050;
+
+	&[hidden] {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: -4px;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+
+		&:hover {
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	p,
+	li,
+	dt,
+	dd {
+		color: inherit;
+		max-inline-size: none;
+	}
+}
+
+.toelichting-paneel__inhoud {
+	flex: 1 1 auto;
+	min-block-size: 0;
+	overflow: auto;
+}
+
+.toelichting-paneel__label {
+	font-size: var(--toepassing-text-size-body-sm, 1rem);
+	margin: 0;
+	text-transform: uppercase;
+}
+
+.presentation-step > div {
+	display: flex;
+	flex-direction: column;
+	gap: var(--presentation-gap);
+}
+
+.presentation-step h2 {
+	color: inherit;
+	font-size: var(--toepassing-text-size-title-3xl, 2rem);
+	font-weight: var(--toepassing-text-font-weight-bold, 700);
+	margin: 0;
+}
+
+.presentation-step p {
+	font-size: var(--toepassing-text-size-title-md, 1.125rem);
+	margin: 0;
+}
+
+.presentation-step ul,
+.presentation-step ol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--presentation-small-gap);
+	margin: 0;
+	padding-inline-start: var(--toepassing-space-lg, 1.5rem);
+}
+
+.presentation-step ul {
+	font-size: var(--toepassing-text-size-body-lg, 1.125rem);
+	list-style: disc;
+}
+
+.presentation-step ol {
+	list-style: decimal;
+}
+
+.toelichting-paneel__attestaties {
+	display: flex;
+	flex-direction: column;
+	gap: var(--presentation-small-gap);
+	margin: 0;
+
+	div {
+		border-inline-start: 4px solid currentcolor;
+		padding-inline-start: var(--toepassing-space-sm, 0.75rem);
+	}
+
+	dt {
+		font-weight: var(--toepassing-text-font-weight-bold, 700);
+	}
+
+	dd {
+		font-size: var(--toepassing-text-size-body-sm, 1rem);
+		margin: 0;
+	}
+}
+
+.toelichting-paneel__voet {
+	align-items: center;
+	border-block-start: 1px solid currentcolor;
+	display: flex;
+	flex: 0 0 auto;
+	flex-wrap: wrap;
+	gap: var(--presentation-gap);
+	padding-block-start: var(--toepassing-space-sm, 0.75rem);
+}
+
+.toelichting-paneel__sluit {
+	align-items: center;
+	background: none;
+	block-size: var(--presentation-button-size);
+	border: 2px solid currentcolor;
+	border-radius: 50%;
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	font-size: var(--toepassing-text-size-title-md, 1.125rem);
+	inline-size: var(--presentation-button-size);
+	justify-content: center;
+	line-height: 1;
+	padding: 0;
+
+	&:hover {
+		background: var(--presentation-text);
+		color: var(--presentation-blue);
+	}
+
+	&[aria-disabled="true"] {
+		background: none;
+		color: inherit;
+		cursor: default;
+		opacity: 0.6;
+	}
+}
+
+.toelichting-paneel__hint {
+	font-size: var(--toepassing-text-size-body-xs, 0.875rem);
+}
+
+.presentation-controls {
+	align-items: center;
+	display: flex;
+	gap: var(--presentation-small-gap);
+}
+
+@media (width > 64rem) {
+	body:has(> .toelichting-paneel:not([hidden])) {
+		padding-inline-start: var(--presentation-panel-width);
+	}
+}
+
+@media (width <= 64rem) {
+	.toelichting-paneel {
+		inline-size: 100%;
+		padding: var(--toepassing-space-lg, 1.5rem) var(--presentation-gap)
+			var(--toepassing-space-sm, 0.75rem);
+		position: static;
+	}
+
+	.toelichting-paneel__inhoud {
+		max-block-size: 55dvh;
+	}
+}
+
+html:active-view-transition-type(presentatie)::view-transition-group(
+		presentation-panel
+	) {
+	animation-duration: 220ms;
+}
+
+html:active-view-transition-type(presentatie)::view-transition-old(root),
+html:active-view-transition-type(presentatie)::view-transition-new(root) {
+	animation: none;
+}

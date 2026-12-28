@@ -9,6 +9,9 @@ export function proxy(req: NextRequest) {
   const url = req.nextUrl.clone();
   const pathname = url.pathname;
   const lastSegment = pathname.split("/").at(-1) ?? "";
+  const headers = new Headers(req.headers);
+  headers.set("x-moza-pathname", pathname);
+  const request = { request: { headers } };
   const hostname =
     req.headers.get("host")?.replace(/:\d+$/, "").toLowerCase() ?? url.hostname;
 
@@ -31,7 +34,7 @@ export function proxy(req: NextRequest) {
     pathname === "/favicon.ico" ||
     pathname === "/robots.txt"
   ) {
-    return NextResponse.next();
+    return NextResponse.next(request);
   }
 
   // If a personaId is present in the query parameters, set it as a cookie
@@ -85,7 +88,7 @@ export function proxy(req: NextRequest) {
     // rewriting home page for persona
     if (pathname === "/") {
       url.pathname = `${prefix}/`;
-      return NextResponse.rewrite(url);
+      return NextResponse.rewrite(url, request);
     }
 
     const segments = pathname.split("/").filter(Boolean);
@@ -93,12 +96,12 @@ export function proxy(req: NextRequest) {
     // rewriting public page for persona
     if (segments.length > 0) {
       url.pathname = `${prefix}${pathname}`;
-      return NextResponse.rewrite(url);
+      return NextResponse.rewrite(url, request);
     }
   }
 
   // No persona cookie: leave the request path as-is
-  return NextResponse.next();
+  return NextResponse.next(request);
 }
 
 export const config = {

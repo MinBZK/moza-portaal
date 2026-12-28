@@ -1,0 +1,252 @@
+"use client";
+
+/* eslint-disable mox/geen-tailwind -- Gebruikt de bestaande inlogstijl van het prototype. */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import "./presentation.css";
+
+const storageKey = "presentatiemodus:actief";
+
+function bewaarModus(actief: boolean) {
+  try {
+    sessionStorage.setItem(storageKey, String(actief));
+  } catch {
+    // De bediening blijft werken als de browser sessieopslag blokkeert.
+  }
+}
+
+function opgeslagenModus() {
+  try {
+    return sessionStorage.getItem(storageKey) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function wissel(update: () => void) {
+  if (
+    document.startViewTransition &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    document.startViewTransition({
+      update: () => flushSync(update),
+      types: ["presentatie"],
+    });
+  } else {
+    update();
+  }
+}
+
+export default function Presentatiepaneel({
+  stappen,
+  label = "Presentatiemodus",
+  openingsparameter,
+}: {
+  stappen: ReactNode[];
+  label?: string;
+  openingsparameter?: string;
+}) {
+  const [actief, setActief] = useState(false);
+  const [stap, setStap] = useState(0);
+  const paneel = useRef<HTMLElement>(null);
+  const inhoud = useRef<HTMLDivElement>(null);
+  const vorigeFocus = useRef<HTMLElement | null>(null);
+  const focusBijOpenen = useRef(false);
+
+  useEffect(() => {
+    const directOpenen =
+      openingsparameter !== undefined &&
+      new URLSearchParams(location.search).get(openingsparameter) === "1";
+    if (directOpenen) bewaarModus(true);
+
+    function herstelModus() {
+      setActief(opgeslagenModus());
+      setStap(0);
+    }
+
+    if (
+      directOpenen &&
+      document.activeElement === document.body &&
+      stappen.length > 0
+    ) {
+      focusBijOpenen.current = true;
+    }
+    herstelModus();
+
+    function herstelNaTerugkeer(event: PageTransitionEvent) {
+      if (event.persisted) herstelModus();
+    }
+    window.addEventListener("pageshow", herstelNaTerugkeer);
+    return () => window.removeEventListener("pageshow", herstelNaTerugkeer);
+  }, [openingsparameter, stappen.length]);
+
+  useEffect(() => {
+    if (!actief || !focusBijOpenen.current) return;
+    focusBijOpenen.current = false;
+    if (document.activeElement === document.body)
+      paneel.current?.focus({ preventScroll: true });
+  }, [actief]);
+
+  function zetModus(open: boolean) {
+    bewaarModus(open);
+    wissel(() => {
+      if (!open && paneel.current?.contains(document.activeElement)) {
+        if (vorigeFocus.current?.isConnected)
+          vorigeFocus.current.focus({ preventScroll: true });
+      }
+      if (open)
+        vorigeFocus.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+      setActief(open);
+      setStap(0);
+    });
+  }
+
+  function navigeer(richting: number) {
+    const doel = stap + richting;
+    if (doel < 0 || doel >= stappen.length) return;
+    wissel(() => {
+      if (inhoud.current?.contains(document.activeElement))
+        paneel.current?.focus({ preventScroll: true });
+      if (inhoud.current) inhoud.current.scrollTop = 0;
+      setStap(doel);
+    });
+  }
+
+  useEffect(() => {
+    function toetsen(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      )
+        return;
+      const pad = event.composedPath();
+      const inVeld = pad.some(
+        (element) =>
+          element instanceof HTMLElement &&
+          (element.isContentEditable ||
+            element.matches("input, textarea, select, [role='textbox']")),
+      );
+
+      if (
+        event.shiftKey &&
+        event.key.toLowerCase() === "p" &&
+        !event.repeat &&
+        !inVeld
+      ) {
+        event.preventDefault();
+        zetModus(!actief);
+      } else if (
+        actief &&
+        stappen.length > 0 &&
+        !event.shiftKey &&
+        event.key === "Escape"
+      ) {
+        // De wallet luistert ook naar Escape; één toetsaanslag sluit alleen het paneel.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        zetModus(false);
+      } else if (
+        actief &&
+        !event.shiftKey &&
+        !inVeld &&
+        stappen.length > 1 &&
+        (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+        !pad.some(
+          (element) =>
+            element instanceof Element &&
+            element.matches(
+              "dialog, [role='dialog'], [role='alertdialog'], nl-wallet-button",
+            ),
+        )
+      ) {
+        event.preventDefault();
+        navigeer(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    }
+    window.addEventListener("keydown", toetsen, true);
+    return () => window.removeEventListener("keydown", toetsen, true);
+  });
+
+  if (stappen.length === 0) {
+    return (
+      <aside
+        className="presentation-indicator"
+        aria-label="Presentatiemodus actief"
+        hidden={!actief}
+      />
+    );
+  }
+
+  return (
+    <aside
+      ref={paneel}
+      className="toelichting-paneel"
+      aria-label={label}
+      tabIndex={-1}
+      hidden={!actief}
+    >
+      <p className="toelichting-paneel__label">Toelichting</p>
+      <div ref={inhoud} className="toelichting-paneel__inhoud">
+        {stappen.map((inhoud, index) => (
+          <div
+            className="presentation-step"
+            key={index}
+            hidden={stap !== index}
+          >
+            {inhoud}
+          </div>
+        ))}
+      </div>
+      <div className="toelichting-paneel__voet">
+        <button
+          className="toelichting-paneel__sluit"
+          type="button"
+          onClick={() => zetModus(false)}
+          aria-label="Toelichting sluiten"
+          aria-keyshortcuts="Escape"
+        >
+          ×
+        </button>
+        {stappen.length > 1 && (
+          <nav
+            className="presentation-controls"
+            aria-label="Presentatiestappen"
+          >
+            <button
+              className="toelichting-paneel__sluit"
+              type="button"
+              aria-label="Vorige stap"
+              aria-keyshortcuts="ArrowLeft"
+              aria-disabled={stap === 0}
+              onClick={() => navigeer(-1)}
+            >
+              ←
+            </button>
+            <span role="status">
+              Stap {stap + 1} van {stappen.length}
+            </span>
+            <button
+              className="toelichting-paneel__sluit"
+              type="button"
+              aria-label="Volgende stap"
+              aria-keyshortcuts="ArrowRight"
+              aria-disabled={stap === stappen.length - 1}
+              onClick={() => navigeer(1)}
+            >
+              →
+            </button>
+          </nav>
+        )}
+        <span className="toelichting-paneel__hint">
+          Shift+P toont of verbergt
+        </span>
+      </div>
+    </aside>
+  );
+}

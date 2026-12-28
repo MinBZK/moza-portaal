@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- Een documentnavigatie leest de nieuwe persona-cookie en houdt de inlogstijlen gescheiden. */
 import {
   Heading,
   Paragraph,
@@ -7,7 +8,6 @@ import {
   NavigationList,
 } from "@/components/rhc";
 import Image from "next/image";
-import Link from "next/link";
 
 /** Prototype: what the portal offers, without links, before logging in. */
 const SNEL_NAAR = [
@@ -44,7 +44,7 @@ const PublicPage = () => {
         <div className="mox-landing-hero-text rhc-rounded-corner rhc-rounded-corner--position-end-end">
           <Heading level={1}>MijnOverheid Zakelijk</Heading>
           <Paragraph>Makkelijk zakendoen met de overheid</Paragraph>
-          <Link href="/?persona=1111" className="mox-login-digid">
+          <a href="/?persona=1111" className="mox-login-digid">
             <svg
               viewBox="0 0 150 150"
               width={40}
@@ -63,8 +63,8 @@ const PublicPage = () => {
               />
             </svg>
             <span>Inloggen met DigiD</span>
-          </Link>
-          <Link href="/?persona=9999" className="mox-login-eherkenning">
+          </a>
+          <a href="/?persona=9999" className="mox-login-eherkenning">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="40"
@@ -96,11 +96,11 @@ const PublicPage = () => {
               />
             </svg>
             <span>Inloggen met eHerkenning</span>
-          </Link>
-          <Link href="/inloggen/zakelijk" className="utrecht-link-button">
+          </a>
+          <a href="/inloggen/zakelijk" className="utrecht-link-button">
             Alle inlogmogelijkheden bekijken
             <Icon icon="chevron-right" />
-          </Link>
+          </a>
         </div>
         <Image
           width={1114}

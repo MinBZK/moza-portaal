@@ -18,37 +18,33 @@ export const metadata: Metadata = {
 
 export default function DigiDLayout({ children }: { children: ReactNode }) {
   return (
-    <html className="no-javascript" lang="nl">
-      <head>
-        <link
-          rel="stylesheet"
-          href="/inloggen/assets/css/digid.css"
-          precedence="digid"
-        />
-        <link
-          rel="stylesheet"
-          href="/inloggen/assets/css/digid-prototype.css"
-          precedence="prototype"
-        />
-      </head>
-      <body>
-        <div className="message-dialog" tabIndex={-1} />
-        <nav id="skiplink">
-          <ul>
-            <li>
-              <a href="#main_content">Ga direct naar: inhoud</a>
-            </li>
-          </ul>
-        </nav>
-        <a
-          className="temp-moza-poc-banner"
-          href="https://www.mijnoverheidzakelijk.nl/"
-        >
-          Proof of Concept
-        </a>
-        {children}
-        <DigiDScripts />
-      </body>
-    </html>
+    <>
+      <link
+        rel="stylesheet"
+        href="/inloggen/assets/css/digid.css"
+        precedence="digid"
+      />
+      <link
+        rel="stylesheet"
+        href="/inloggen/assets/css/digid-prototype.css"
+        precedence="prototype"
+      />
+      <div className="message-dialog" tabIndex={-1} />
+      <nav id="skiplink">
+        <ul>
+          <li>
+            <a href="#main_content">Ga direct naar: inhoud</a>
+          </li>
+        </ul>
+      </nav>
+      <a
+        className="temp-moza-poc-banner"
+        href="https://www.mijnoverheidzakelijk.nl/"
+      >
+        Proof of Concept
+      </a>
+      {children}
+      <DigiDScripts />
+    </>
   );
 }
