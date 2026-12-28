@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 import "./presentation.css";
 
 const storageKey = "presentatiemodus:actief";
+const sneltoetsHint = "Shift+P toont of verbergt";
 
 function bewaarModus(actief: boolean) {
   try {
@@ -176,10 +177,24 @@ export default function Presentatiepaneel({
   if (stappen.length === 0) {
     return (
       <aside
+        ref={paneel}
         className="presentation-indicator"
         aria-label="Presentatiemodus actief"
         hidden={!actief}
-      />
+      >
+        <button
+          className="toelichting-paneel__sluit presentation-indicator-close"
+          type="button"
+          onClick={() => zetModus(false)}
+          aria-label="Presentatiemodus sluiten"
+        >
+          ×
+        </button>
+        <span className="presentation-indicator-label">
+          <strong>Presentatiemodus</strong>
+          <span>{sneltoetsHint}</span>
+        </span>
+      </aside>
     );
   }
 
@@ -243,9 +258,7 @@ export default function Presentatiepaneel({
             </button>
           </nav>
         )}
-        <span className="toelichting-paneel__hint">
-          Shift+P toont of verbergt
-        </span>
+        <span className="toelichting-paneel__hint">{sneltoetsHint}</span>
       </div>
     </aside>
   );

@@ -108,8 +108,23 @@ test("de presentatiestreep blijft zichtbaar in DigiD en het portaal", async ({
   });
   await expect(streep).toBeVisible();
   await expect(streep).toHaveCSS("background-color", "rgb(21, 66, 115)");
-  await expect(streep).toHaveCSS("width", "4px");
+  await expect(streep).toHaveCSS("width", "8px");
   await expect(paneel).toBeHidden();
+
+  const label = streep.getByText("Shift+P toont of verbergt").locator("..");
+  await expect(label).toHaveCSS("opacity", "0");
+  await streep.hover();
+  await expect(streep).toHaveCSS("width", "40px");
+  await expect(page.locator("body")).toHaveCSS("padding-inline-start", "40px");
+  await expect(label).toHaveCSS("opacity", "1");
+  const sluiten = streep.getByRole("button", {
+    name: "Presentatiemodus sluiten",
+  });
+  await expect(sluiten).toHaveCSS("opacity", "1");
+  await sluiten.click();
+  await expect(streep).toBeHidden();
+  await page.keyboard.press("Shift+P");
+  await expect(streep).toBeVisible();
 
   await page.getByRole("link", { name: /Met de DigiD app/ }).click();
   await expect(page).toHaveURL(/\/inloggen\/digid-app\/zakelijk/);
