@@ -2849,7 +2849,7 @@ button {
 
 /*! [data-nl-wallet-knoppen] houdt het venster van NL Wallet rechts van het presentatiepaneel. */
 @media (width > 64rem) {
-	.page-login:has(> .toelichting-paneel:not([hidden])) {
+	html[data-presentatiemodus] .page-login:has(> .toelichting-paneel) {
 		[data-nl-wallet-knoppen] {
 			inset-block: 0;
 			inset-inline: var(--presentation-panel-width) 0;

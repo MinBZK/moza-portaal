@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import Presentatiepaneel from "./Presentatiepaneel";
+import { toelichtingPad } from "./modus";
 import {
   genormaliseerdPad,
   vindPresentatiestappen,
@@ -27,12 +28,12 @@ export default function Presentatielaag({
     () => false,
   );
   const pad = genormaliseerdPad(gehydrateerd ? pathname : initialPathname);
-  const wallet = pad === "/inloggen/zakelijk";
+  const wallet = pad === toelichtingPad;
   const stappen = vindPresentatiestappen(presentaties, pad, personaId);
 
   return (
     <Presentatiepaneel
-      key={`${pad}:${personaId ?? ""}`}
+      pagina={`${pad}:${personaId ?? ""}`}
       label={wallet ? "Toelichting inloggen met een wallet" : undefined}
       openingsparameter={wallet ? "toelichting" : undefined}
       stappen={stappen.map((html, index) => (

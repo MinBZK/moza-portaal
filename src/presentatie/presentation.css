@@ -4,17 +4,23 @@
 	--presentation-blue: var(--toepassing-color-background-inverse, #154273);
 }
 
-body:has(> .presentation-indicator:not([hidden])) {
+html:not([data-presentatiemodus])
+	:is(.presentation-indicator, .toelichting-paneel) {
+	display: none;
+}
+
+html[data-presentatiemodus] body:has(> .presentation-indicator) {
 	--presentation-indicator-current-width: var(--presentation-indicator-width);
 
 	padding-inline-start: var(--presentation-indicator-current-width);
 }
 
-body:has(> .presentation-indicator:not([hidden]):is(:hover, :focus-within)) {
+html[data-presentatiemodus]
+	body:has(> .presentation-indicator:is(:hover, :focus-within)) {
 	--presentation-indicator-current-width: 2.5rem;
 }
 
-.presentation-indicator:not([hidden]) {
+.presentation-indicator {
 	align-items: center;
 	background: var(--presentation-blue);
 	color: var(--toepassing-color-text-inverse, white);
@@ -62,11 +68,11 @@ body:has(> .presentation-indicator:not([hidden]):is(:hover, :focus-within)) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	body:has(> .presentation-indicator:not([hidden])) {
+	body:has(> .presentation-indicator) {
 		transition: padding-inline-start 180ms ease;
 	}
 
-	.presentation-indicator:not([hidden]) {
+	.presentation-indicator {
 		transition: inline-size 180ms ease;
 	}
 
@@ -99,10 +105,6 @@ body:has(> .presentation-indicator:not([hidden]):is(:hover, :focus-within)) {
 	position: fixed;
 	view-transition-name: presentation-panel;
 	z-index: 1050;
-
-	&[hidden] {
-		display: none;
-	}
 
 	&:focus-visible {
 		outline: 2px solid currentcolor;
@@ -251,7 +253,7 @@ body:has(> .presentation-indicator:not([hidden]):is(:hover, :focus-within)) {
 }
 
 @media (width > 64rem) {
-	body:has(> .toelichting-paneel:not([hidden])) {
+	html[data-presentatiemodus] body:has(> .toelichting-paneel) {
 		padding-inline-start: var(--presentation-panel-width);
 	}
 }

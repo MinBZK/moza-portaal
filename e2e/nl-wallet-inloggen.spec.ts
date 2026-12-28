@@ -129,6 +129,9 @@ test("de presentatiestreep blijft zichtbaar in DigiD en het portaal", async ({
   await page.getByRole("link", { name: /Met de DigiD app/ }).click();
   await expect(page).toHaveURL(/\/inloggen\/digid-app\/zakelijk/);
   await expect(streep).toBeVisible();
+  await expect(
+    page.getByRole("textbox", { name: "Veld 4 van 4" }),
+  ).toBeFocused();
   await page
     .getByRole("heading", { name: "Open de DigiD app en voer uw pincode in" })
     .click();
@@ -161,4 +164,21 @@ test("de NL Wallet-terugkeer zonder sessie biedt een nieuwe inlogpoging aan", as
   await expect(melding).toBeVisible();
   await melding.getByRole("link", { name: "Opnieuw proberen" }).click();
   await expect(page).toHaveURL(/\/inloggen\/zakelijk$/);
+});
+
+test("de presentatiebalk verschijnt ook zonder de React-bundels", async ({
+  page,
+}) => {
+  await page.route("**/_next/static/**/*.js", (route) => route.abort());
+  await page.goto("/inloggen/zakelijk?toelichting=1");
+  await expect(
+    page.getByRole("complementary", {
+      name: "Toelichting inloggen met een wallet",
+    }),
+  ).toBeVisible();
+
+  await page.goto("/inloggen/digid/zakelijk");
+  await expect(
+    page.getByRole("complementary", { name: "Presentatiemodus actief" }),
+  ).toBeVisible();
 });

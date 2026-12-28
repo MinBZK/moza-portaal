@@ -1,26 +1,24 @@
 "use client";
 
 /* eslint-disable mox/geen-tailwind -- Gebruikt de bestaande inlogstijl van het prototype. */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { flushSync } from "react-dom";
+import { presentatieOpslagsleutel } from "./modus";
 import "./presentation.css";
 
-const storageKey = "presentatiemodus:actief";
 const sneltoetsHint = "Shift+P toont of verbergt";
 
 function bewaarModus(actief: boolean) {
   try {
-    sessionStorage.setItem(storageKey, String(actief));
+    sessionStorage.setItem(presentatieOpslagsleutel, String(actief));
   } catch {
     // De bediening blijft werken als de browser sessieopslag blokkeert.
-  }
-}
-
-function opgeslagenModus() {
-  try {
-    return sessionStorage.getItem(storageKey) === "true";
-  } catch {
-    return false;
   }
 }
 
@@ -39,54 +37,55 @@ function wissel(update: () => void) {
 }
 
 export default function Presentatiepaneel({
+  pagina,
   stappen,
   label = "Presentatiemodus",
   openingsparameter,
 }: {
+  pagina: string;
   stappen: ReactNode[];
   label?: string;
   openingsparameter?: string;
 }) {
-  const [actief, setActief] = useState(false);
   const [stap, setStap] = useState(0);
+  const [vorigePagina, setVorigePagina] = useState(pagina);
+  if (pagina !== vorigePagina) {
+    setVorigePagina(pagina);
+    setStap(0);
+  }
+
   const paneel = useRef<HTMLElement>(null);
   const inhoud = useRef<HTMLDivElement>(null);
   const vorigeFocus = useRef<HTMLElement | null>(null);
-  const focusBijOpenen = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const html = document.documentElement;
     const directOpenen =
       openingsparameter !== undefined &&
       new URLSearchParams(location.search).get(openingsparameter) === "1";
-    if (directOpenen) bewaarModus(true);
-
-    function herstelModus() {
-      setActief(opgeslagenModus());
-      setStap(0);
+    if (directOpenen) {
+      bewaarModus(true);
+      html.setAttribute("data-presentatiemodus", "");
+      if (document.activeElement === document.body && stappen.length > 0) {
+        paneel.current?.focus({ preventScroll: true });
+      }
     }
-
-    if (
-      directOpenen &&
-      document.activeElement === document.body &&
-      stappen.length > 0
-    ) {
-      focusBijOpenen.current = true;
-    }
-    herstelModus();
+    if (inhoud.current) inhoud.current.scrollTop = 0;
 
     function herstelNaTerugkeer(event: PageTransitionEvent) {
-      if (event.persisted) herstelModus();
+      if (!event.persisted) return;
+      try {
+        const open =
+          sessionStorage.getItem(presentatieOpslagsleutel) === "true";
+        html.toggleAttribute("data-presentatiemodus", open);
+      } catch {
+        // Bij geblokkeerde sessieopslag blijft de stand van dit document gelden.
+      }
+      setStap(0);
     }
     window.addEventListener("pageshow", herstelNaTerugkeer);
     return () => window.removeEventListener("pageshow", herstelNaTerugkeer);
-  }, [openingsparameter, stappen.length]);
-
-  useEffect(() => {
-    if (!actief || !focusBijOpenen.current) return;
-    focusBijOpenen.current = false;
-    if (document.activeElement === document.body)
-      paneel.current?.focus({ preventScroll: true });
-  }, [actief]);
+  }, [pagina, openingsparameter, stappen.length]);
 
   function zetModus(open: boolean) {
     bewaarModus(open);
@@ -100,7 +99,7 @@ export default function Presentatiepaneel({
           document.activeElement instanceof HTMLElement
             ? document.activeElement
             : null;
-      setActief(open);
+      document.documentElement.toggleAttribute("data-presentatiemodus", open);
       setStap(0);
     });
   }
@@ -127,6 +126,9 @@ export default function Presentatiepaneel({
       )
         return;
       const pad = event.composedPath();
+      const actief = document.documentElement.hasAttribute(
+        "data-presentatiemodus",
+      );
       const inVeld = pad.some(
         (element) =>
           element instanceof HTMLElement &&
@@ -180,7 +182,6 @@ export default function Presentatiepaneel({
         ref={paneel}
         className="presentation-indicator"
         aria-label="Presentatiemodus actief"
-        hidden={!actief}
       >
         <button
           className="toelichting-paneel__sluit presentation-indicator-close"
@@ -204,7 +205,6 @@ export default function Presentatiepaneel({
       className="toelichting-paneel"
       aria-label={label}
       tabIndex={-1}
-      hidden={!actief}
     >
       <p className="toelichting-paneel__label">Toelichting</p>
       <div ref={inhoud} className="toelichting-paneel__inhoud">
