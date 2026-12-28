@@ -87,6 +87,7 @@ export default async function DigiDKeuze({
               >
                 <h2>
                   <span>Met de DigiD app</span>
+                  <br />
                   <span className="description">
                     De makkelijkste manier om veilig in te loggen
                   </span>
