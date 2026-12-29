@@ -31,6 +31,10 @@ const SidePanel = ({
 
   useEffect(() => {
     if (open) {
+      // Drawer with `modal` and `open` calls close() and showModal() on every
+      // render, which restarts the slide-in. So the panel opens it once here.
+      const dialog = dialogRef.current;
+      if (dialog && !dialog.open) dialog.showModal();
       returnFocusRef.current =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
@@ -59,8 +63,6 @@ const SidePanel = ({
       ref={dialogRef}
       align="inline-end"
       className="rhc-mox-side-panel"
-      modal
-      open
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
